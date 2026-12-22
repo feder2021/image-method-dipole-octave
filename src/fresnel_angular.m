@@ -1,4 +1,4 @@
-function fresnel_angular()
+function r = fresnel_angular()
 % =========================================================================
 % ESPECTRO ANGULAR DE COEFICIENTES DE REFLEXIÓN DE FRESNEL
 % Evaluación de módulo y fase para polarización TM (VED) y TE (HED)
@@ -76,5 +76,9 @@ function fresnel_angular()
     ruta_archivo = fullfile('pics', [fig_name, '.png']);
     print(fig, ruta_archivo, '-dpng', '-r300');
     close(fig);
+
+    % Valores calculados, para las pruebas automáticas (Pruebas/prueba_limites.m)
+    r = struct('theta_deg', theta_deg, 'Gamma_par', Gamma_par, ...
+               'Gamma_perp', Gamma_perp, 'theta_B_deg', theta_B_deg);
 
 end

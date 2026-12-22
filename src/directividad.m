@@ -1,4 +1,4 @@
-function directividad()
+function r = directividad()
 % =========================================================================
 % DIRECTIVIDAD MÁXIMA Y GANANCIA DE UN DIPOLO SOBRE UNA INTERFAZ
 % Análisis comparativo: Espacio Libre, PEC, Concreto Ideal y Concreto Fano
@@ -119,5 +119,10 @@ function directividad()
     ruta_archivo = fullfile('pics', [fig_name, '.png']);
     print(fig_h, ruta_archivo, '-dpng', '-r300');
     close(fig_h);
+
+    % Valores calculados, para las pruebas automáticas (Pruebas/prueba_limites.m)
+    r = struct('h_lambda', h_lambda, ...
+               'D_pec_v', D_pec_v, 'D_real_v', D_real_v, 'D_fano_v', D_fano_v, ...
+               'D_pec_h', D_pec_h, 'D_real_h', D_real_h, 'D_fano_h', D_fano_h);
 
 end

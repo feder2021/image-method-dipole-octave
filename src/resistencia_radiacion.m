@@ -1,4 +1,4 @@
-function resistencia_radiacion()
+function r = resistencia_radiacion()
 % =========================================================================
 % RESISTENCIA DE RADIACIÓN NORMALIZADA (Rr / R11)
 % Comparativa: Espacio Libre, PEC, Concreto Ideal y Concreto con Pérdidas
@@ -90,5 +90,10 @@ function resistencia_radiacion()
     ruta_archivo = fullfile('pics', [fig_name, '.png']);
     print(fig_h, ruta_archivo, '-dpng', '-r300');
     close(fig_h);
+
+    % Valores calculados, para las pruebas automáticas (Pruebas/prueba_limites.m)
+    r = struct('h_lambda', h_lambda, ...
+               'R_pec_v', R_pec_v, 'R_real_v', R_real_v, 'R_fano_v', R_fano_v, ...
+               'R_pec_h', R_pec_h, 'R_real_h', R_real_h, 'R_fano_h', R_fano_h);
 
 end

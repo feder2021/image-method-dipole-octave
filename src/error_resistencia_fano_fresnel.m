@@ -1,4 +1,4 @@
-function error_resistencia_fano_fresnel()
+function r = error_resistencia_fano_fresnel()
 % =========================================================================
 % ERROR RELATIVO PORCENTUAL EN RESISTENCIA DE RADIACIÓN: FANO VS. FRESNEL
 % Comparativa entre el modelo de imágenes dinámicas y la formulación espectral
@@ -78,5 +78,8 @@ function error_resistencia_fano_fresnel()
     ruta_archivo = fullfile('pics', [fig_name, '.png']);
     print(fig, ruta_archivo, '-dpng', '-r300');
     close(fig);
+
+    % Valores calculados, para las pruebas automáticas (Pruebas/prueba_limites.m)
+    r = struct('h_lambda', h_lambda, 'err_R_v', err_R_v, 'err_R_h', err_R_h);
 
 end

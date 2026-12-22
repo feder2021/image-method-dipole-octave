@@ -1,4 +1,4 @@
-function analisis_dielectrico()
+function r = analisis_dielectrico()
 % =========================================================================
 % ANÁLISIS COMPARATIVO: MODELO DE FANO VS. FORMULACIÓN DE FRESNEL
 % Comparativa entre el modelo de imágenes dinámicas y el modelo espectral continuo
@@ -124,5 +124,12 @@ function analisis_dielectrico()
     ruta_archivo = fullfile('pics', [fig_name, '.png']);
     print(fig, ruta_archivo, '-dpng', '-r300');
     close(fig);
+
+    % Valores calculados, para las pruebas automáticas (Pruebas/prueba_limites.m)
+    r = struct('h_lambda', h_lambda, ...
+               'R_img_v', R_img_v, 'R_fresnel_v', R_fresnel_v, ...
+               'D_img_v', D_img_v, 'D_fresnel_v', D_fresnel_v, ...
+               'R_img_h', R_img_h, 'R_fresnel_h', R_fresnel_h, ...
+               'D_img_h', D_img_h, 'D_fresnel_h', D_fresnel_h);
 
 end
