@@ -16,7 +16,7 @@ Repositorio: [image-method-dipole-octave](https://github.com/feder2021/image-met
 
 ## Resumen
 
-Se estudió el método de imágenes aplicado a un dipolo eléctrico corto situado a una altura h sobre un plano de tierra. Se desarrollaron las expresiones de campo lejano, resistencia de radiación y directividad máxima para el dipolo vertical y el horizontal, primero sobre un conductor eléctrico perfecto y luego sobre un dieléctrico, con el modelo de imágenes de Fano [1]. Ese modelo se comparó con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Los cálculos se implementaron en ocho scripts de GNU Octave 8.1.0, que generan 15 figuras en 32 s. Una prueba automática de 23 casos comparó los resultados con límites analíticos y con una integración numérica independiente, y los 23 casos pasaron. El escenario de evaluación fue concreto a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041). Sobre concreto, la resistencia de radiación de ambos modelos difirió en hasta un 35,3 % cerca del plano, y la diferencia quedó por debajo del 5 % a partir de h = 1,00λ para el dipolo vertical y de h = 0,45λ para el horizontal. La directividad máxima del modelo de imágenes no siguió al modelo de Fresnel a grandes alturas: en h = 2,5λ, la diferencia fue del 45,3 % para el dipolo vertical y del 43,3 % para el horizontal.
+Se estudió el método de imágenes aplicado a un dipolo eléctrico corto situado a una altura h sobre un plano de tierra. Se desarrollaron las expresiones de campo lejano, resistencia de radiación y directividad máxima para el dipolo vertical y el horizontal, primero sobre un conductor eléctrico perfecto y luego sobre un dieléctrico, con el modelo de imágenes de Fano [1]. Ese modelo se comparó con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Los dos modelos se compararon además con una referencia exacta, la integral de Sommerfeld evaluada en el propio dipolo. Los cálculos se implementaron en diez archivos de GNU Octave 8.1.0, que generan 16 figuras en 42,8 s. Dos pruebas automáticas, de 23 y 13 casos, compararon los resultados con límites analíticos, con integraciones numéricas independientes y con un balance de potencia entre el aire y el dieléctrico, y todos los casos pasaron. El escenario de evaluación fue concreto a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041). Cerca del plano, la resistencia de radiación exacta no bajó, como predicen los dos modelos, sino que subió: sobre concreto sin pérdidas y en h = 0 valió 3,12 R<sub>11</sub> para el dipolo vertical y 1,74 R<sub>11</sub> para el horizontal, porque el 88 % y el 90 % de la potencia entra al concreto por el campo cercano, un efecto que ninguno de los dos modelos incluye. Por encima de h = 0,5λ, la resistencia del modelo de imágenes quedó a menos del 4,2 % de la exacta, mejor que la del modelo de Fresnel (13,0 % para el dipolo vertical). La directividad del modelo de Fresnel quedó a menos del 5 % de la exacta desde h = 0,89λ (vertical) y h = 0,42λ (horizontal), mientras que la del modelo de imágenes difirió hasta un 45,0 % y un 43,3 %, porque su imagen de amplitud fija no reproduce la reflexión casi total en incidencia rasante.
 
 ## Registro de versiones
 
@@ -26,6 +26,7 @@ Tabla 0.1. Registro de versiones del proyecto.
 | :------- | :----------------- | :---- |
 | 0.1 | Versión original del código. Se terminó de escribir en esta fecha | 11/08/2026 |
 | 0.2 | Cinco scripts devuelven los valores que calculan, sin cambios en los cálculos ni en las figuras, y alta de la prueba de límites analíticos (sección 4.6) | 22/12/2026 |
+| 0.3 | Alta de la referencia exacta de Sommerfeld (secciones 2.1.6 y 4.7): `sommerfeld_dipolo.m`, `referencia_sommerfeld.m` y la prueba `prueba_sommerfeld.m`. Los cálculos y las figuras anteriores no cambiaron | 22/12/2026 |
 | 1.0 | Versión final | (a completar) |
 
 ## Índice
@@ -49,7 +50,8 @@ Tabla 0.1. Registro de versiones del proyecto.
    - [4.4 Directividad máxima](#44-directividad-máxima)
    - [4.5 Comparación entre el modelo de imágenes y el modelo de Fresnel](#45-comparación-entre-el-modelo-de-imágenes-y-el-modelo-de-fresnel)
    - [4.6 Verificación del algoritmo](#46-verificación-del-algoritmo)
-   - [4.7 Defectos encontrados](#47-defectos-encontrados)
+   - [4.7 Comparación con la solución exacta](#47-comparación-con-la-solución-exacta)
+   - [4.8 Defectos encontrados](#48-defectos-encontrados)
 5. [Conclusiones](#5-conclusiones)
    - [5.1 Resultados obtenidos](#51-resultados-obtenidos)
    - [5.2 Limitaciones](#52-limitaciones)
@@ -67,7 +69,7 @@ Una antena instalada cerca de una superficie no radia como en el espacio libre. 
 
 Calcular ese efecto en forma exacta exige resolver las corrientes y cargas inducidas en la frontera. Para un suelo real, con pérdidas, la solución rigurosa pasa por las integrales de Sommerfeld, que no tienen forma cerrada. Hace falta un modelo más simple que permita estimar el comportamiento de la antena y que diga, al mismo tiempo, en qué rango de alturas y materiales se puede confiar en él.
 
-El método de imágenes resuelve el caso del conductor perfecto con una fuente virtual. Fano [1] propuso extenderlo a interfaces dieléctricas escalando la amplitud de esa fuente según la permitividad del medio. No estaba cuantificado, para un material concreto, cuánto se aparta esa aproximación de un modelo que tenga en cuenta la variación angular de la reflexión.
+El método de imágenes resuelve el caso del conductor perfecto con una fuente virtual. Fano [1] propuso extenderlo a interfaces dieléctricas escalando la amplitud de esa fuente según la permitividad del medio. No estaba cuantificado, para un material concreto, cuánto se aparta esa aproximación de un modelo que tenga en cuenta la variación angular de la reflexión, ni cuánto se apartan los dos de la solución exacta.
 
 ### 1.2 Objetivos
 
@@ -79,6 +81,7 @@ El objetivo general fue estudiar el método de imágenes aplicado a la radiació
 4. Extenderlas a un plano dieléctrico con el modelo de imágenes de Fano [1].
 5. Comparar el modelo de Fano con un modelo espectral basado en los coeficientes de reflexión de Fresnel, y medir la diferencia en resistencia de radiación y directividad en función de la altura h/λ y de la permitividad ε<sub>r</sub>.
 6. Implementar los cálculos en scripts de GNU Octave que generen todas las figuras con un solo comando.
+7. Calcular la solución exacta de la resistencia de radiación con la integral de Sommerfeld y medir contra ella el error de los dos modelos, en resistencia y en directividad.
 
 ### 1.3 Alcance
 
@@ -91,9 +94,10 @@ El trabajo incluyó:
 
 Quedaron fuera:
 
-- Mediciones de laboratorio y simulaciones de onda completa. Los dos modelos se compararon entre sí, no contra una referencia exacta.
+- Mediciones de laboratorio y simulaciones de onda completa de una antena real. La referencia exacta de la sección 2.1.6 supone un dipolo infinitesimal sobre un semiespacio homogéneo e infinito.
 - Antenas de longitud finita, como el dipolo de media onda.
-- Ondas de superficie, difracción en los bordes del plano y planos finitos o no homogéneos.
+- La onda de superficie en el diagrama de radiación. La resistencia exacta incluye todo el espectro del campo, pero la directividad se calculó con el campo lejano de la onda espacial (sección 2.1.6).
+- La difracción en los bordes del plano y los planos finitos o no homogéneos.
 
 No se incluyó una comparación con sistemas similares, porque el trabajo es un estudio de modelos y no un producto.
 
@@ -123,6 +127,9 @@ Tabla 2.1. Símbolos y unidades.
 | ε<sub>r</sub> | Permitividad relativa del medio inferior, ε<sub>2</sub>/ε<sub>1</sub> | – |
 | Z<sub>00</sub> | Impedancia intrínseca del espacio libre, ≈ 377 Ω | Ω |
 | Γ | Coeficiente de reflexión | – |
+| s | Número de onda transversal normalizado, k<sub>ρ</sub>/β | – |
+| s<sub>z</sub>, s<sub>z2</sub> | Componente normal del número de onda normalizado, en el aire y en el dieléctrico | – |
+| r<sub>s</sub>, r<sub>p</sub> | Coeficientes de Fresnel en función de s, polarización perpendicular y paralela | – |
 | U(θ, φ) | Intensidad de radiación | W/sr |
 | W<sub>T</sub> | Potencia radiada | W |
 | R<sub>11</sub> | Resistencia de radiación del dipolo en espacio libre | Ω |
@@ -386,13 +393,44 @@ $$
 
 En los scripts se grafica el valor absoluto de ambos errores.
 
+#### 2.1.6 Solución exacta: integral de Sommerfeld
+
+Los modelos de Fano y de Fresnel son aproximados. Para el dipolo infinitesimal sobre un semiespacio homogéneo existe una solución exacta. El campo del dipolo se descompone en ondas planas con todos los números de onda transversales k<sub>ρ</sub>, incluidas las evanescentes, y cada una se refleja con su coeficiente de Fresnel. Con s = k<sub>ρ</sub>/β y s<sub>z</sub> = √(1 − s<sup>2</sup>), con Im{s<sub>z</sub>} ≤ 0, la resistencia se obtiene por el método de la FEM inducida evaluando el campo reflejado en la posición del propio dipolo (ρ = 0). En ese punto la integral de Sommerfeld se reduce a una sola variable [7, cap. 10]:
+
+$$
+\frac{R_t^V}{R_{11}} = 1 + \frac{3}{2}\,\mathrm{Re}\left\{\int_0^\infty \frac{s^3}{s_z}\, r_p(s)\, e^{-j2\beta h s_z}\, ds\right\} \tag{2.32}
+$$
+
+$$
+\frac{R_t^H}{R_{11}} = 1 + \frac{3}{4}\,\mathrm{Re}\left\{\int_0^\infty \frac{s}{s_z}\left[r_s(s) - s_z^2\, r_p(s)\right] e^{-j2\beta h s_z}\, ds\right\} \tag{2.33}
+$$
+
+$$
+r_s = \frac{s_z - s_{z2}}{s_z + s_{z2}}, \qquad r_p = \frac{\varepsilon_r s_z - s_{z2}}{\varepsilon_r s_z + s_{z2}}, \qquad s_{z2} = \sqrt{\varepsilon_r - s^2}, \;\; \mathrm{Im}\{s_{z2}\} \le 0 \tag{2.34}
+$$
+
+Para s ≤ 1, con s = sin θ, r<sub>s</sub> y r<sub>p</sub> son los coeficientes Γ<sub>⊥</sub> y Γ<sub>∥</sub> de (2.25). La integral tiene dos tramos:
+
+- Tramo propagante (0 ≤ s ≤ 1). Son las ondas planas que llegan al campo lejano. Para el VED, este tramo de (2.32) es exactamente (2.28): el modelo de Fresnel de la sección 2.1.5 es la integral de Sommerfeld truncada en s = 1. Para el HED no coincide con (2.29), porque (2.33) tiene el factor 3/4 y el término con r<sub>p</sub>, que (2.29) omite.
+- Tramo evanescente (s > 1). Son ondas que decaen en forma exponencial en el aire y no llegan al campo lejano. Entre s = 1 y s = √ε<sub>r</sub> se propagan en el dieléctrico: el campo cercano del dipolo transfiere potencia al concreto, que se propaga por encima del ángulo crítico [8]. Para s > √ε<sub>r</sub> el aporte es nulo sin pérdidas. Con pérdidas representa la disipación en el material cercano al dipolo, que crece como 1/h<sup>3</sup> cuando h → 0. En ese límite r<sub>p</sub> → (ε<sub>r</sub> − 1)/(ε<sub>r</sub> + 1), el mismo factor de la carga imagen electrostática (2.5).
+
+Ninguno de los dos modelos de las secciones anteriores incluye el tramo evanescente.
+
+En el aire, el campo lejano de la onda espacial está dado en forma exacta por (2.27). La directividad exacta se calculó con ese diagrama y la resistencia exacta:
+
+$$
+D_{\mathrm{exacta}} = \frac{1{,}5\, U_{\mathrm{máx}}}{R_t / R_{11}} \tag{2.35}
+$$
+
+donde U<sub>máx</sub> es el máximo en el hemisferio superior de sin<sup>2</sup>θ |1 + Γ<sub>∥</sub> e<sup>−j2βh cos θ</sup>|<sup>2</sup> para el VED, y R<sub>t</sub> sale de (2.32) o (2.33). Para el HED, el máximo se buscó en los dos planos principales: |1 + Γ<sub>⊥</sub> e<sup>−j2βh cos θ</sup>|<sup>2</sup> en el plano perpendicular al dipolo y cos<sup>2</sup>θ |1 − Γ<sub>∥</sub> e<sup>−j2βh cos θ</sup>|<sup>2</sup> en el plano que lo contiene. Como R<sub>t</sub> incluye la potencia que entra al dieléctrico, (2.35) es la directividad respecto de la potencia total entregada por el dipolo, evaluada en el hemisferio del aire.
+
 ### 2.2 Componentes y tecnologías
 
 Tabla 2.3. Herramientas usadas.
 
 | Herramienta | Versión | Uso | Motivo de la elección |
 | :---------- | :------ | :-- | :-------------------- |
-| GNU Octave [6] | 8.1.0 | Cálculo y generación de figuras | Libre, con operaciones vectoriales sobre matrices complejas y funciones de integración numérica (`trapz`) y gráficos incluidas. No requiere licencia |
+| GNU Octave [6] | 8.1.0 | Cálculo y generación de figuras | Libre, con operaciones vectoriales sobre matrices complejas y funciones de integración numérica (`trapz` e `integral`, adaptativa) y gráficos incluidas. No requiere licencia |
 | *Toolkit* gráfico Qt de Octave | El incluido en Octave 8.1.0 | Impresión de las figuras a PNG con `print` | Es el que permite imprimir figuras ocultas (`'Visible', 'off'`) sin mostrar la interfaz en Windows |
 | Mermaid CLI | 12.2.0 | Diagrama de flujo de la Figura 3.1 | Permite versionar el diagrama como texto |
 
@@ -428,6 +466,7 @@ Tabla 3.2. Mallas de cálculo de cada script.
 | `fresnel_angular.m` | – | 1500 puntos en [0,01°, 89,99°] | – |
 | `error_resistencia_fano_fresnel.m` | 800 puntos en [0,01, 2,5] | 300 puntos en [0, π/2] | Integración con `trapz` |
 | `mapa_parametrico_2d.m` | 120 puntos en [0,01, 2,5] | 600 puntos en [0, π/2] | 70 valores de ε<sub>r</sub> en [2, 10] |
+| `referencia_sommerfeld.m` | 250 puntos en [0,01, 2,5]; además h = 0 sin pérdidas | 4001 puntos en [0, π/2] (directividad) | Integración adaptativa (`integral`) de (2.32) y (2.33), tolerancia relativa 10<sup>−10</sup> |
 
 ### 3.2 Procedimiento de cálculo
 
@@ -447,13 +486,13 @@ Los valores por debajo de −30 dB se recortaron a ese umbral. Para el HED en h 
 
 ### 3.3 Organización de los scripts
 
-Cada script es una función sin argumentos, en un archivo propio dentro de `src/`. Crea la carpeta `pics/` si no existe, calcula y guarda sus figuras a 300 ppp. Desde la versión 0.2, cinco de ellos devuelven además un `struct` con los vectores calculados, que usa la prueba de la sección 4.6. Llamados sin salida, como en `ejecutar_todo.m`, se comportan igual que antes.
+Cada script es una función sin argumentos, en un archivo propio dentro de `src/`. Crea la carpeta `pics/` si no existe, calcula y guarda sus figuras a 300 ppp. Desde la versión 0.2, cinco de ellos devuelven además un `struct` con los vectores calculados, que usa la prueba de la sección 4.6. Llamados sin salida, como en `ejecutar_todo.m`, se comportan igual que antes. La excepción es `sommerfeld_dipolo.m`, de la versión 0.3: recibe la permitividad y el vector de alturas, no genera figuras y la usan `referencia_sommerfeld.m` y la prueba de la sección 4.7.
 
 Tabla 3.3. Scripts y figuras que generan.
 
 | Script | Qué calcula | Figuras |
 | :----- | :---------- | :------ |
-| `ejecutar_todo.m` | Ejecuta los otros siete en orden | Todas |
+| `ejecutar_todo.m` | Ejecuta en orden los ocho scripts que generan figuras | Todas |
 | `radiacion.m` | Diagramas polares en dB, ecuaciones (2.7), (2.12), (2.19) y (3.1) | 4.1 a 4.6 |
 | `resistencia_radiacion.m` | R<sub>t</sub>/R<sub>11</sub> por el modelo de imágenes, ecuaciones (2.13), (2.15), (2.22) y (2.23) | 4.7 y 4.8 |
 | `directividad.m` | D<sub>máx</sub> por el modelo de imágenes, ecuaciones (2.14), (2.16) y (2.24) | 4.9 y 4.10 |
@@ -461,6 +500,8 @@ Tabla 3.3. Scripts y figuras que generan.
 | `analisis_dielectrico.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> por ambos modelos sobre concreto con pérdidas, ecuaciones (2.22) a (2.30) | 4.12 |
 | `error_resistencia_fano_fresnel.m` | Error E<sub>R</sub> en función de h/λ, ecuación (2.31) | 4.13 |
 | `mapa_parametrico_2d.m` | Error E<sub>D</sub> en función de h/λ y ε<sub>r</sub> real, ecuación (2.31) | 4.14 y 4.15 |
+| `sommerfeld_dipolo.m` | R<sub>t</sub>/R<sub>11</sub> exacta, ecuaciones (2.32) a (2.34), para cualquier ε<sub>r</sub> y alturas | – |
+| `referencia_sommerfeld.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> exactas sobre concreto con pérdidas, ecuación (2.35), frente a los dos modelos | 4.16 |
 
 ### 3.4 Ejecución y uso
 
@@ -475,7 +516,14 @@ Con `--no-gui`, `octave.exe` carga el *toolkit* Qt sin mostrar la interfaz y dev
 ```powershell
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(prueba_limites() > 0)"
 ```
- Un script se puede ejecutar por separado reemplazando `ejecutar_todo()` por su nombre, por ejemplo `radiacion()`. No se probó la ejecución en Linux ni en macOS.
+
+y la de la referencia exacta, con:
+
+```powershell
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(prueba_sommerfeld() > 0)"
+```
+
+Un script se puede ejecutar por separado reemplazando `ejecutar_todo()` por su nombre, por ejemplo `radiacion()`. No se probó la ejecución en Linux ni en macOS.
 
 ---
 
@@ -483,9 +531,9 @@ Con `--no-gui`, `octave.exe` carga el *toolkit* Qt sin mostrar la interfaz y dev
 
 ### 4.1 Ejecución y reproducibilidad
 
-Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los siete pasos sin errores ni advertencias y un tiempo total de 32 s. Se generaron las 15 figuras.
+Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los ocho pasos sin errores ni advertencias y un tiempo total de 42,8 s. Se generaron las 16 figuras.
 
-Las figuras se compararon byte a byte con las de la versión 0.1, guardadas antes de los cambios. Las 15 fueron idénticas, también después de agregar la salida de valores de la versión 0.2. Esto comprueba que el cálculo y la impresión son deterministas en la misma versión de Octave. No comprueba que los resultados sean correctos: esa verificación es la de la sección 4.6.
+Las figuras se compararon byte a byte con las de la versión 0.1, guardadas antes de los cambios. Las 15 fueron idénticas, también después de agregar la salida de valores de la versión 0.2 y la referencia exacta de la versión 0.3, que solo agregó la Figura 4.16. Esto comprueba que el cálculo y la impresión son deterministas en la misma versión de Octave. No comprueba que los resultados sean correctos: esa verificación es la de la sección 4.6.
 
 El trabajo fue teórico y computacional. No se hicieron mediciones físicas.
 
@@ -586,7 +634,7 @@ De la figura se observó lo siguiente:
 - Directividad del VED (c): el modelo de imágenes tiende a 2,25, como indica la Tabla 2.2. El de Fresnel crece en todo el rango y alcanza 4,09 en h = 2,5λ, frente a 2,24 del modelo de imágenes. Según (2.30), el modelo de Fresnel tiende a 6 para h → ∞, pero ese valor queda fuera del rango graficado.
 - Directividad del HED (d): los dos modelos oscilan con período λ/2 en h. El de imágenes se mantiene alrededor de 3 y el de Fresnel sube hasta 5,31 en h = 2,5λ, frente a 3,01 del modelo de imágenes.
 
-La diferencia de directividad a grandes alturas se debe a la reflexión rasante. Cuando h crece, los lóbulos se acercan al horizonte, donde |Γ| → 1 en el modelo de Fresnel. Allí la interfaz se comporta como un reflector total, y la directividad tiende al valor del PEC. El modelo de Fano mantiene una imagen de amplitud fija y no reproduce ese efecto.
+La diferencia de directividad a grandes alturas se debe a la reflexión rasante. Cuando h crece, los lóbulos se acercan al horizonte, donde |Γ| → 1 en el modelo de Fresnel. Allí la interfaz se comporta como un reflector total, y la directividad tiende al valor del PEC. El modelo de Fano mantiene una imagen de amplitud fija y no reproduce ese efecto. Las diferencias de esta sección son entre dos modelos aproximados. La sección 4.7 mide el error de cada uno frente a la solución exacta.
 
 Error de resistencia. La Figura 4.13 muestra |E<sub>R</sub>| en función de h/λ.
 
@@ -675,13 +723,86 @@ Tabla 4.2. Valores de la comparación entre modelos sobre concreto con pérdidas
 | Máximo de E<sub>R</sub>, HED | – | – | 35,3 % en h = 0,010λ |
 | Altura desde la cual E<sub>R</sub> < 5 % en el resto del rango | – | – | VED: 1,001λ; HED: 0,449λ |
 
-Lo que la prueba no comprueba: la prueba verifica que los scripts calculan bien las expresiones del capítulo 2 y que la integración numérica es precisa. No verifica que el modelo de Fano ni el de Fresnel describan bien una interfaz real. Esa comparación requiere mediciones o una simulación de onda completa (sección 5.3). Tampoco cubre `radiacion.m` ni `mapa_parametrico_2d.m`, que no devuelven valores.
+Lo que la prueba no comprueba: la prueba verifica que los scripts calculan bien las expresiones del capítulo 2 y que la integración numérica es precisa. No verifica que el modelo de Fano ni el de Fresnel describan bien una interfaz real. Esa comparación se hizo frente a la solución exacta en la sección 4.7. Tampoco cubre `radiacion.m` ni `mapa_parametrico_2d.m`, que no devuelven valores.
 
-### 4.7 Defectos encontrados
+### 4.7 Comparación con la solución exacta
 
-Durante la preparación del repositorio se encontraron los problemas de la Tabla 4.3. Ninguno afectó a los cálculos. El único cambio en el código fue la salida de valores de la versión 0.2, que no modificó las figuras.
+Verificación de la referencia. Antes de usar (2.32) y (2.33) como referencia, se verificó su implementación con una segunda prueba automática, [`Pruebas/prueba_sommerfeld.m`](Pruebas/prueba_sommerfeld.m). La comprobación más fuerte es un balance de potencia, sin pérdidas, que no usa el campo reflejado en el dipolo. Suma la potencia que sale hacia el aire por un plano por encima del dipolo y la que se transmite al dieléctrico, cada una calculada con el módulo al cuadrado de cada componente espectral. Para el VED:
 
-Tabla 4.3. Defectos y observaciones encontrados.
+$$
+\frac{R_t^V}{R_{11}} = \frac{3}{4}\int_0^{\pi/2} \sin^3\theta\, \left|1 + r_p\, e^{-j2\beta h\cos\theta}\right|^2 d\theta \;+\; 3\varepsilon_r\int_0^{\sqrt{\varepsilon_r}} \frac{s^3\, \mathrm{Re}\{s_{z2}\}}{\left|\varepsilon_r s_z + s_{z2}\right|^2}\, \left|e^{-j\beta h s_z}\right|^2 ds \tag{4.3}
+$$
+
+El HED se trató igual, con las dos polarizaciones. El segundo término incluye el tramo 1 < s < √ε<sub>r</sub>, de modo que el balance comprueba la normalización del tramo evanescente. Con pérdidas, la disipación para h → 0 se comparó con su límite cuasiestático:
+
+$$
+\frac{\Delta R_t^V}{R_{11}} \approx \frac{3\, |\mathrm{Im}\{\Delta\}|}{(2\beta h)^3}, \qquad \frac{\Delta R_t^H}{R_{11}} \approx \frac{3}{2}\,\frac{|\mathrm{Im}\{\Delta\}|}{(2\beta h)^3}, \qquad \Delta = \frac{\varepsilon_r - 1}{\varepsilon_r + 1} \tag{4.4}
+$$
+
+donde ΔR<sub>t</sub> es la diferencia entre la resistencia con y sin pérdidas. La salida se guardó en [`Resultados/prueba_sommerfeld.log`](Resultados/prueba_sommerfeld.log) y se resume en la Tabla 4.3.
+
+Tabla 4.3. Resultados de la prueba de la referencia exacta.
+
+| Caso | Esperado | Obtenido | Error | Tolerancia |
+| :--- | -------: | -------: | ----: | ---------: |
+| Máx. \|R<sub>t</sub><sup>V</sup>/R<sub>11</sub> − 1\|, ε<sub>r</sub> = 1, h = 0; 0,1λ; 0,5λ | 0 | 0 | 0 (abs.) | 10<sup>−9</sup> |
+| Máx. \|R<sub>t</sub><sup>H</sup>/R<sub>11</sub> − 1\|, ε<sub>r</sub> = 1, h = 0; 0,1λ; 0,5λ | 0 | 0 | 0 (abs.) | 10<sup>−9</sup> |
+| Máx. \|R<sub>t</sub><sup>V</sup> − (2.13)\|, ε<sub>r</sub> = 10<sup>6</sup>, 0,05λ ≤ h ≤ 1λ | 0 | 8,9 × 10<sup>−3</sup> | 8,9 × 10<sup>−3</sup> (abs.) | 1,5 × 10<sup>−2</sup> |
+| Máx. \|R<sub>t</sub><sup>H</sup> − (2.15)\|, ε<sub>r</sub> = 10<sup>6</sup>, 0,05λ ≤ h ≤ 1λ | 0 | 9,0 × 10<sup>−3</sup> | 9,0 × 10<sup>−3</sup> (abs.) | 1,5 × 10<sup>−2</sup> |
+| Convergencia al PEC del VED: error con ε<sub>r</sub> = 10<sup>4</sup> / error con ε<sub>r</sub> = 10<sup>6</sup> | 10 | 9,958 | 0,042 (abs.) | 1 |
+| Convergencia al PEC del HED: error con ε<sub>r</sub> = 10<sup>4</sup> / error con ε<sub>r</sub> = 10<sup>6</sup> | 10 | 9,975 | 0,025 (abs.) | 1 |
+| Balance de potencia (4.3) del VED, ε<sub>r</sub> = 3,4, nueve alturas entre 0 y 2,5λ | 0 | 2,5 × 10<sup>−14</sup> | 2,5 × 10<sup>−14</sup> (rel.) | 10<sup>−8</sup> |
+| Balance de potencia del HED, ε<sub>r</sub> = 3,4, nueve alturas entre 0 y 2,5λ | 0 | 1,3 × 10<sup>−14</sup> | 1,3 × 10<sup>−14</sup> (rel.) | 10<sup>−8</sup> |
+| Máx. \|tramo propagante de (2.32) − (2.28) del script\|, 0,01λ ≤ h ≤ 2,5λ | 0 | 5,7 × 10<sup>−6</sup> | 5,7 × 10<sup>−6</sup> (abs.) | 10<sup>−4</sup> |
+| Disipación del VED en h = 0,01λ frente a (4.4) | 6,403 | 6,501 | 1,5 × 10<sup>−2</sup> (rel.) | 5 × 10<sup>−2</sup> |
+| Disipación del HED en h = 0,01λ frente a (4.4) | 3,201 | 3,224 | 7,1 × 10<sup>−3</sup> (rel.) | 5 × 10<sup>−2</sup> |
+| R<sub>t</sub><sup>V</sup>/R<sub>11</sub> exacta, h = 2,5λ | 1 | 0,99910 | 9,0 × 10<sup>−4</sup> (abs.) | 10<sup>−2</sup> |
+| R<sub>t</sub><sup>H</sup>/R<sub>11</sub> exacta, h = 2,5λ | 1 | 0,99942 | 5,8 × 10<sup>−4</sup> (abs.) | 10<sup>−2</sup> |
+
+Los 13 casos pasaron, con código de salida 0, en 13,7 s. El límite PEC converge como 1/√ε<sub>r</sub>: con ε<sub>r</sub> 100 veces mayor, el error baja 10 veces. Por eso se comprobó el orden de convergencia y no un valor fijo. Además, el límite solo vale a altura fija: en h = 0 y sin pérdidas, la resistencia exacta crece con ε<sub>r</sub>, porque el tramo evanescente se ensancha hasta s = √ε<sub>r</sub>. La disipación difiere de (4.4) en un 1,5 %, porque (4.4) es solo el término dominante para h → 0.
+
+Para comprobar que la prueba detecta un error, se cambió en una copia temporal el factor 3/2 del tramo evanescente de (2.32) por 1,4. La prueba informó 2 fallas, en el balance de potencia y en la disipación del VED, y devolvió el código de salida 1.
+
+Resultados. La Figura 4.16 compara los tres modelos sobre concreto con pérdidas. Las Tablas 4.4 y 4.5 resumen los valores del registro. Los errores se calcularon como en (2.31), con la solución exacta en lugar del modelo de Fresnel en el denominador.
+
+<p align="center"><img src="pics/Referencia_Sommerfeld_Tres_Modelos.png" width="720"></p>
+
+<p align="center">Figura 4.16. Resistencia de radiación (a, b) y directividad máxima (c, d) sobre concreto con pérdidas: solución exacta de Sommerfeld (negro), modelo de imágenes (rojo) y modelo de Fresnel (azul, trazos). En (a) y (b), la línea gris de puntos es la solución exacta sin pérdidas.</p>
+
+Tabla 4.4. Resistencia de radiación y directividad máxima sobre concreto con pérdidas, tomadas del registro de la prueba.
+
+| h/λ | R<sub>t</sub><sup>V</sup>/R<sub>11</sub> exacta | Imágenes | Fresnel | R<sub>t</sub><sup>H</sup>/R<sub>11</sub> exacta | Imágenes | Fresnel | D<sub>máx</sub><sup>V</sup> exacta | Imágenes | Fresnel | D<sub>máx</sub><sup>H</sup> exacta | Imágenes | Fresnel |
+| --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| 0,01 | 9,398 | 0,773 | 0,784 | 4,828 | 0,585 | 0,432 | 0,126 | 1,159 | 1,512 | 0,155 | 0,886 | 1,735 |
+| 0,05 | 2,297 | 0,782 | 0,780 | 1,265 | 0,616 | 0,458 | 0,513 | 1,146 | 1,509 | 0,725 | 1,197 | 2,002 |
+| 0,2 | 1,230 | 0,887 | 0,749 | 1,009 | 0,957 | 0,756 | 0,949 | 1,152 | 1,558 | 2,336 | 2,883 | 3,120 |
+| 0,5 | 0,976 | 1,017 | 0,849 | 0,988 | 0,984 | 0,976 | 1,644 | 1,759 | 1,890 | 3,633 | 3,059 | 3,677 |
+| 1,0 | 0,994 | 1,004 | 0,957 | 0,997 | 0,996 | 0,994 | 2,592 | 2,114 | 2,694 | 4,513 | 3,022 | 4,528 |
+| 2,5 | 0,999 | 1,001 | 0,993 | 0,999 | 0,999 | 0,999 | 4,062 | 2,235 | 4,088 | 5,307 | 3,012 | 5,309 |
+
+Tabla 4.5. Error relativo de cada modelo frente a la solución exacta, sobre concreto con pérdidas.
+
+| Magnitud | Máx. para h ≥ 0,05λ: imágenes | Fresnel | Máx. para h ≥ 0,5λ: imágenes | Fresnel | Altura desde la cual queda < 5 %: imágenes | Fresnel |
+| :------- | --: | --: | --: | --: | --: | --: |
+| R<sub>t</sub><sup>V</sup> | 66,0 % | 66,0 % | 4,2 % | 13,0 % | 0,48λ | 0,86λ |
+| R<sub>t</sub><sup>H</sup> | 51,3 % | 63,8 % | 2,6 % | 2,6 % | 0,21λ | 0,42λ |
+| D<sub>máx</sub><sup>V</sup> | 123,6 % | 194,4 % | 45,0 % | 14,9 % | no ocurre hasta 2,5λ | 0,89λ |
+| D<sub>máx</sub><sup>H</sup> | 65,1 % | 176,2 % | 43,3 % | 2,7 % | no ocurre hasta 2,5λ | 0,42λ |
+
+De la figura y las tablas se observó lo siguiente:
+
+- Cerca del plano, la resistencia exacta no baja, sino que sube. Sin pérdidas y en h = 0, vale 3,117 R<sub>11</sub> para el VED y 1,737 R<sub>11</sub> para el HED. Según el balance (4.3), el 88,3 % y el 90,0 % de la potencia entran al concreto. Los dos modelos dan valores menores que R<sub>11</sub> porque no tienen el tramo evanescente. Por eso, entre 0,05λ y 0,3λ, ambos subestiman la resistencia en hasta un 66 %.
+- Con pérdidas, la resistencia exacta crece todavía más por debajo de h ≈ 0,05λ (9,40 R<sub>11</sub> para el VED en h = 0,01λ), por la disipación en el concreto cercano. Por encima de h ≈ 0,1λ, las curvas con y sin pérdidas se superponen.
+- Por encima de h = 0,5λ, la resistencia del modelo de imágenes quedó a menos del 4,2 % de la exacta. La del modelo de Fresnel quedó a menos del 2,6 % para el HED, pero a hasta un 13,0 % para el VED: en h = 0,5λ, el tramo evanescente todavía aporta 0,127 R<sub>11</sub>, que (2.28) no tiene.
+- El diagrama de Fresnel es exacto en campo lejano, de modo que el error de directividad del modelo de Fresnel viene solo de su resistencia. Quedó por debajo del 5 % desde h = 0,89λ para el VED y 0,42λ para el HED. La directividad del modelo de imágenes no bajó del 5 % de error en el rango calculado y llegó al 45,0 % (VED) y al 43,3 % (HED). Su error viene del diagrama, por la imagen de amplitud fija.
+- La diferencia máxima entre el tramo propagante exacto de (2.33) y la expresión (2.29) del HED fue de 0,100 R<sub>11</sub>. Es el error de la aproximación de plano principal señalada en la sección 2.1.5.
+- Cerca del plano, la directividad exacta en el hemisferio del aire es baja (0,13 para el VED y 0,16 para el HED en h = 0,01λ), porque la mayor parte de la potencia no sale al aire.
+
+### 4.8 Defectos encontrados
+
+Durante la preparación del repositorio se encontraron los problemas de la Tabla 4.6. Los cambios en el código fueron la salida de valores de la versión 0.2 y la referencia exacta de la versión 0.3. Ninguno modificó las 15 figuras anteriores.
+
+Tabla 4.6. Defectos y observaciones encontrados.
 
 | Defecto u observación | Síntoma | Tratamiento |
 | :-------------------- | :------ | :---------- |
@@ -691,6 +812,8 @@ Tabla 4.3. Defectos y observaciones encontrados.
 | El lanzador `octave-launch.exe` devuelve siempre el código de salida 0 | Con un error introducido a propósito, la prueba informó 2 fallas, pero el proceso terminó con código 0 | Se usó `mingw64\bin\octave.exe --no-gui`, que devuelve el código de Octave |
 | La escala de color del mapa del HED queda dominada por el error cerca de ε<sub>r</sub> = 2 | El resto del mapa se ve uniforme aunque el error sobre el concreto llegue al 43,3 % en h = 2,5λ | Se aclaró en la sección 4.5 |
 | Algunas afirmaciones del informe original no coincidían con las figuras | Por ejemplo, que el HED mostraba una concordancia excelente entre los modelos, o que su error de resistencia estaba entre el 32 % y el 35 % en todo el tramo h < 0,2λ | Se redactaron según lo que muestran las figuras (sección 4.5) |
+| El informe original concluía que el modelo de imágenes servía para estimar la resistencia muy cerca del plano | La solución exacta muestra que, por debajo de h ≈ 0,3λ, ambos modelos subestiman la resistencia en hasta un 66 % | Se corrigió la conclusión (sección 5.1) |
+| Durante el desarrollo de la referencia, el caso ε<sub>r</sub> = 1 daba un error de 2 × 10<sup>−8</sup> en lugar de 0 | Cerca de la incidencia rasante, cos θ y √(1 − sin<sup>2</sup>θ) difieren por redondeo, y el coeficiente de reflexión no se anulaba | Se calculó s<sub>z2</sub> como √((ε<sub>r</sub> − 1) + s<sub>z</sub><sup>2</sup>), que es igual en lo matemático y exacta para ε<sub>r</sub> = 1 |
 
 ---
 
@@ -704,27 +827,33 @@ Tabla 4.3. Defectos y observaciones encontrados.
 - Las pérdidas del concreto a 2 GHz (tan δ = 0,012) no modificaron de forma visible ninguna de las magnitudes calculadas.
 - Una prueba automática de 23 casos confirmó que los scripts reproducen los límites analíticos y una integración independiente del vector de Poynting, con errores menores a 4 × 10<sup>−4</sup> (Tabla 4.1).
 - Sobre concreto, la resistencia de radiación del modelo de imágenes difirió de la del modelo de Fresnel en hasta un 35,3 % (HED) y un 30,7 % (VED) por debajo de h = 0,5λ. La diferencia quedó por debajo del 5 % a partir de h = 0,45λ para el HED y de h = 1,00λ para el VED (Tabla 4.2).
-- La directividad del modelo de imágenes no siguió a la del modelo de Fresnel a grandes alturas. En h = 2,5λ, la diferencia fue del 45,3 % para el VED y del 43,3 % para el HED. La causa es que el modelo de Fano usa una imagen de amplitud fija y no reproduce la reflexión total en incidencia rasante.
-- En la práctica, el modelo de imágenes sirvió para estimar la resistencia de entrada muy cerca del plano (VED) o por encima de una longitud de onda (ambas polarizaciones). Para estimar la directividad sobre un dieléctrico hizo falta el modelo de Fresnel.
+- Se implementó la solución exacta de la resistencia con la integral de Sommerfeld en el dipolo, (2.32) y (2.33). Una segunda prueba, de 13 casos, la verificó con el espacio libre, el límite PEC, un balance de potencia independiente con un error de 2,5 × 10<sup>−14</sup> y el límite cuasiestático de la disipación (Tabla 4.3).
+- El modelo de Fresnel del VED (2.28) resultó ser la integral exacta truncada en el tramo propagante. Ninguno de los dos modelos incluye el tramo evanescente, por el que el campo cercano transfiere potencia al dieléctrico.
+- Cerca del plano, la resistencia exacta sube en lugar de bajar: sin pérdidas y en h = 0, vale 3,12 R<sub>11</sub> (VED) y 1,74 R<sub>11</sub> (HED), con el 88 % y el 90 % de la potencia entrando al concreto. Entre 0,05λ y 0,3λ, los dos modelos subestiman la resistencia en hasta un 66 % (Tabla 4.5).
+- Por encima de h = 0,5λ, el modelo de imágenes estimó la resistencia con un error de hasta el 4,2 %, menor que el del modelo de Fresnel en el VED (13,0 %).
+- La directividad del modelo de Fresnel quedó a menos del 5 % de la exacta desde h = 0,89λ (VED) y 0,42λ (HED). La del modelo de imágenes difirió hasta un 45,0 % y un 43,3 %. La causa es que el modelo de Fano usa una imagen de amplitud fija y no reproduce la reflexión casi total en incidencia rasante.
+- En la práctica, sobre concreto, el modelo de imágenes sirvió para estimar la resistencia por encima de alrededor de 0,5λ (VED) y 0,2λ (HED), y el diagrama de Fresnel para estimar la directividad. Más cerca del plano no sirvió ninguno de los dos, y hace falta la integral exacta.
 
-Las cifras de la comparación entre modelos provienen del registro de la prueba. Son comparaciones entre dos modelos aproximados, no contra mediciones ni contra una solución exacta.
+Las cifras provienen de los registros de las pruebas. La solución exacta supone un dipolo infinitesimal sobre un semiespacio homogéneo e infinito. No se hicieron comparaciones con mediciones.
 
 ### 5.2 Limitaciones
 
 - Se supuso un dipolo infinitesimal con corriente uniforme. En una antena de longitud finita, como el dipolo de media onda, la distribución sinusoidal de la corriente cambia los valores de impedancia mutua.
-- Ninguno de los dos modelos incluye ondas de superficie. Para alturas muy pequeñas, por debajo de alrededor de 0,05λ, una caracterización rigurosa requiere las integrales de Sommerfeld.
+- Ninguno de los dos modelos incluye el tramo evanescente del espectro, que domina la resistencia por debajo de alrededor de 0,3λ (sección 4.7). La solución exacta lo incluye en la resistencia. El diagrama de (2.35) es el de la onda espacial en campo lejano y no incluye la onda de superficie, que decae con la distancia a lo largo de la interfaz.
+- La directividad exacta (2.35) se definió respecto de la potencia total y con el máximo en el hemisferio del aire. Cerca del plano, el máximo sobre toda la esfera está dentro del dieléctrico, cerca del ángulo crítico, y no se calculó.
 - Se supuso un plano infinito y homogéneo. Un plano finito difracta en los bordes y modifica el campo cerca del horizonte.
 - El modelo de Fano está pensado para ε<sub>r</sub> ≥ 2. Cerca de ese límite, la imagen del HED se acerca a la del PEC y el error frente a Fresnel crece mucho (Figura 4.15).
-- La resistencia del HED en el modelo de Fresnel (2.29) pondera solo el plano principal y usa solo Γ<sub>⊥</sub>. No es la integral completa sobre la esfera, que incluiría también Γ<sub>∥</sub> fuera de ese plano.
+- La resistencia del HED en el modelo de Fresnel (2.29) pondera solo el plano principal y usa solo Γ<sub>⊥</sub>. No es la integral completa sobre la esfera, que incluiría también Γ<sub>∥</sub> fuera de ese plano. La diferencia con el tramo propagante exacto de (2.33) llegó a 0,10 R<sub>11</sub> (sección 4.7).
 - En el caso con pérdidas, la resistencia se calculó con Re{α}·R<sub>12</sub> y se omitió el término Im{α}·X<sub>12</sub> de la reactancia mutua. Para el concreto, Im{α} vale alrededor de 0,002 (VED) y 0,007 (HED). El efecto de ese término no se evaluó. La reactancia mutua de dos dipolos cortos crece mucho cuando h → 0, de modo que el término podría no ser despreciable a muy baja altura ni en materiales con pérdidas altas.
-- Los dos modelos se compararon entre sí. No se compararon con mediciones ni con una simulación de onda completa, de modo que no se sabe cuál de los dos está más cerca del valor real en cada rango.
+- La solución exacta supone un dipolo infinitesimal sobre un semiespacio homogéneo e infinito. Los modelos no se compararon con mediciones ni con una simulación de onda completa de una antena real.
 - No se probó la ejecución en Linux, en macOS ni en MATLAB.
 
 ### 5.3 Próximos pasos
 
 - Hacer que `radiacion.m` y `mapa_parametrico_2d.m` también devuelvan sus valores y sumarlos a la prueba. Permitiría verificar los diagramas en dB y el mapa de error, que hoy solo se revisan a simple vista.
-- Comparar ambos modelos con una simulación que use el modelo de suelo de Sommerfeld-Norton, por ejemplo en NEC-2. Mostraría cuál de los dos modelos es más preciso en cada rango de alturas.
-- Calcular la resistencia del HED en el modelo de Fresnel con la integral completa sobre la esfera, con Γ<sub>∥</sub> y Γ<sub>⊥</sub>. Mostraría cuánto del error de la Figura 4.13 se debe a la aproximación de plano principal.
+- Construir un modelo de imágenes complejas discretas (*Discrete Complex Image Method*, DCIM) [9]. Consiste en aproximar r<sub>p</sub> y r<sub>s</sub> con una suma de exponenciales, lo que equivale a varias imágenes ubicadas en profundidades complejas. Su error se mediría frente a (2.32) y (2.33) en función de la cantidad de imágenes. Extendería el método de imágenes del trabajo hasta la solución exacta, incluida la región cercana al plano.
+- Reemplazar (2.29) por el tramo propagante de (2.33) en los scripts del modelo de Fresnel, para quitar la aproximación de plano principal del HED.
+- Calcular los mapas de error de las Figuras 4.14 y 4.15 frente a la solución exacta en lugar del modelo de Fresnel.
 - Pasar la permitividad, la frecuencia y el rango de alturas como argumentos de las funciones. Permitiría evaluar otros materiales sin editar los scripts.
 - Ejecutar los scripts en un contenedor de Octave en un flujo de integración continua. Comprobaría que el repositorio funciona en Linux y en una instalación limpia.
 
@@ -742,7 +871,8 @@ Uso de la IA durante la publicación del proyecto:
 
 - Organización del repositorio, redacción del `README` en inglés y en español, y redacción de este informe a partir del informe original.
 - Recorte de las figuras geométricas del informe original y diagrama de flujo de la Figura 3.1.
-- Revisión de las afirmaciones del informe original contra las figuras generadas, que dio lugar a las correcciones de la Tabla 4.3.
+- Revisión de las afirmaciones del informe original contra las figuras generadas, que dio lugar a las correcciones de la Tabla 4.6.
+- Propuesta, implementación y verificación de la referencia exacta de Sommerfeld de la versión 0.3: las expresiones (2.32) a (2.35), (4.3) y (4.4), los archivos `sommerfeld_dipolo.m`, `referencia_sommerfeld.m`, `balance_potencia.m` y `prueba_sommerfeld.m`, y la redacción de las secciones 2.1.6 y 4.7.
 
 Verificación: (a completar).
 
@@ -768,3 +898,9 @@ Tabla 6.1. Herramientas de IA usadas.
 [5] C. A. Balanis, Antenna Theory: Analysis and Design, 4.ª ed. Hoboken: John Wiley & Sons, 2016. [En línea]. Disponible: https://www.wiley.com/en-us/Antenna+Theory%3A+Analysis+and+Design%2C+4th+Edition-p-9781118642061
 
 [6] J. W. Eaton, D. Bateman, S. Hauberg y R. Wehbring, GNU Octave version 8.1.0 manual: a high-level interactive language for numerical computations, 2023. [En línea]. Disponible: https://docs.octave.org/v8.1.0/
+
+[7] L. Novotny y B. Hecht, Principles of Nano-Optics, 2.ª ed. Cambridge: Cambridge University Press, 2012. [En línea]. Disponible: https://doi.org/10.1017/CBO9780511794193
+
+[8] W. Lukosz y R. E. Kunz, "Light emission by magnetic and electric dipoles close to a plane interface. I. Total radiated power," Journal of the Optical Society of America, vol. 67, n.º 12, pp. 1607–1615, 1977. [En línea]. Disponible: https://doi.org/10.1364/JOSA.67.001607
+
+[9] Y. L. Chow, J. J. Yang, D. G. Fang y G. E. Howard, "A closed-form spatial Green's function for the thick microstrip substrate," IEEE Transactions on Microwave Theory and Techniques, vol. 39, n.º 3, pp. 588–592, 1991. [En línea]. Disponible: https://doi.org/10.1109/22.75309
