@@ -1,0 +1,22 @@
+flowchart TD
+    A["Parámetros del escenario<br/>h/λ, θ, ε<sub>r</sub>, polarización"] --> B{"Medio reflector"}
+    B -->|"Espacio libre"| C1["Sin fuente imagen<br/>I<sub>im</sub> = 0"]
+    B -->|"PEC"| C2["Imagen de igual magnitud<br/>VED: +I<sub>0</sub> · HED: −I<sub>0</sub>"]
+    B -->|"Dieléctrico, modelo de Fano"| C3["Imagen escalada<br/>VED: −I<sub>0</sub>/(ε<sub>r</sub>+1) · HED: −I<sub>0</sub>/(ε<sub>r</sub>−1)"]
+    B -->|"Dieléctrico, modelo de Fresnel"| C4["Coeficientes Γ<sub>∥</sub>(θ) y Γ<sub>⊥</sub>(θ)"]
+    C1 --> D["Factor de arreglo<br/>1 + α e<sup>−j2βh cos θ</sup>"]
+    C2 --> D
+    C3 --> D
+    C4 --> D2["Factor de interferencia<br/>1 + Γ(θ) e<sup>−j2βh cos θ</sup>"]
+    D --> E["Patrón de radiación en dB<br/>normalizado al máximo PEC"]
+    D --> F["R<sub>t</sub>/R<sub>11</sub> por FEM inducida<br/>expresión cerrada"]
+    D2 --> G["R<sub>t</sub>/R<sub>11</sub> por FEM espectral<br/>integración numérica (trapz)"]
+    D --> H["U<sub>máx</sub> por búsqueda angular<br/>0 ≤ θ ≤ π/2"]
+    D2 --> H
+    F --> I["D<sub>máx</sub> = 1,5 · U<sub>máx</sub> / (R<sub>t</sub>/R<sub>11</sub>)"]
+    G --> I
+    H --> I
+    I --> J["Error relativo E<sub>R</sub> y E<sub>D</sub><br/>imágenes frente a Fresnel"]
+    E --> K["Figuras PNG en pics/"]
+    I --> K
+    J --> K
