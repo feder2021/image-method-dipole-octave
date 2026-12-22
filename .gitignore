@@ -1,0 +1,9 @@
+# Octave
+octave-workspace
+*.asv
+*~
+# Editor
+.vscode/
+# Logs: only the test records are versioned
+*.log
+!Resultados/*.log
