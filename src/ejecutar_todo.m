@@ -37,6 +37,9 @@ function ejecutar_todo()
     disp('7. Ejecutando mapa parametrizado 2-D de directividad...');
     mapa_parametrico_2d();
 
+    disp('8. Ejecutando referencia exacta de Sommerfeld frente a los dos modelos...');
+    referencia_sommerfeld();
+
     disp('=====================================================');
     disp('  ¡PROCESO COMPLETADO! TODAS LAS FIGURAS GENERADAS.  ');
     disp('=====================================================');
