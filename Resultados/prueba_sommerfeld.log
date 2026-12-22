@@ -1,0 +1,54 @@
+Prueba de la referencia exacta de Sommerfeld
+GNU Octave 8.1.0
+
+Caso                                                         Esperado     Obtenido      Error Tolerancia  Estado
+max |R_VED - 1|, er = 1, h = 0; 0,1; 0,5                            0            0   0.00e+00    1.0e-09  OK (abs)
+max |R_HED - 1|, er = 1, h = 0; 0,1; 0,5                            0            0   0.00e+00    1.0e-09  OK (abs)
+max |R_VED - (2.13)|, er = 1e6, 0,05 <= h <= 1                      0    0.0089045   8.90e-03    1.5e-02  OK (abs)
+max |R_HED - (2.15)|, er = 1e6, 0,05 <= h <= 1                      0   0.00895236   8.95e-03    1.5e-02  OK (abs)
+Convergencia VED: error(1e4) / error(1e6)                          10      9.95802   4.20e-02    1.0e+00  OK (abs)
+Convergencia HED: error(1e4) / error(1e6)                          10      9.97509   2.49e-02    1.0e+00  OK (abs)
+max |R_VED - (P_aire + P_diel)| / R, er = 3,4                       0  2.53601e-14   2.54e-14    1.0e-08  OK (abs)
+max |R_HED - (P_aire + P_diel)| / R, er = 3,4                       0  1.34212e-14   1.34e-14    1.0e-08  OK (abs)
+max |R_VED propagante - (2.28)|, 0,01 <= h <= 2,5                   0    5.687e-06   5.69e-06    1.0e-04  OK (abs)
+Disipacion VED, h = 0,01 (cuasiestatica)                      6.40269      6.50064   1.53e-02    5.0e-02  OK (rel)
+Disipacion HED, h = 0,01 (cuasiestatica)                      3.20134       3.2242   7.14e-03    5.0e-02  OK (rel)
+R_VED / R11 exacta, h = 2,5                                         1     0.999096   9.04e-04    1.0e-02  OK (abs)
+R_HED / R11 exacta, h = 2,5                                         1     0.999417   5.83e-04    1.0e-02  OK (abs)
+
+Valores informativos:
+  Concreto sin perdidas, h = 0: R_VED / R11 = 3.1170, R_HED / R11 = 1.7372
+  Fraccion de la potencia que entra al dielectrico, h = 0: VED 0.883, HED 0.900
+  Diferencia maxima entre el tramo propagante exacto del HED y (2.29): 0.1002
+
+  Concreto con perdidas (3,4 - j0,041):
+   h/lambda | R_VED exacta  imagenes  Fresnel | R_HED exacta  imagenes  Fresnel
+       0.01 |     9.3975    0.7731    0.7839 |     4.8283    0.5848    0.4321
+       0.05 |     2.2970    0.7816    0.7804 |     1.2649    0.6157    0.4580
+       0.10 |     1.7369    0.8067    0.7711 |     1.0373    0.7043    0.5320
+       0.20 |     1.2296    0.8874    0.7491 |     1.0089    0.9570    0.7556
+       0.30 |     1.0287    0.9687    0.7487 |     1.0842    1.1261    0.9459
+       0.50 |     0.9762    1.0173    0.8493 |     0.9877    0.9842    0.9758
+       1.00 |     0.9943    1.0043    0.9566 |     0.9968    0.9960    0.9937
+       2.50 |     0.9991    1.0007    0.9926 |     0.9994    0.9994    0.9989
+   h/lambda | D_VED exacta  imagenes  Fresnel | D_HED exacta  imagenes  Fresnel
+       0.01 |     0.1261    1.1586    1.5115 |     0.1553    0.8857    1.7354
+       0.05 |     0.5125    1.1460    1.5086 |     0.7247    1.1968    2.0017
+       0.10 |     0.6693    1.1104    1.5077 |     1.3157    1.9223    2.5654
+       0.20 |     0.9490    1.1524    1.5577 |     2.3363    2.8826    3.1197
+       0.30 |     1.2204    1.3800    1.6767 |     2.6412    2.6730    3.0274
+       0.50 |     1.6442    1.7585    1.8898 |     3.6328    3.0585    3.6769
+       1.00 |     2.5918    2.1141    2.6940 |     4.5134    3.0221    4.5275
+       2.50 |     4.0615    2.2351    4.0882 |     5.3070    3.0121    5.3090
+
+  Error relativo frente a la referencia exacta (%):
+   Magnitud | max h>=0,05: imagenes  Fresnel | max h>=0,5: imagenes  Fresnel | h desde la cual < 5 %: imagenes  Fresnel
+   R_VED    |                 66.0     66.0 |                 4.2     13.0 |                            0.48     0.86
+   R_HED    |                 51.3     63.8 |                 2.6      2.6 |                            0.21     0.42
+   D_VED    |                123.6    194.4 |                45.0     14.9 |                             NaN     0.89
+   D_HED    |                 65.1    176.2 |                43.3      2.7 |                             NaN     0.42
+
+13 casos, 0 fallas
+RESULTADO: OK
+Codigo de salida: 0
+Tiempo total: 13.7 s
