@@ -2,7 +2,7 @@
 
 [Read in English](README.md)
 
-Scripts de GNU Octave que aplican el método de imágenes a un dipolo eléctrico corto sobre un plano de tierra. El plano puede ser un conductor eléctrico perfecto (*Perfect Electric Conductor*, PEC) o un dieléctrico. En el caso dieléctrico, los scripts comparan el modelo de imágenes estáticas de Fano [1] con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Calculan patrones de radiación, resistencia de radiación y directividad máxima en función de la altura normalizada h/λ, y comparan los dos modelos con la solución exacta que da la integral de Sommerfeld. Por último, extienden el método de imágenes con imágenes en profundidades complejas (DCIM) [3], que reproducen la solución exacta. No se necesitan paquetes de Octave.
+Scripts de GNU Octave que aplican el método de imágenes a un dipolo eléctrico corto sobre un plano de tierra. El plano puede ser un conductor eléctrico perfecto (*Perfect Electric Conductor*, PEC) o un dieléctrico. En el caso dieléctrico, los scripts comparan el modelo de imágenes estáticas de Fano [1] con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Calculan patrones de radiación, resistencia de radiación y directividad máxima en función de la altura normalizada h/λ, y comparan los dos modelos con la solución exacta que da la integral de Sommerfeld. Por último, aplican el método de imágenes complejas (DCIM) [3, 4, 5], conocido de los dipolos sobre tierra y de las microcintas, como cierre del modelo de Fano; reproduce la solución exacta. No se necesitan paquetes de Octave.
 
 El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pdf)).
 
@@ -13,7 +13,7 @@ El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pd
 - Directividad máxima D<sub>máx</sub> en función de h/λ.
 - Comparación entre el modelo de imágenes y el modelo espectral de Fresnel: coeficientes de reflexión angulares, resistencia de radiación y directividad, curva de error relativo y mapas 2-D de error en función de h/λ y ε<sub>r</sub>.
 - Resistencia de radiación exacta con la integral de Sommerfeld evaluada en el dipolo, y el error de los dos modelos frente a ella, en resistencia y en directividad.
-- Modelo de imágenes complejas: la imagen cuasiestática más N imágenes en profundidades complejas, con la resistencia de radiación en forma cerrada, y su error frente a la solución exacta para N de 0 a 10.
+- Modelo de imágenes complejas (un método conocido, aplicado aquí como verificación del modelo de Fano): la imagen cuasiestática más N imágenes en profundidades complejas, con la resistencia de radiación en forma cerrada, y su error frente a la solución exacta para N de 0 a 10.
 
 Se evalúan cuatro medios: espacio libre, PEC, concreto sin pérdidas (ε<sub>r</sub> = 3,4) y concreto con pérdidas a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041).
 
@@ -139,6 +139,10 @@ La solución exacta supone un dipolo infinitesimal sobre un semiespacio homogén
 [2] L. Novotny y B. Hecht, Principles of Nano-Optics, 2.ª ed. Cambridge: Cambridge University Press, 2012. [En línea]. Disponible: https://doi.org/10.1017/CBO9780511794193
 
 [3] Y. L. Chow, J. J. Yang, D. G. Fang y G. E. Howard, "A closed-form spatial Green's function for the thick microstrip substrate," IEEE Transactions on Microwave Theory and Techniques, vol. 39, n.º 3, pp. 588–592, 1991. [En línea]. Disponible: https://doi.org/10.1109/22.75309
+
+[4] D. G. Fang, J. J. Yang y G. Y. Delisle, "Discrete image theory for horizontal electric dipoles in a multilayered medium," IEE Proceedings H - Microwaves, Antennas and Propagation, vol. 135, n.º 5, p. 297, 1988. [En línea]. Disponible: https://doi.org/10.1049/ip-h-2.1988.0062
+
+[5] I. Lindell y E. Alanen, "Exact image theory for the Sommerfeld half-space problem, part III: General formulation," IEEE Transactions on Antennas and Propagation, vol. 32, n.º 10, pp. 1027–1032, 1984. [En línea]. Disponible: https://doi.org/10.1109/TAP.1984.1143204
 
 ## Licencia
 

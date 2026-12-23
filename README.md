@@ -2,7 +2,7 @@
 
 [Leer en español](README.es.md)
 
-GNU Octave scripts that apply the method of images to a short electric dipole above a ground plane. The plane is either a perfect electric conductor (PEC) or a dielectric. For the dielectric case, the scripts compare the static image model of Fano [1] with a plane-wave spectral model based on the Fresnel reflection coefficients. They compute radiation patterns, radiation resistance and maximum directivity as a function of the normalized height h/λ, and check both models against the exact solution given by the Sommerfeld integral. Finally, they extend the method of images with images at complex depths (DCIM) [3], which reproduce the exact solution. No Octave packages are needed.
+GNU Octave scripts that apply the method of images to a short electric dipole above a ground plane. The plane is either a perfect electric conductor (PEC) or a dielectric. For the dielectric case, the scripts compare the static image model of Fano [1] with a plane-wave spectral model based on the Fresnel reflection coefficients. They compute radiation patterns, radiation resistance and maximum directivity as a function of the normalized height h/λ, and check both models against the exact solution given by the Sommerfeld integral. Finally, they apply the complex image method (DCIM) [3, 4, 5], known from dipoles over ground and from microstrip analysis, as a completion of the Fano model; it reproduces the exact solution. No Octave packages are needed.
 
 The full technical report is in Spanish: [Informe.md](Informe.md) ([PDF](Informe.pdf)).
 
@@ -15,7 +15,7 @@ The full technical report is in Spanish: [Informe.md](Informe.md) ([PDF](Informe
 - Maximum directivity D<sub>max</sub> as a function of h/λ.
 - Comparison between the image model and the Fresnel spectral model: angular reflection coefficients, radiation resistance and directivity, relative error curve and 2-D error maps over h/λ and ε<sub>r</sub>.
 - Exact radiation resistance from the Sommerfeld integral evaluated at the dipole, and the error of both models against it, for resistance and directivity.
-- Complex image model: the quasi-static image plus N images at complex depths, with closed-form radiation resistance, and its error against the exact solution for N = 0 to 10.
+- Complex image model (a known method, applied here as a check of the Fano model): the quasi-static image plus N images at complex depths, with closed-form radiation resistance, and its error against the exact solution for N = 0 to 10.
 
 Four media are evaluated: free space, PEC, lossless concrete (ε<sub>r</sub> = 3.4) and lossy concrete at 2 GHz (ε<sub>r</sub> = 3.4 − j0.041).
 
@@ -141,6 +141,10 @@ The exact solution assumes an infinitesimal dipole over a homogeneous, infinite 
 [2] L. Novotny and B. Hecht, Principles of Nano-Optics, 2nd ed. Cambridge: Cambridge University Press, 2012. [Online]. Available: https://doi.org/10.1017/CBO9780511794193
 
 [3] Y. L. Chow, J. J. Yang, D. G. Fang and G. E. Howard, "A closed-form spatial Green's function for the thick microstrip substrate," IEEE Transactions on Microwave Theory and Techniques, vol. 39, no. 3, pp. 588–592, 1991. [Online]. Available: https://doi.org/10.1109/22.75309
+
+[4] D. G. Fang, J. J. Yang and G. Y. Delisle, "Discrete image theory for horizontal electric dipoles in a multilayered medium," IEE Proceedings H - Microwaves, Antennas and Propagation, vol. 135, no. 5, p. 297, 1988. [Online]. Available: https://doi.org/10.1049/ip-h-2.1988.0062
+
+[5] I. Lindell and E. Alanen, "Exact image theory for the Sommerfeld half-space problem, part III: General formulation," IEEE Transactions on Antennas and Propagation, vol. 32, no. 10, pp. 1027–1032, 1984. [Online]. Available: https://doi.org/10.1109/TAP.1984.1143204
 
 ## License
 
