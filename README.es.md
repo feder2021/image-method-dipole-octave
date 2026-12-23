@@ -57,7 +57,7 @@ Desde la raíz del repositorio, en Windows con la instalación por defecto, en P
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(); exit"
 ```
 
-La ejecución escribe las 17 figuras en `pics/` y tardó 52,2 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)). Las 16 figuras que existían antes de agregar el modelo de imágenes complejas se regeneraron idénticas, byte a byte.
+La ejecución escribe las 17 figuras en `pics/` y tardó 52,2 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)).
 
 Solo se probó este comando. No se probó la ejecución en Linux ni en macOS.
 

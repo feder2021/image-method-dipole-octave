@@ -103,8 +103,6 @@ Quedaron fuera:
 - La onda de superficie en el diagrama de radiación. La resistencia exacta incluye todo el espectro del campo, pero la directividad se calculó con el campo lejano de la onda espacial (sección 2.1.6).
 - La difracción en los bordes del plano y los planos finitos o no homogéneos.
 
-No se incluyó una comparación con sistemas similares, porque el trabajo es un estudio de modelos y no un producto.
-
 ---
 
 ## 2. Introducción específica
@@ -583,8 +581,6 @@ Un script se puede ejecutar por separado reemplazando `run_all()` por su nombre,
 ### 4.1 Ejecución y reproducibilidad
 
 Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los nueve pasos sin errores ni advertencias y un tiempo total de 52,2 s. Se generaron las 17 figuras.
-
-Las figuras se compararon byte a byte con las de la versión 0.1, guardadas antes de los cambios. Las 15 fueron idénticas después de agregar la salida de valores de la versión 0.2 y la referencia exacta de la versión 0.3, que solo agregó la Figura 4.16. Después se tradujeron al inglés los rótulos, de modo que las figuras actuales ya no son las de la versión 0.1. Con el modelo de imágenes complejas de la versión 0.4, que solo agregó la Figura 4.17, las 16 figuras anteriores fueron idénticas a las de la versión 0.3. Esto comprueba que el cálculo y la impresión son deterministas en la misma versión de Octave. No comprueba que los resultados sean correctos: esa verificación es la de la sección 4.6.
 
 El trabajo fue teórico y computacional. No se hicieron mediciones físicas.
 
