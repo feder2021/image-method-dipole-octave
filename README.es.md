@@ -30,7 +30,7 @@ LICENSE       licencia MIT
 
 | Script | Salida en `pics/` |
 | :----- | :---------------- |
-| `run_all.m` | Ejecuta en orden los nueve scripts siguientes que generan figuras |
+| `run_all.m` | Ejecuta en orden los diez scripts siguientes que generan figuras |
 | `radiation_patterns.m` | `VED_Polar_dB_h_*.png` (h/λ = 0,001; 0,5; 1,0) y `HED_Polar_dB_h_*.png` (h/λ = 0,25; 0,5; 1,0) |
 | `radiation_resistance.m` | `Radiation_Resistance_VED.png`, `Radiation_Resistance_HED.png` |
 | `directivity.m` | `Directivity_VED.png`, `Directivity_HED.png` |
@@ -41,6 +41,7 @@ LICENSE       licencia MIT
 | `sommerfeld_reference.m` | `Sommerfeld_Reference_Three_Models.png` |
 | `sommerfeld_dipole.m` | No genera figuras. Resistencia de radiación exacta para cualquier ε<sub>r</sub> y alturas; la usan el script anterior y las pruebas |
 | `complex_images_study.m` | `Complex_Images_Convergence.png` |
+| `complex_images_comparison.m` | `Complex_Images_Comparison.png` |
 | `complex_images_fit.m`, `complex_images_model.m` | No generan figuras. Ajuste de las imágenes complejas de un material, y resistencia de radiación y directividad con ellas |
 | `exact_directivity.m` | No genera figuras. Directividad máxima exacta a partir de la resistencia exacta |
 
@@ -57,7 +58,7 @@ Desde la raíz del repositorio, en Windows con la instalación por defecto, en P
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(); exit"
 ```
 
-La ejecución escribe las 17 figuras en `pics/` y tardó 52,2 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)).
+La ejecución escribe las 18 figuras en `pics/` y tardó 66,7 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)).
 
 Solo se probó este comando. No se probó la ejecución en Linux ni en macOS.
 

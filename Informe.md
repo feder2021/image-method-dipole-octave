@@ -16,7 +16,7 @@ Repositorio: [image-method-dipole-octave](https://github.com/feder2021/image-met
 
 ## Resumen
 
-Se estudió el método de imágenes aplicado a un dipolo eléctrico corto situado a una altura h sobre un plano de tierra. Se desarrollaron las expresiones de campo lejano, resistencia de radiación y directividad máxima para el dipolo vertical y el horizontal, primero sobre un conductor eléctrico perfecto y luego sobre un dieléctrico, con el modelo de imágenes de Fano [1]. Ese modelo se comparó con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Los dos modelos se compararon además con una referencia exacta, la integral de Sommerfeld evaluada en el propio dipolo. Los cálculos se implementaron en catorce archivos de GNU Octave 8.1.0, que generan 17 figuras en 52,2 s. Tres pruebas automáticas, de 23, 13 y 20 casos, compararon los resultados con límites analíticos, con integraciones numéricas independientes y con un balance de potencia entre el aire y el dieléctrico, y todos los casos pasaron. El escenario de evaluación fue concreto a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041). Cerca del plano, la resistencia de radiación exacta no bajó, como predicen los dos modelos, sino que subió: sobre concreto sin pérdidas y en h = 0 valió 3,12 R<sub>11</sub> para el dipolo vertical y 1,74 R<sub>11</sub> para el horizontal, porque el 88 % y el 90 % de la potencia entra al concreto por el campo cercano, un efecto que ninguno de los dos modelos incluye. Por encima de h = 0,5λ, la resistencia del modelo de imágenes quedó a menos del 4,2 % de la exacta, mejor que la del modelo de Fresnel (13,0 % para el dipolo vertical). La directividad del modelo de Fresnel quedó a menos del 5 % de la exacta desde h = 0,89λ (vertical) y h = 0,42λ (horizontal), mientras que la del modelo de imágenes difirió hasta un 45,0 % y un 43,3 %, porque su imagen de amplitud fija no reproduce la reflexión casi total en incidencia rasante. Por último, se aplicó el método de imágenes complejas (DCIM), conocido en la literatura de dipolos sobre tierra y de microcintas, como cierre del modelo de Fano. Con la imagen cuasiestática y nueve imágenes complejas por polarización, ajustadas una sola vez para el concreto, la resistencia y la directividad quedaron a menos del 0,05 % de la solución exacta entre 0,01λ y 2,5λ, incluida la región cercana al plano. El ajuste estándar del DCIM, que muestrea solo un camino complejo, reprodujo la resistencia pero no la directividad, y hubo que ajustar las amplitudes también en los ángulos reales.
+Se estudió el método de imágenes aplicado a un dipolo eléctrico corto situado a una altura h sobre un plano de tierra. Se desarrollaron las expresiones de campo lejano, resistencia de radiación y directividad máxima para el dipolo vertical y el horizontal, primero sobre un conductor eléctrico perfecto y luego sobre un dieléctrico, con el modelo de imágenes de Fano [1]. Ese modelo se comparó con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Los dos modelos se compararon además con una referencia exacta, la integral de Sommerfeld evaluada en el propio dipolo. Los cálculos se implementaron en quince archivos de GNU Octave 8.1.0, que generan 18 figuras en 66,7 s. Tres pruebas automáticas, de 23, 13 y 20 casos, compararon los resultados con límites analíticos, con integraciones numéricas independientes y con un balance de potencia entre el aire y el dieléctrico, y todos los casos pasaron. El escenario de evaluación fue concreto a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041). Cerca del plano, la resistencia de radiación exacta no bajó, como predicen los dos modelos, sino que subió: sobre concreto sin pérdidas y en h = 0 valió 3,12 R<sub>11</sub> para el dipolo vertical y 1,74 R<sub>11</sub> para el horizontal, porque el 88 % y el 90 % de la potencia entra al concreto por el campo cercano, un efecto que ninguno de los dos modelos incluye. Por encima de h = 0,5λ, la resistencia del modelo de imágenes quedó a menos del 4,2 % de la exacta, mejor que la del modelo de Fresnel (13,0 % para el dipolo vertical). La directividad del modelo de Fresnel quedó a menos del 5 % de la exacta desde h = 0,89λ (vertical) y h = 0,42λ (horizontal), mientras que la del modelo de imágenes difirió hasta un 45,0 % y un 43,3 %, porque su imagen de amplitud fija no reproduce la reflexión casi total en incidencia rasante. Por último, se aplicó el método de imágenes complejas (DCIM), conocido en la literatura de dipolos sobre tierra y de microcintas, como cierre del modelo de Fano. Con la imagen cuasiestática y nueve imágenes complejas por polarización, ajustadas una sola vez para el concreto, la resistencia y la directividad quedaron a menos del 0,05 % de la solución exacta entre 0,01λ y 2,5λ, incluida la región cercana al plano. El ajuste estándar del DCIM, que muestrea solo un camino complejo, reprodujo la resistencia pero no la directividad, y hubo que ajustar las amplitudes también en los ángulos reales.
 
 ## Registro de versiones
 
@@ -27,7 +27,7 @@ Tabla 0.1. Registro de versiones del proyecto.
 | 0.1 | Versión original del código. Se terminó de escribir en esta fecha | 11/08/2026 |
 | 0.2 | Cinco scripts devuelven los valores que calculan, sin cambios en los cálculos ni en las figuras, y alta de la prueba de límites analíticos (sección 4.6) | 22/12/2026 |
 | 0.3 | Alta de la referencia exacta de Sommerfeld (secciones 2.1.6 y 4.7): `sommerfeld_dipole.m`, `sommerfeld_reference.m` y la prueba `test_sommerfeld.m`. Los cálculos y las figuras anteriores no cambiaron | 22/12/2026 |
-| 0.4 | Alta del modelo de imágenes complejas (secciones 2.1.7 y 4.8): `complex_images_fit.m`, `complex_images_model.m`, `complex_images_study.m`, `exact_directivity.m` y la prueba `test_complex_images.m`. Los cálculos y las figuras anteriores no cambiaron | 23/12/2026 |
+| 0.4 | Alta del modelo de imágenes complejas (secciones 2.1.7 y 4.8): `complex_images_fit.m`, `complex_images_model.m`, `complex_images_study.m`, `complex_images_comparison.m`, `exact_directivity.m` y la prueba `test_complex_images.m`. Los cálculos y las figuras anteriores no cambiaron | 23/12/2026 |
 | 1.0 | Versión final | (a completar) |
 
 ## Índice
@@ -53,7 +53,6 @@ Tabla 0.1. Registro de versiones del proyecto.
    - [4.6 Verificación del algoritmo](#46-verificación-del-algoritmo)
    - [4.7 Comparación con la solución exacta](#47-comparación-con-la-solución-exacta)
    - [4.8 Modelo de imágenes complejas](#48-modelo-de-imágenes-complejas)
-   - [4.9 Defectos encontrados](#49-defectos-encontrados)
 5. [Conclusiones](#5-conclusiones)
    - [5.1 Resultados obtenidos](#51-resultados-obtenidos)
    - [5.2 Limitaciones](#52-limitaciones)
@@ -506,6 +505,7 @@ Tabla 3.2. Mallas de cálculo de cada script.
 | `parametric_map_2d.m` | 120 puntos en [0,01, 2,5] | 600 puntos en [0, π/2] | 70 valores de ε<sub>r</sub> en [2, 10] |
 | `sommerfeld_reference.m` | 250 puntos en [0,01, 2,5]; además h = 0 sin pérdidas | 4001 puntos en [0, π/2] (directividad) | Integración adaptativa (`integral`) de (2.32) y (2.33), tolerancia relativa 10<sup>−10</sup> |
 | `complex_images_study.m` | 250 puntos en [0,01, 2,5] | 4001 puntos en [0, π/2] (directividad) | N de 0 a 10. Ajuste con 200 muestras en el camino complejo (T<sub>0</sub> = 20) y 200 en ángulos reales |
+| `complex_images_comparison.m` | 250 puntos en [0,01, 2,5] | 4001 puntos en [0, π/2] (directividad) | N = 9. Además, lo que usan `sommerfeld_reference.m` y `dielectric_analysis.m` |
 
 ### 3.2 Procedimiento de cálculo
 
@@ -531,7 +531,7 @@ Tabla 3.3. Scripts y figuras que generan.
 
 | Script | Qué calcula | Figuras |
 | :----- | :---------- | :------ |
-| `run_all.m` | Ejecuta en orden los nueve scripts que generan figuras | Todas |
+| `run_all.m` | Ejecuta en orden los diez scripts que generan figuras | Todas |
 | `radiation_patterns.m` | Diagramas polares en dB, ecuaciones (2.7), (2.12), (2.19) y (3.1) | 4.1 a 4.6 |
 | `radiation_resistance.m` | R<sub>t</sub>/R<sub>11</sub> por el modelo de imágenes, ecuaciones (2.13), (2.15), (2.22) y (2.23) | 4.7 y 4.8 |
 | `directivity.m` | D<sub>máx</sub> por el modelo de imágenes, ecuaciones (2.14), (2.16) y (2.24) | 4.9 y 4.10 |
@@ -545,6 +545,7 @@ Tabla 3.3. Scripts y figuras que generan.
 | `complex_images_fit.m` | Imágenes complejas de un material, ecuación (2.36), por haz de matrices y mínimos cuadrados | – |
 | `complex_images_model.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> con imágenes complejas, ecuaciones (2.37) a (2.39) | – |
 | `complex_images_study.m` | Error del modelo de imágenes complejas frente a la solución exacta en función de N | 4.17 |
+| `complex_images_comparison.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> exactas, de Fano, de Fresnel y de imágenes complejas (N = 9) sobre concreto con pérdidas | 4.18 |
 
 ### 3.4 Ejecución y uso
 
@@ -580,7 +581,7 @@ Un script se puede ejecutar por separado reemplazando `run_all()` por su nombre,
 
 ### 4.1 Ejecución y reproducibilidad
 
-Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los nueve pasos sin errores ni advertencias y un tiempo total de 52,2 s. Se generaron las 17 figuras.
+Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los diez pasos sin errores ni advertencias y un tiempo total de 66,7 s. Se generaron las 18 figuras.
 
 El trabajo fue teórico y computacional. No se hicieron mediciones físicas.
 
@@ -906,27 +907,15 @@ De la figura y las tablas se observó lo siguiente:
 - Con las amplitudes ajustadas también en ángulos reales, desde N = 5 los cuatro errores quedaron por debajo del 1,3 %, y con N = 9 por debajo del 0,05 %. Con N = 9, el ajuste se apartó en los ángulos reales hasta 2,3 × 10<sup>−4</sup> en r<sub>p</sub> y 1,1 × 10<sup>−3</sup> en r<sub>s</sub>, a cambio de un residuo mayor sobre el camino (1,9 × 10<sup>−4</sup> y 4,0 × 10<sup>−3</sup>).
 - La convergencia no fue monótona. Con N = 2 a 4, el error de la resistencia fue mayor que con el ajuste estándar, hasta 48,64 % con N = 2: con pocos exponentes, los mínimos cuadrados reparten el error entre el camino y los ángulos reales. Con N = 7 y N = 10 el error subió respecto de N = 6 y N = 9. Por eso N se eligió por comparación con la solución exacta y no con un criterio propio del ajuste.
 - Frente al modelo de Fano, el error máximo de la resistencia del VED pasó de hasta el 66,0 % para h ≥ 0,05λ (Tabla 4.5) a 0,024 % en todo el rango, y el de la directividad, del 123,6 % (VED) y el 65,1 % (HED) al 0,014 % y el 0,047 %. El modelo reproduce también la región cercana al plano, donde la resistencia exacta sube por el tramo evanescente. Ahí aparece el mayor error de la resistencia (Figura 4.17 c), que aun así quedó por debajo del 0,03 %.
+
+La Figura 4.18 repite la comparación de la Figura 4.16 con el modelo de imágenes complejas de N = 9 (trazo verde). Su curva coincide con la solución exacta en los cuatro paneles, incluida la región cercana al plano, donde los modelos de Fano y de Fresnel se apartan de ella. El error, que a esta escala no se distingue, es el de la Figura 4.17 y la Tabla 4.7.
+
+<p align="center"><img src="pics/Complex_Images_Comparison.png" width="720"></p>
+
+<p align="center">Figura 4.18. Resistencia de radiación (a, b) y directividad máxima (c, d) sobre concreto con pérdidas: solución exacta de Sommerfeld (negro), modelo de imágenes de Fano (rojo), modelo de Fresnel (azul, trazos) y modelo de imágenes complejas con N = 9 (verde, trazos).</p>
 - Sin pérdidas, con ε<sub>r</sub> = 3,4, los errores con N = 9 fueron similares, de hasta 0,051 %.
 - Con N = 9 y otros materiales, el error máximo fue del 0,93 % para ε<sub>r</sub> = 10 − j0,5 y del 5,5 % para ε<sub>r</sub> = 25 (registro de la prueba, 100 alturas). Con ε<sub>r</sub> mayor hacen falta más imágenes. Una causa probable es que el ángulo de Brewster se acerca a la incidencia rasante y r<sub>p</sub> cambia más rápido cerca de θ = 90°.
 - Con N = 9, la imagen cuasiestática vale Δ = 0,545 − j0,004. Las otras nueve tienen Im{c<sub>i</sub>} entre 0,073 y 2,40, de modo que la parte real de su profundidad supera a h en entre 0,012λ y 0,38λ.
-
-### 4.9 Defectos encontrados
-
-Durante la preparación del repositorio se encontraron los problemas de la Tabla 4.8. Los cambios en el código fueron la salida de valores de la versión 0.2, la referencia exacta de la versión 0.3 y el modelo de imágenes complejas de la versión 0.4. Ninguno modificó los cálculos de las figuras anteriores.
-
-Tabla 4.8. Defectos y observaciones encontrados.
-
-| Defecto u observación | Síntoma | Tratamiento |
-| :-------------------- | :------ | :---------- |
-| El archivo de trabajo `prueba.m` definía una segunda función `directividad()` | Si estaba en la misma carpeta, Octave podía ejecutar una versión en lugar de la otra | Se excluyó del repositorio |
-| El encabezado de `run_all.m` pide Octave 8.2.0 o superior | Los ensayos se hicieron con la 8.1.0 sin errores | Se documentó la 8.1.0 como versión ensayada. El encabezado no se cambió |
-| `octave-cli` no imprime figuras sin pantalla | Error `print: rendering with fltk toolkit requires visible figure (DISPLAY='')` en la primera figura | Se documentó el uso de `octave.exe --no-gui` (sección 3.4) |
-| El lanzador `octave-launch.exe` devuelve siempre el código de salida 0 | Con un error introducido a propósito, la prueba informó 2 fallas, pero el proceso terminó con código 0 | Se usó `mingw64\bin\octave.exe --no-gui`, que devuelve el código de Octave |
-| La escala de color del mapa del HED queda dominada por el error cerca de ε<sub>r</sub> = 2 | El resto del mapa se ve uniforme aunque el error sobre el concreto llegue al 43,3 % en h = 2,5λ | Se aclaró en la sección 4.5 |
-| Algunas afirmaciones del informe original no coincidían con las figuras | Por ejemplo, que el HED mostraba una concordancia excelente entre los modelos, o que su error de resistencia estaba entre el 32 % y el 35 % en todo el tramo h < 0,2λ | Se redactaron según lo que muestran las figuras (sección 4.5) |
-| El informe original concluía que el modelo de imágenes servía para estimar la resistencia muy cerca del plano | La solución exacta muestra que, por debajo de h ≈ 0,3λ, ambos modelos subestiman la resistencia en hasta un 66 % | Se corrigió la conclusión (sección 5.1) |
-| Durante el desarrollo de la referencia, el caso ε<sub>r</sub> = 1 daba un error de 2 × 10<sup>−8</sup> en lugar de 0 | Cerca de la incidencia rasante, cos θ y √(1 − sin<sup>2</sup>θ) difieren por redondeo, y el coeficiente de reflexión no se anulaba | Se calculó s<sub>z2</sub> como √((ε<sub>r</sub> − 1) + s<sub>z</sub><sup>2</sup>), que es igual en lo matemático y exacta para ε<sub>r</sub> = 1 |
-| Durante el desarrollo del modelo de imágenes complejas, el caso ε<sub>r</sub> = 1 daba NaN | Sin interfaz, el coeficiente vale 0/0 en incidencia rasante (u = 0), que es una de las muestras del ajuste | Con ε<sub>r</sub> = 1, `complex_images_fit.m` devuelve cero imágenes sin hacer el ajuste |
 
 ---
 
@@ -984,7 +973,7 @@ Se usó Claude Code (Anthropic) como asistente en la publicación del proyecto, 
 
 - organización del repositorio y redacción de los README y de este informe a partir del informe original;
 - recorte de las figuras geométricas y diagrama de flujo de la Figura 3.1;
-- revisión de las afirmaciones del informe original contra las figuras generadas, que dio lugar a las correcciones de la Tabla 4.8;
+- revisión de las afirmaciones del informe original contra las figuras generadas;
 - referencia exacta de Sommerfeld de la versión 0.3: código, prueba y secciones 2.1.6 y 4.7;
 - modelo de imágenes complejas de la versión 0.4: código, prueba y secciones 2.1.7 y 4.8.
 

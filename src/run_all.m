@@ -43,6 +43,9 @@ function run_all()
     disp('9. Running convergence study of the complex image model (DCIM)...');
     complex_images_study();
 
+    disp('10. Running comparison of the complex image model with the other models...');
+    complex_images_comparison();
+
     disp('=====================================================');
     disp('  PROCESS COMPLETE! ALL FIGURES GENERATED.           ');
     disp('=====================================================');
