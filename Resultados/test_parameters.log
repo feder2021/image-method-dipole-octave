@@ -1,0 +1,29 @@
+Test of the parameters of the scripts
+GNU Octave 8.1.0
+
+Case                                                         Expected     Obtained      Error  Tolerance  Status
+|er - (3.4 - j0.041)|, default                                      0            0   0.00e+00    0.0e+00  OK (abs)
+Output folder is pics, default                                      1            1   0.00e+00    0.0e+00  OK (abs)
+er given by the user is kept                                        0            0   0.00e+00    0.0e+00  OK (abs)
+Fields not given keep their default (material)                      1            1   0.00e+00    0.0e+00  OK (abs)
+max |R_VED - closed form|, er = 6 - j0.1                            0            0   0.00e+00    1.0e-10  OK (abs)
+max |R_HED - closed form|, er = 6 - j0.1                            0            0   0.00e+00    1.0e-10  OK (abs)
+Free space and PEC do not depend on er (R_VED PEC, h -> 0)            2            2   7.89e-08    1.0e-03  OK (rel)
+The permittivity changes the result: max |dR_VED| > 0.01            1            1   0.00e+00    0.0e+00  OK (abs)
+max |R_VED exact - sommerfeld_dipole|, er = 6 - j0.1                0            0   0.00e+00    1.0e-12  OK (abs)
+max |R_HED exact - sommerfeld_dipole|, er = 6 - j0.1                0            0   0.00e+00    1.0e-12  OK (abs)
+Heights of the result equal those given                             0            0   0.00e+00    0.0e+00  OK (abs)
+Fano and Fresnel results finite over the given range                1            1   0.00e+00    0.0e+00  OK (abs)
+Figures written to the folder given (resistance)                    1            1   0.00e+00    0.0e+00  OK (abs)
+Polar pattern with the height given (VED, h = 0.3)                  1            1   0.00e+00    0.0e+00  OK (abs)
+Polar pattern with the height given (HED, h = 0.3)                  1            1   0.00e+00    0.0e+00  OK (abs)
+Rejects Im(er) > 0                                                  1            1   0.00e+00    0.0e+00  OK (abs)
+Rejects Re(er) < 1                                                  1            1   0.00e+00    0.0e+00  OK (abs)
+Rejects heights <= 0                                                1            1   0.00e+00    0.0e+00  OK (abs)
+Rejects an unknown parameter                                        1            1   0.00e+00    0.0e+00  OK (abs)
+Rejects parameters that are not a struct                            1            1   0.00e+00    0.0e+00  OK (abs)
+
+20 cases, 0 failures
+RESULT: OK
+Total time: 18.4 s
+Exit code: 0

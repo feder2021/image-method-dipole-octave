@@ -1,20 +1,24 @@
-function r = complex_images_comparison()
+function r = complex_images_comparison(p)
 % =========================================================================
 % COMPLEX IMAGE MODEL AGAINST THE EXACT REFERENCE, THE FANO IMAGE MODEL AND
 % THE FRESNEL MODEL, OVER LOSSY CONCRETE AT 2 GHz
 % Same quantities and layout as sommerfeld_reference.m, with the model of
 % N = 9 complex images added (complex_images_fit.m, complex_images_model.m).
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
 % =========================================================================
 
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, linspace(0.01, 2.5, 250));
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
-    er_lossy = 3.4 - 1i * 0.041;
+    er_lossy = p.er;
     N = 9;
 
     % Exact reference, Fano and Fresnel models on the same height grid
-    s = sommerfeld_reference();
+    s = sommerfeld_reference(p);
     h_lambda = s.h_lambda;
 
     % Complex image model
@@ -53,7 +57,7 @@ function r = complex_images_comparison()
         plot(h_lambda, Y{k,2}, '-',  'Color', col_img,     'LineWidth', 1.4, 'DisplayName', 'Images (Fano)');
         plot(h_lambda, Y{k,3}, '--', 'Color', col_fresnel, 'LineWidth', 1.4, 'DisplayName', 'Fresnel');
         plot(h_lambda, Y{k,4}, '--', 'Color', col_dcim,    'LineWidth', 1.8, 'DisplayName', sprintf('Complex images (N = %d)', N));
-        grid on; box on; xlim([0 2.5]); ylim(ylims{k});
+        grid on; box on; xlim([0 max(h_lambda)]); apply_ylim(p, ylims{k});
         xlabel('Normalized Height (h / \lambda)', 'FontSize', 10, 'FontWeight', 'bold');
         ylabel(ylabels{k}, 'FontSize', 10, 'FontWeight', 'bold');
         title(titles{k}, 'FontSize', 11, 'FontWeight', 'bold');
@@ -64,7 +68,7 @@ function r = complex_images_comparison()
         end
     end
 
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig, file_path, '-dpng', '-r300');
     close(fig);
 

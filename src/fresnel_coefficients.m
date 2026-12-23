@@ -1,12 +1,16 @@
-function r = fresnel_coefficients()
+function r = fresnel_coefficients(p)
 % =========================================================================
 % ANGULAR SPECTRUM OF THE FRESNEL REFLECTION COEFFICIENTS
 % Magnitude and phase for TM (VED) and TE (HED) polarization
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
 % =========================================================================
 
-    % Check that the output folder exists
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    % Parameters and output folder
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, []);
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
     % Angular grid for the continuous incidence spectrum (0 to 90 degrees)
@@ -14,7 +18,7 @@ function r = fresnel_coefficients()
     theta     = theta_deg * pi / 180;
 
     % Dielectric properties of concrete
-    er_lossy = 3.4 - 1i * 0.041; % Lossy complex concrete at 2 GHz
+    er_lossy = p.er; % Lossy complex concrete at 2 GHz
 
     %% =========================================================================
     % 1. FRESNEL COEFFICIENTS (TM / PARALLEL AND TE / PERPENDICULAR)
@@ -54,10 +58,15 @@ function r = fresnel_coefficients()
     ylabel('Magnitude |\Gamma|', 'FontSize', 11, 'FontWeight', 'bold');
     legend([p1, p2], {'Parallel (\Gamma_{||}) - VED', 'Perpendicular (\Gamma_{\perp}) - HED'}, ...
            'Location', 'southwest', 'FontSize', 10);
-    title(sprintf('Fresnel Reflection Coefficients (Concrete: \\epsilon_r^* = %.2f - j%.3f)', ...
-          real(er_lossy), -imag(er_lossy)), 'FontSize', 12, 'FontWeight', 'bold');
+    if isempty(p.freq_label)
+        at_freq = '';
+    else
+        at_freq = [' at ', p.freq_label];
+    end
+    title(sprintf('Fresnel Reflection Coefficients (%s%s: \\epsilon_r^* = %.2f - j%.3f)', ...
+          p.material, at_freq, real(er_lossy), -imag(er_lossy)), 'FontSize', 12, 'FontWeight', 'bold');
     xlim([0 90]);
-    ylim([0 1.05]);
+    apply_ylim(p, [0 1.05]);
 
     % Subplot 2: Phase of the reflection coefficient
     subplot(2, 1, 2);
@@ -69,11 +78,11 @@ function r = fresnel_coefficients()
     legend({'Parallel (\Gamma_{||}) - VED', 'Perpendicular (\Gamma_{\perp}) - HED'}, ...
            'Location', 'southwest', 'FontSize', 10);
     xlim([0 90]);
-    ylim([-200 200]);
+    apply_ylim(p, [-200 200]);
     yticks(-180:90:180);
 
     % Silent export
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig, file_path, '-dpng', '-r300');
     close(fig);
 

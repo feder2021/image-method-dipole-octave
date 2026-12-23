@@ -44,6 +44,7 @@ LICENSE       licencia MIT
 | `complex_images_comparison.m` | `Complex_Images_Comparison.png` |
 | `complex_images_fit.m`, `complex_images_model.m` | No generan figuras. Ajuste de las imágenes complejas de un material, y resistencia de radiación y directividad con ellas |
 | `exact_directivity.m` | No genera figuras. Directividad máxima exacta a partir de la resistencia exacta |
+| `figure_params.m`, `apply_ylim.m` | No generan figuras. Valores por defecto y validación del argumento opcional de los scripts, y límites del eje vertical |
 
 ## Requisitos
 
@@ -58,11 +59,30 @@ Desde la raíz del repositorio, en Windows con la instalación por defecto, en P
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(); exit"
 ```
 
-La ejecución escribe las 18 figuras en `pics/` y tardó 66,7 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)).
+La ejecución escribe las 18 figuras en `pics/` y tardó 73,4 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)).
 
 Solo se probó este comando. No se probó la ejecución en Linux ni en macOS.
 
 No se puede usar `octave-cli`: sin pantalla, el *toolkit* FLTK falla al imprimir la primera figura (`print: rendering with fltk toolkit requires visible figure`). El lanzador `octave-launch.exe` imprime las figuras, pero devuelve siempre el código de salida 0, por lo que no sirve para la prueba.
+
+## Parámetros
+
+`run_all` y cada script aceptan un argumento opcional `p`, un `struct`. Sin él se usa el escenario del informe (concreto con pérdidas, 3,4 − j0,041 a 2 GHz). Para otro material:
+
+```powershell
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(struct('er', 6 - 0.1i, 'material', 'Brick', 'freq_label', '1 GHz', 'out_dir', 'pics_brick', 'auto_ylim', true))"
+```
+
+| Campo | Significado | Valor por defecto |
+| :---- | :---------- | :---------------- |
+| `er` | Permitividad relativa compleja del medio inferior, con Im ≤ 0 y Re ≥ 1. Ya incluye las pérdidas a la frecuencia de trabajo | 3,4 − j0,041 |
+| `h_lambda` | Vector de alturas normalizadas h/λ (> 0) | El de cada script. `radiation_patterns.m` escribe una figura por altura |
+| `material` | Nombre del material en las leyendas y los títulos | `Concrete` |
+| `freq_label` | Frecuencia como texto, que aparece solo en el título de la figura de Fresnel | vacío |
+| `out_dir` | Carpeta donde se escriben las figuras | `pics` |
+| `auto_ylim` | Si es verdadero, los ejes verticales se escalan solos | falso |
+
+La frecuencia no interviene en ningún cálculo: los scripts trabajan con h/λ y con ε<sub>r</sub>, que ya incluye las pérdidas, de modo que `freq_label` solo cambia un texto. Los límites verticales están fijados para el concreto, y con otro material conviene `auto_ylim`. `parametric_map_2d.m` usa solo `out_dir`, porque barre ε<sub>r</sub> entre 2 y 10.
 
 ## Pruebas
 
@@ -77,7 +97,7 @@ No se puede usar `octave-cli`: sin pantalla, el *toolkit* FLTK falla al imprimir
 - los coeficientes de Fresnel en incidencia normal y rasante, y el ángulo de Brewster;
 - la integración con `trapz` del modelo de Fresnel en los scripts frente a la función adaptativa `integral` de Octave.
 
-Devuelve el código de salida 1 si falla algún caso. Los 23 casos pasaron en 16,2 s ([registro](Resultados/test_limits.log)). Un error introducido a propósito en un coeficiente fue detectado por dos casos.
+Devuelve el código de salida 1 si falla algún caso. Los 23 casos pasaron en 16,3 s ([registro](Resultados/test_limits.log)). Un error introducido a propósito en un coeficiente fue detectado por dos casos.
 
 ```powershell
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_sommerfeld() > 0)"
@@ -106,7 +126,32 @@ Los 13 casos pasaron en 13,5 s ([registro](Resultados/test_sommerfeld.log)). Un 
 - con 9 imágenes complejas, su resistencia y su directividad quedan a menos del 0,5 % de la solución exacta sobre concreto con y sin pérdidas, y el error baja de 3 a 5 y a 9 imágenes;
 - el ajuste estándar, muestreado solo sobre un camino complejo, no reproduce la directividad (un hallazgo del estudio, que se conserva como caso).
 
-Los 20 casos pasaron en 16,6 s ([registro](Resultados/test_complex_images.log)). Un error introducido a propósito en un coeficiente de las formas cerradas fue detectado por siete casos.
+Los 20 casos pasaron en 16,5 s ([registro](Resultados/test_complex_images.log)). Un error introducido a propósito en un coeficiente de las formas cerradas fue detectado por siete casos.
+
+```powershell
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_parameters() > 0)"
+```
+
+[`Pruebas/test_parameters.m`](Pruebas/test_parameters.m) comprueba los parámetros en 20 casos, y escribe sus figuras en una carpeta temporal:
+
+- los valores por defecto (ε<sub>r</sub> = 3,4 − j0,041, carpeta `pics`);
+- con ε<sub>r</sub> = 6 − j0,1, la resistencia del modelo de Fano frente a las expresiones cerradas, y la resistencia exacta frente a `sommerfeld_dipole.m` en otro rango de alturas;
+- que las figuras vayan a la carpeta indicada y los diagramas polares usen la altura indicada;
+- que se rechacen los valores no válidos: Im(ε<sub>r</sub>) > 0, Re(ε<sub>r</sub>) < 1, alturas ≤ 0, campos desconocidos y un argumento que no sea un `struct`.
+
+Los 20 casos pasaron en 18,4 s ([registro](Resultados/test_parameters.log)). Se detectaron un error introducido a propósito para que un script ignorara `er` y otro para que escribiera en la carpeta equivocada.
+
+```powershell
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_patterns_map() > 0)"
+```
+
+[`Pruebas/test_patterns_map.m`](Pruebas/test_patterns_map.m) comprueba en 51 casos los valores que devuelven `radiation_patterns.m` y `parametric_map_2d.m`, y escribe sus figuras en una carpeta temporal:
+
+- los campos normalizados de los cuatro medios, para ambos dipolos, frente a la forma cerrada |e<sup>jx</sup> + α e<sup>−jx</sup>|<sup>2</sup> = 1 + |α|<sup>2</sup> + 2 Re(α e<sup>−j2x</sup>);
+- los valores en dB: el máximo sobre el PEC en 0 dB, el piso de −30 dB y la normalización cuando el patrón del HED sobre el PEC se anula;
+- el mapa de error: las grillas, que los valores sean finitos y no negativos, y nueve puntos recalculados con `integral` y una grilla angular fina.
+
+Los 51 casos pasaron en 20,8 s ([registro](Resultados/test_patterns_map.log)). Tres errores introducidos a propósito (un coeficiente de imagen, el piso en dB y un factor de la resistencia del HED) fueron detectados por seis casos.
 
 ## Resultados
 

@@ -1,13 +1,22 @@
-function radiation_patterns()
+function r = radiation_patterns(p)
 % =========================================================================
 % POLAR RADIATION PATTERNS IN dB
 % Normalized to the maximum value over the PEC plane
 % Scenarios: Free Space, PEC Plane, Ideal Concrete, Lossy Concrete
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
+% Returns the struct r with the angular grid (theta), the dB floor (dB_min), and, for
+% each dipole (r.ved, r.hed), the heights (h) and one row per height of the fields
+% normalized to the PEC maximum (E_free_n, E_pec_n, E_real_n, E_fano_n), the same
+% fields in dB with the floor applied (dB_free, dB_pec, dB_real, dB_fano) and the
+% normalization factor (norm_factor).
 % =========================================================================
 
-    % Check that the output folder exists
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    % Parameters and output folder
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, []);
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
     % Angular grid for the upper half-space (z >= 0)
@@ -15,13 +24,24 @@ function radiation_patterns()
     abs_theta = abs(theta);
 
     % Geometric and simulation parameters
-    h_vec_V = [0.001, 0.5, 1.0];   % Normalized heights for the vertical dipole (VED)
-    h_vec_H = [0.25, 0.5, 1.0];    % Normalized heights for the horizontal dipole (HED)
+    if isempty(p.h_lambda)
+        h_vec_V = [0.001, 0.5, 1.0];   % Normalized heights for the vertical dipole (VED)
+        h_vec_H = [0.25, 0.5, 1.0];    % Normalized heights for the horizontal dipole (HED)
+    else
+        h_vec_V = p.h_lambda;          % Heights given by the user, for both dipoles
+        h_vec_H = p.h_lambda;
+    end
     dB_min = -30;                  % Lower dynamic threshold in dB
 
+    % Output values
+    r.theta = theta;
+    r.dB_min = dB_min;
+    r.ved.h = h_vec_V(:).';
+    r.hed.h = h_vec_H(:).';
+
     % Dielectric properties of concrete
-    er_real     = 3.4;             % Lossless ideal concrete
-    er_lossy = 3.4 - 1i * 0.041;% Lossy complex concrete at 2 GHz
+    er_real     = real(p.er);             % Lossless ideal concrete
+    er_lossy = p.er;% Lossy complex concrete at 2 GHz
 
     % Image coupling factors (alpha) of the Fano model
     alpha_V_free = 0;
@@ -54,15 +74,18 @@ function radiation_patterns()
         norm_factor = max(E_pec);
         if norm_factor < 1e-5, norm_factor = max([max(E_free), 1e-6]); end
 
+        r.ved = store_pattern(r.ved, i, E_free/norm_factor, E_pec/norm_factor, ...
+                            E_real/norm_factor, E_fano/norm_factor, norm_factor, dB_min);
+
         fig_title = sprintf('Vertical Dipole (VED) - h = %.3f \\lambda', h_lam);
         fig_name  = sprintf('VED_Polar_dB_h_%.3f', h_lam);
 
         % Create the hidden figure and export it to a file
         fig = figure('Name', fig_name, 'Position', [100, 100, 800, 440], 'Color', 'w', 'Visible', 'off');
         plot_polar_dB(theta, E_free/norm_factor, E_pec/norm_factor, ...
-                             E_real/norm_factor, E_fano/norm_factor, fig_title, dB_min);
+                             E_real/norm_factor, E_fano/norm_factor, fig_title, dB_min, p.material);
 
-        file_path = fullfile('pics', [fig_name, '.png']);
+        file_path = fullfile(p.out_dir, [fig_name, '.png']);
         print(fig, file_path, '-dpng', '-r300');
         close(fig);
     end
@@ -87,15 +110,18 @@ function radiation_patterns()
         norm_factor = max(E_pec);
         if norm_factor < 1e-5, norm_factor = max([max(E_free), 1e-6]); end
 
+        r.hed = store_pattern(r.hed, i, E_free/norm_factor, E_pec/norm_factor, ...
+                            E_real/norm_factor, E_fano/norm_factor, norm_factor, dB_min);
+
         fig_title = sprintf('Horizontal Dipole (HED) - h = %.3f \\lambda', h_lam);
         fig_name  = sprintf('HED_Polar_dB_h_%.3f', h_lam);
 
         % Create the hidden figure and export it to a file
         fig = figure('Name', fig_name, 'Position', [100, 100, 800, 440], 'Color', 'w', 'Visible', 'off');
         plot_polar_dB(theta, E_free/norm_factor, E_pec/norm_factor, ...
-                             E_real/norm_factor, E_fano/norm_factor, fig_title, dB_min);
+                             E_real/norm_factor, E_fano/norm_factor, fig_title, dB_min, p.material);
 
-        file_path = fullfile('pics', [fig_name, '.png']);
+        file_path = fullfile(p.out_dir, [fig_name, '.png']);
         print(fig, file_path, '-dpng', '-r300');
         close(fig);
     end
@@ -106,7 +132,7 @@ end
 % AUXILIARY PLOTTING AND POLAR FORMAT ROUTINES
 % =========================================================================
 
-function plot_polar_dB(theta, E_free_n, E_pec_n, E_real_n, E_fano_n, title_str, dB_min)
+function plot_polar_dB(theta, E_free_n, E_pec_n, E_real_n, E_fano_n, title_str, dB_min, material)
     hold on;
     draw_polar_dB_grid(dB_min);
 
@@ -125,8 +151,8 @@ function plot_polar_dB(theta, E_free_n, E_pec_n, E_real_n, E_fano_n, title_str, 
     % Plot the polar patterns
     p1 = plot(r_free .* sin(theta), r_free .* cos(theta), '--', 'Color', col_free, 'LineWidth', 1.3, 'DisplayName', 'Free space');
     p2 = plot(r_pec  .* sin(theta), r_pec  .* cos(theta), '-',  'Color', col_pec,  'LineWidth', 1.8, 'DisplayName', 'PEC plane');
-    p3 = plot(r_real .* sin(theta), r_real .* cos(theta), ':',  'Color', col_real, 'LineWidth', 1.6, 'DisplayName', 'Ideal Concrete (\epsilon_r)');
-    p4 = plot(r_fano .* sin(theta), r_fano .* cos(theta), '-.', 'Color', col_fano, 'LineWidth', 1.6, 'DisplayName', 'Lossy Concrete (\epsilon_r^*)');
+    p3 = plot(r_real .* sin(theta), r_real .* cos(theta), ':',  'Color', col_real, 'LineWidth', 1.6, 'DisplayName', ['Ideal ', material, ' (\epsilon_r)']);
+    p4 = plot(r_fano .* sin(theta), r_fano .* cos(theta), '-.', 'Color', col_fano, 'LineWidth', 1.6, 'DisplayName', ['Lossy ', material, ' (\epsilon_r^*)']);
 
     legend([p1, p2, p3, p4], 'Position', [0.66, 0.68, 0.29, 0.22], ...
                             'Orientation', 'vertical', ...
@@ -143,11 +169,28 @@ function plot_polar_dB(theta, E_free_n, E_pec_n, E_real_n, E_fano_n, title_str, 
     title(title_str, 'FontSize', 11, 'FontWeight', 'bold');
 end
 
-function r = field_to_radius_dB(E_norm, dB_min)
-    % Convert normalized linear magnitude to a radial linear dB scale
+function E_db = field_to_dB(E_norm, dB_min)
+    % Convert normalized linear magnitude to dB, with the lower floor applied
     E_db = 20 * log10(max(E_norm, 1e-6));
     E_db(E_db < dB_min) = dB_min;
-    r = (E_db - dB_min) / (-dB_min);
+end
+
+function r = field_to_radius_dB(E_norm, dB_min)
+    % Convert normalized linear magnitude to a radial linear dB scale
+    r = (field_to_dB(E_norm, dB_min) - dB_min) / (-dB_min);
+end
+
+function d = store_pattern(d, i, E_free_n, E_pec_n, E_real_n, E_fano_n, norm_factor, dB_min)
+    % Save the normalized fields and their dB values in row i
+    d.E_free_n(i, :) = E_free_n;
+    d.E_pec_n(i, :)  = E_pec_n;
+    d.E_real_n(i, :) = E_real_n;
+    d.E_fano_n(i, :) = E_fano_n;
+    d.dB_free(i, :)  = field_to_dB(E_free_n, dB_min);
+    d.dB_pec(i, :)   = field_to_dB(E_pec_n,  dB_min);
+    d.dB_real(i, :)  = field_to_dB(E_real_n, dB_min);
+    d.dB_fano(i, :)  = field_to_dB(E_fano_n, dB_min);
+    d.norm_factor(i) = norm_factor;
 end
 
 function draw_polar_dB_grid(dB_min)

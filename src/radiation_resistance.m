@@ -1,21 +1,25 @@
-function r = radiation_resistance()
+function r = radiation_resistance(p)
 % =========================================================================
 % NORMALIZED RADIATION RESISTANCE (Rr / R11)
 % Comparison: Free Space, PEC, Ideal Concrete and Lossy Concrete
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
 % =========================================================================
 
-    % Check that the output folder exists
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    % Parameters and output folder
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, linspace(1e-4, 2.5, 1000));
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
     % Geometric and simulation parameters
-    h_lambda = linspace(1e-4, 2.5, 1000);  % Normalized heights for the dipoles (h / lambda)
+    h_lambda = p.h_lambda;  % Normalized heights for the dipoles (h / lambda)
     x        = 4 * pi * h_lambda;          % Spatial parameter 2*beta*h
 
     % Dielectric properties of concrete
-    er_real     = 3.4;             % Lossless ideal concrete
-    er_lossy = 3.4 - 1i * 0.041;% Lossy complex concrete at 2 GHz
+    er_real     = real(p.er);             % Lossless ideal concrete
+    er_lossy = p.er;% Lossy complex concrete at 2 GHz
 
     % Image coupling factors (alpha) of the Fano model
     alpha_V_free = 0;
@@ -50,15 +54,15 @@ function r = radiation_resistance()
 
     plot(h_lambda, R_free_v, '--', 'Color', col_free, 'LineWidth', 1.3, 'DisplayName', 'Free space');
     plot(h_lambda, R_pec_v,  '-',  'Color', col_pec,  'LineWidth', 1.8, 'DisplayName', 'PEC plane');
-    plot(h_lambda, R_real_v, ':',  'Color', col_real, 'LineWidth', 1.6, 'DisplayName', 'Ideal Concrete (\epsilon_r)');
-    plot(h_lambda, R_fano_v, '-.', 'Color', col_fano, 'LineWidth', 1.6, 'DisplayName', 'Lossy Concrete (\epsilon_r^*)');
-    grid on; box on; xlim([0 2.5]);
+    plot(h_lambda, R_real_v, ':',  'Color', col_real, 'LineWidth', 1.6, 'DisplayName', ['Ideal ', p.material, ' (\epsilon_r)']);
+    plot(h_lambda, R_fano_v, '-.', 'Color', col_fano, 'LineWidth', 1.6, 'DisplayName', ['Lossy ', p.material, ' (\epsilon_r^*)']);
+    grid on; box on; xlim([0 max(h_lambda)]);
     xlabel('Normalized Height (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
     ylabel('Normalized Resistance (R_t / R_{11})', 'FontSize', 11, 'FontWeight', 'bold');
     title('Vertical Dipole (VED)', 'FontSize', 12, 'FontWeight', 'bold');
     legend('Location', 'northeast', 'FontSize', 9);
 
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig_v, file_path, '-dpng', '-r300');
     close(fig_v);
 
@@ -79,15 +83,15 @@ function r = radiation_resistance()
     hold on;
     plot(h_lambda, R_free_h, '--', 'Color', col_free, 'LineWidth', 1.3, 'DisplayName', 'Free space');
     plot(h_lambda, R_pec_h,  '-',  'Color', col_pec,  'LineWidth', 1.8, 'DisplayName', 'PEC plane');
-    plot(h_lambda, R_real_h, ':',  'Color', col_real, 'LineWidth', 1.6, 'DisplayName', 'Ideal Concrete (\epsilon_r)');
-    plot(h_lambda, R_fano_h, '-.', 'Color', col_fano, 'LineWidth', 1.6, 'DisplayName', 'Lossy Concrete (\epsilon_r^*)');
-    grid on; box on; xlim([0 2.5]);
+    plot(h_lambda, R_real_h, ':',  'Color', col_real, 'LineWidth', 1.6, 'DisplayName', ['Ideal ', p.material, ' (\epsilon_r)']);
+    plot(h_lambda, R_fano_h, '-.', 'Color', col_fano, 'LineWidth', 1.6, 'DisplayName', ['Lossy ', p.material, ' (\epsilon_r^*)']);
+    grid on; box on; xlim([0 max(h_lambda)]);
     xlabel('Normalized Height (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
     ylabel('Normalized Resistance (R_t / R_{11})', 'FontSize', 11, 'FontWeight', 'bold');
     title('Horizontal Dipole (HED)', 'FontSize', 12, 'FontWeight', 'bold');
     legend('Location', 'southeast', 'FontSize', 9);
 
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig_h, file_path, '-dpng', '-r300');
     close(fig_h);
 

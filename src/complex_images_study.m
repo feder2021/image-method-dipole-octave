@@ -1,4 +1,4 @@
-function r = complex_images_study()
+function r = complex_images_study(p)
 % =========================================================================
 % CONVERGENCE OF THE COMPLEX IMAGE MODEL (DCIM) AGAINST THE EXACT
 % REFERENCE (SOMMERFELD), OVER LOSSY CONCRETE AT 2 GHz
@@ -6,14 +6,18 @@ function r = complex_images_study()
 % of the resistance and the directivity over 0.01 <= h/lambda <= 2.5, with
 % the standard fit (only the complex path) and with the amplitudes fitted
 % also at real angles (complex_images_fit.m).
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
 % =========================================================================
 
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, linspace(0.01, 2.5, 250));
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
-    er_lossy = 3.4 - 1i * 0.041;
-    h_lambda = linspace(0.01, 2.5, 250);
+    er_lossy = p.er;
+    h_lambda = p.h_lambda;
     N_list   = 0:10;
     N_shown  = [5 9];
 
@@ -56,9 +60,9 @@ function r = complex_images_study()
 
     titles = {'a) Radiation resistance: maximum error', 'b) Directivity: maximum error'};
     names  = {'R_t', 'D_{max}'};
-    for p = 1:2
-        subplot(2, 2, p);
-        kv = 2*p - 1;  kh = 2*p;
+    for pn = 1:2
+        subplot(2, 2, pn);
+        kv = 2*pn - 1;  kh = 2*pn;
         semilogy(N_list, max(err_real(:, kv), floor_err), '-o', 'Color', col_v, 'LineWidth', 1.6, 'MarkerSize', 4, ...
                  'DisplayName', 'VED, real angles'); hold on;
         semilogy(N_list, max(err_real(:, kh), floor_err), '-o', 'Color', col_h, 'LineWidth', 1.6, 'MarkerSize', 4, ...
@@ -67,19 +71,19 @@ function r = complex_images_study()
                  'DisplayName', 'VED, standard DCIM');
         semilogy(N_list, max(err_std(:, kh), floor_err), '--s', 'Color', col_h, 'LineWidth', 1.2, 'MarkerSize', 4, ...
                  'DisplayName', 'HED, standard DCIM');
-        grid on; box on; xlim([0 N_list(end)]); ylim([floor_err 1e4]);
+        grid on; box on; xlim([0 N_list(end)]); apply_ylim(p, [floor_err 1e4]);
         xlabel('Number of complex images (N)', 'FontSize', 10, 'FontWeight', 'bold');
-        ylabel(['Maximum error of ' names{p} ' (%)'], 'FontSize', 10, 'FontWeight', 'bold');
-        title(titles{p}, 'FontSize', 11, 'FontWeight', 'bold');
+        ylabel(['Maximum error of ' names{pn} ' (%)'], 'FontSize', 10, 'FontWeight', 'bold');
+        title(titles{pn}, 'FontSize', 11, 'FontWeight', 'bold');
         legend('Location', 'southwest', 'FontSize', 8);
     end
 
     floor_err = 1e-4;
     titles = {'c) Radiation resistance: error vs. height', 'd) Directivity: error vs. height'};
     styles = {'--', '-'};
-    for p = 1:2
-        subplot(2, 2, 2 + p);
-        kv = 2*p - 1;  kh = 2*p;
+    for pn = 1:2
+        subplot(2, 2, 2 + pn);
+        kv = 2*pn - 1;  kh = 2*pn;
         for j = 1:numel(N_shown)
             E = curves.(sprintf('N%d', N_shown(j)));
             semilogy(h_lambda, max(E(kv, :), floor_err), styles{j}, 'Color', col_v, 'LineWidth', 1.4, ...
@@ -87,14 +91,14 @@ function r = complex_images_study()
             semilogy(h_lambda, max(E(kh, :), floor_err), styles{j}, 'Color', col_h, 'LineWidth', 1.4, ...
                      'DisplayName', sprintf('HED, N = %d', N_shown(j)));
         end
-        grid on; box on; xlim([0 2.5]); ylim([floor_err 100]);
+        grid on; box on; xlim([0 max(h_lambda)]); apply_ylim(p, [floor_err 100]);
         xlabel('Normalized Height (h / \lambda)', 'FontSize', 10, 'FontWeight', 'bold');
-        ylabel(['Error of ' names{p} ' (%)'], 'FontSize', 10, 'FontWeight', 'bold');
-        title(titles{p}, 'FontSize', 11, 'FontWeight', 'bold');
+        ylabel(['Error of ' names{pn} ' (%)'], 'FontSize', 10, 'FontWeight', 'bold');
+        title(titles{pn}, 'FontSize', 11, 'FontWeight', 'bold');
         legend('Location', 'northeast', 'FontSize', 8);
     end
 
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig, file_path, '-dpng', '-r300');
     close(fig);
 

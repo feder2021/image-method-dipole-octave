@@ -1,19 +1,23 @@
-function r = resistance_error_fano_fresnel()
+function r = resistance_error_fano_fresnel(p)
 % =========================================================================
 % PERCENTAGE RELATIVE ERROR IN RADIATION RESISTANCE: FANO VS. FRESNEL
 % Comparison between the dynamic image model and the spectral formulation
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
 % =========================================================================
 
-    % Check that the output folder exists
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    % Parameters and output folder
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, linspace(0.01, 2.5, 800));
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
     % Angular grid for the upper half-space (z >= 0)
     theta = linspace(0, pi/2, 300)';
 
     % Geometric and simulation parameters
-    h_lambda = linspace(0.01, 2.5, 800);   % Normalized heights for the dipoles (h / lambda)
+    h_lambda = p.h_lambda;   % Normalized heights for the dipoles (h / lambda)
     bh       = 2 * pi * h_lambda;
     x        = 2 * bh;
 
@@ -23,7 +27,7 @@ function r = resistance_error_fano_fresnel()
     cos_theta = cos(theta_mat);
 
     % Dielectric properties of concrete
-    er_lossy = 3.4 - 1i * 0.041; % Lossy complex concrete at 2 GHz
+    er_lossy = p.er; % Lossy complex concrete at 2 GHz
 
     % Image coupling factors (alpha) of the Fano model
     alpha_V_fano = -1 / (er_lossy + 1);
@@ -65,9 +69,9 @@ function r = resistance_error_fano_fresnel()
     plot(h_lambda, err_R_h, '--', 'Color', [0.85 0.20 0.10], 'LineWidth', 1.8, 'DisplayName', 'Resistance Error HED');
 
     grid on; box on;
-    xlim([0 2.5]); ylim([0 40]);
-    plot([0 2.5], [5 5], 'k:', 'LineWidth', 1.2, 'HandleVisibility', 'off');
-    text(1.8, 6.5, 'Reference threshold (5%)', 'FontSize', 9, 'FontWeight', 'bold');
+    xlim([0 max(h_lambda)]); apply_ylim(p, [0 40]);
+    plot([0 max(h_lambda)], [5 5], 'k:', 'LineWidth', 1.2, 'HandleVisibility', 'off');
+    text(0.72 * max(h_lambda), 6.5, 'Reference threshold (5%)', 'FontSize', 9, 'FontWeight', 'bold');
 
     xlabel('Normalized Height (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
     ylabel('Relative Percentage Error E_R (%)', 'FontSize', 11, 'FontWeight', 'bold');
@@ -75,7 +79,7 @@ function r = resistance_error_fano_fresnel()
     legend('Location', 'northeast', 'FontSize', 9);
 
     % Silent export
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig, file_path, '-dpng', '-r300');
     close(fig);
 

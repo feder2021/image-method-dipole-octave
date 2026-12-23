@@ -1,12 +1,18 @@
-function parametric_map_2d()
+function r = parametric_map_2d(p)
 % =========================================================================
 % INDEPENDENT 2-D HEAT MAPS: RELATIVE ERROR IN DIRECTIVITY (VED and HED)
 % Writes two separate graphic files with their own color bars
+% Optional argument p: only p.out_dir is used (the map sweeps the permittivity
+% itself, see figure_params.m).
+% Returns the struct r with the grids (eps_vec, h_vec) and the error matrices in
+% percent (err_v, err_h), with one row per permittivity and one column per height.
 % =========================================================================
 
-    % Check that the output folder exists
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    % Parameters and output folder
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, []);
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
     % Parametric grid (normalized height and real permittivity)
@@ -86,6 +92,12 @@ function parametric_map_2d()
         Err_mat_h(i, :) = abs((D_img_h - D_fresnel_h) ./ D_fresnel_h) * 100;
     end
 
+    % Output values
+    r.eps_vec = eps_vec;
+    r.h_vec   = h_vec;
+    r.err_v   = Err_mat_v;
+    r.err_h   = Err_mat_h;
+
     %% =========================================================================
     % FIGURE 1: VERTICAL DIPOLE (VED)
     %% =========================================================================
@@ -105,7 +117,7 @@ function parametric_map_2d()
     cb_v = colorbar;
     ylabel(cb_v, 'Relative Error E_D (%)', 'FontSize', 10, 'FontWeight', 'bold');
 
-    file_path_v = fullfile('pics', [fig_name_v, '.png']);
+    file_path_v = fullfile(p.out_dir, [fig_name_v, '.png']);
     print(fig_v, file_path_v, '-dpng', '-r300');
     close(fig_v);
 
@@ -128,7 +140,7 @@ function parametric_map_2d()
     cb_h = colorbar;
     ylabel(cb_h, 'Relative Error E_D (%)', 'FontSize', 10, 'FontWeight', 'bold');
 
-    file_path_h = fullfile('pics', [fig_name_h, '.png']);
+    file_path_h = fullfile(p.out_dir, [fig_name_h, '.png']);
     print(fig_h, file_path_h, '-dpng', '-r300');
     close(fig_h);
 

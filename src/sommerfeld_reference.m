@@ -1,4 +1,4 @@
-function r = sommerfeld_reference()
+function r = sommerfeld_reference(p)
 % =========================================================================
 % EXACT REFERENCE (SOMMERFELD INTEGRAL) VERSUS THE IMAGE (FANO) AND FRESNEL
 % MODELS, OVER LOSSY CONCRETE AT 2 GHz
@@ -6,15 +6,19 @@ function r = sommerfeld_reference()
 % Directivity: far-field pattern in air (Fresnel, exact for the space wave)
 % divided by the exact total power, which includes the power that enters
 % the dielectric.
+% Optional argument p: struct with er, h_lambda, material, freq_label, out_dir and
+% auto_ylim (see figure_params.m). Without arguments: lossy concrete at 2 GHz.
 % =========================================================================
 
-    if ~exist('pics', 'dir')
-        mkdir('pics');
+    if nargin < 1, p = struct(); end
+    p = figure_params(p, linspace(0.01, 2.5, 250));
+    if ~exist(p.out_dir, 'dir')
+        mkdir(p.out_dir);
     end
 
-    er_lossy = 3.4 - 1i * 0.041;
-    er_real  = 3.4;
-    h_lambda = linspace(0.01, 2.5, 250);
+    er_lossy = p.er;
+    er_real  = real(p.er);
+    h_lambda = p.h_lambda;
 
     % Exact reference
     ex  = sommerfeld_dipole(er_lossy, h_lambda);
@@ -36,7 +40,9 @@ function r = sommerfeld_reference()
     D_ex_h = 1.5 * Umax_h ./ ex.R_h;
 
     % Image and Fresnel models of the repository, on the same grid
-    a = dielectric_analysis();
+    pa = p;
+    pa.h_lambda = linspace(min(1e-4, min(h_lambda)), max(2.5, max(h_lambda)), 1000);
+    a = dielectric_analysis(pa);
     q = @(y) interp1(a.h_lambda, y, h_lambda);
 
     r = struct('h_lambda', h_lambda, ...
@@ -76,7 +82,7 @@ function r = sommerfeld_reference()
         end
         plot(h_lambda, Y{k,2}, '-',  'Color', col_img,     'LineWidth', 1.4, 'DisplayName', 'Images');
         plot(h_lambda, Y{k,3}, '--', 'Color', col_fresnel, 'LineWidth', 1.4, 'DisplayName', 'Fresnel');
-        grid on; box on; xlim([0 2.5]); ylim(ylims{k});
+        grid on; box on; xlim([0 max(h_lambda)]); apply_ylim(p, ylims{k});
         xlabel('Normalized Height (h / \lambda)', 'FontSize', 10, 'FontWeight', 'bold');
         ylabel(ylabels{k}, 'FontSize', 10, 'FontWeight', 'bold');
         title(titles{k}, 'FontSize', 11, 'FontWeight', 'bold');
@@ -87,7 +93,7 @@ function r = sommerfeld_reference()
         end
     end
 
-    file_path = fullfile('pics', [fig_name, '.png']);
+    file_path = fullfile(p.out_dir, [fig_name, '.png']);
     print(fig, file_path, '-dpng', '-r300');
     close(fig);
 
