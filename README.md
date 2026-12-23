@@ -6,7 +6,7 @@
 
 GNU Octave scripts that apply the method of images to a short electric dipole above a ground plane. The plane is either a perfect electric conductor (PEC) or a dielectric. For the dielectric case, the scripts compare the static image model of Fano [1] with a plane-wave spectral model based on the Fresnel reflection coefficients. They compute radiation patterns, radiation resistance and maximum directivity as a function of the normalized height h/λ, and check both models against the exact solution given by the Sommerfeld integral. Finally, they apply the complex image method (DCIM) [3, 4, 5], known from dipoles over ground and from microstrip analysis, as a completion of the Fano model; it reproduces the exact solution. No Octave packages are needed.
 
-The full technical report is available in English, [Informe.en.md](Informe.en.md), and in Spanish, [Informe.md](Informe.md) ([PDF](Informe.pdf)).
+The full technical report is available in English, [Informe.en.md](Informe.en.md) ([PDF](Informe.en.pdf)), and in Spanish, [Informe.md](Informe.md) ([PDF](Informe.pdf)).
 
 > **Note on language.** The code, its comments, console messages and figure labels are in English. The technical report is written in Spanish, [Informe.md](Informe.md), with an English translation, [Informe.en.md](Informe.en.md).
 
@@ -30,6 +30,8 @@ pics/         figures written by the scripts
 Resultados/   logs of the test runs
 Informe.md    technical report (Spanish)
 Informe.en.md technical report (English translation)
+Informe.pdf   PDF of the report (Spanish)
+Informe.en.pdf PDF of the report (English)
 LICENSE       MIT license
 ```
 
