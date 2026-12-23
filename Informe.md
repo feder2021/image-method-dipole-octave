@@ -984,28 +984,15 @@ Las cifras provienen de los registros de las pruebas. La solución exacta supone
 
 ## 6. Uso de herramientas de IA
 
-(a completar)
+Se usó Claude Code (Anthropic) como asistente en la publicación del proyecto, en estas tareas:
 
-Este capítulo lo redacta el autor. La propuesta siguiente se basa solo en lo que se sabe de la preparación del repositorio y debe revisarse.
+- organización del repositorio y redacción de los README y de este informe a partir del informe original;
+- recorte de las figuras geométricas y diagrama de flujo de la Figura 3.1;
+- revisión de las afirmaciones del informe original contra las figuras generadas, que dio lugar a las correcciones de la Tabla 4.8;
+- referencia exacta de Sommerfeld de la versión 0.3: código, prueba y secciones 2.1.6 y 4.7;
+- modelo de imágenes complejas de la versión 0.4: código, prueba y secciones 2.1.7 y 4.8.
 
-Trabajo propio: (a completar). Por ejemplo, el desarrollo analítico de los capítulos 2 y 3, la escritura de los scripts de Octave, la elección del escenario y el informe original.
-
-Uso de la IA durante la publicación del proyecto:
-
-- Organización del repositorio, redacción del `README` en inglés y en español, y redacción de este informe a partir del informe original.
-- Recorte de las figuras geométricas del informe original y diagrama de flujo de la Figura 3.1.
-- Revisión de las afirmaciones del informe original contra las figuras generadas, que dio lugar a las correcciones de la Tabla 4.8.
-- Propuesta, implementación y verificación de la referencia exacta de Sommerfeld de la versión 0.3: las expresiones (2.32) a (2.35), (4.3) y (4.4), los archivos `sommerfeld_dipole.m`, `sommerfeld_reference.m`, `power_balance.m` y `test_sommerfeld.m`, y la redacción de las secciones 2.1.6 y 4.7.
-- Propuesta, implementación y verificación del modelo de imágenes complejas de la versión 0.4: las expresiones (2.36) a (2.39), el ajuste de las amplitudes también en ángulos reales, los archivos `complex_images_fit.m`, `complex_images_model.m`, `complex_images_study.m`, `exact_directivity.m` y `test_complex_images.m`, y la redacción de las secciones 2.1.7 y 4.8.
-
-Verificación: (a completar).
-
-Tabla 6.1. Herramientas de IA usadas.
-
-| Herramienta | Uso | Intervención propia |
-| :---------- | :-- | :------------------ |
-| Claude Code, Anthropic | Organización del repositorio, documentación y redacción del informe a partir del original | (a completar) |
-| (a completar) | (a completar) | (a completar) |
+Los cálculos del código original no cambiaron. Las cifras del informe salen de los registros de `Resultados/`, que el autor generó ejecutando los scripts y las pruebas. Cada prueba se verificó además introduciendo un error a propósito, y detectó el cambio (secciones 4.6 a 4.8).
 
 ---
 
