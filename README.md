@@ -2,6 +2,8 @@
 
 [Leer en español](README.es.md)
 
+[![CI](https://github.com/feder2021/image-method-dipole-octave/actions/workflows/ci.yml/badge.svg)](https://github.com/feder2021/image-method-dipole-octave/actions/workflows/ci.yml)
+
 GNU Octave scripts that apply the method of images to a short electric dipole above a ground plane. The plane is either a perfect electric conductor (PEC) or a dielectric. For the dielectric case, the scripts compare the static image model of Fano [1] with a plane-wave spectral model based on the Fresnel reflection coefficients. They compute radiation patterns, radiation resistance and maximum directivity as a function of the normalized height h/λ, and check both models against the exact solution given by the Sommerfeld integral. Finally, they apply the complex image method (DCIM) [3, 4, 5], known from dipoles over ground and from microstrip analysis, as a completion of the Fano model; it reproduces the exact solution. No Octave packages are needed.
 
 The full technical report is in Spanish: [Informe.md](Informe.md) ([PDF](Informe.pdf)).

@@ -2,6 +2,8 @@
 
 [Read in English](README.md)
 
+[![CI](https://github.com/feder2021/image-method-dipole-octave/actions/workflows/ci.yml/badge.svg)](https://github.com/feder2021/image-method-dipole-octave/actions/workflows/ci.yml)
+
 Scripts de GNU Octave que aplican el método de imágenes a un dipolo eléctrico corto sobre un plano de tierra. El plano puede ser un conductor eléctrico perfecto (*Perfect Electric Conductor*, PEC) o un dieléctrico. En el caso dieléctrico, los scripts comparan el modelo de imágenes estáticas de Fano [1] con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Calculan patrones de radiación, resistencia de radiación y directividad máxima en función de la altura normalizada h/λ, y comparan los dos modelos con la solución exacta que da la integral de Sommerfeld. Por último, aplican el método de imágenes complejas (DCIM) [3, 4, 5], conocido de los dipolos sobre tierra y de las microcintas, como cierre del modelo de Fano; reproduce la solución exacta. No se necesitan paquetes de Octave.
 
 El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pdf)).

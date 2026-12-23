@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  octave:
+    runs-on: ubuntu-latest
+    # Same Octave version as the one used for the logs in Resultados/
+    container: gnuoctave/octave:8.1.0
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install a virtual display (figures are printed to files)
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends xvfb xauth
+
+      - name: Octave version
+        run: octave-cli --eval "disp(version())" | tee version.txt && grep -qx "8.1.0" version.txt
+
+      - name: Test of the analytical limits
+        run: xvfb-run -a octave-cli --eval "addpath('src','Pruebas'); exit(test_limits() > 0)" | tee t1.log && grep -qx "RESULT: OK" t1.log
+
+      - name: Test of the exact reference (Sommerfeld)
+        run: xvfb-run -a octave-cli --eval "addpath('src','Pruebas'); exit(test_sommerfeld() > 0)" | tee t2.log && grep -qx "RESULT: OK" t2.log
+
+      - name: Test of the complex image model
+        run: xvfb-run -a octave-cli --eval "addpath('src','Pruebas'); exit(test_complex_images() > 0)" | tee t3.log && grep -qx "RESULT: OK" t3.log
+
+      - name: Test of the parameters
+        run: xvfb-run -a octave-cli --eval "addpath('src','Pruebas'); exit(test_parameters() > 0)" | tee t4.log && grep -qx "RESULT: OK" t4.log
+
+      - name: Test of the dB patterns and the error map
+        run: xvfb-run -a octave-cli --eval "addpath('src','Pruebas'); exit(test_patterns_map() > 0)" | tee t5.log && grep -qx "RESULT: OK" t5.log
+
+      - name: Full run from scratch, in a temporary folder
+        run: |
+          xvfb-run -a octave-cli --eval "addpath('src'); run_all(struct('out_dir', '/tmp/figures'))" | tee run.log
+          grep -q "PROCESS COMPLETE" run.log
+          test "$(ls /tmp/figures/*.png | wc -l)" -eq 18
+          for f in /tmp/figures/*.png; do test -s "$f"; done

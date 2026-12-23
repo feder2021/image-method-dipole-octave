@@ -5,7 +5,7 @@
 #### Informe técnico
 
 Autor: Federico Romero<br>
-Fecha: (a completar)<br>
+Fecha: 23/12/2026<br>
 Repositorio: [image-method-dipole-octave](https://github.com/feder2021/image-method-dipole-octave)
 
 © 2026 Federico Romero.
@@ -30,7 +30,7 @@ Tabla 0.1. Registro de versiones del proyecto.
 | 0.4 | Alta del modelo de imágenes complejas (secciones 2.1.7 y 4.8): `complex_images_fit.m`, `complex_images_model.m`, `complex_images_study.m`, `complex_images_comparison.m`, `exact_directivity.m` y la prueba `test_complex_images.m`. Los cálculos y las figuras anteriores no cambiaron | 23/12/2026 |
 | 0.5 | Los scripts reciben el material, el rango de alturas y la carpeta de salida como argumento opcional (secciones 3.4 y 4.9): `figure_params.m`, `apply_ylim.m` y la prueba `test_parameters.m`. Sin argumentos, los cálculos y las figuras no cambiaron | 23/12/2026 |
 | 0.6 | `radiation_patterns.m` y `parametric_map_2d.m` devuelven los valores que calculan, y alta de la prueba `test_patterns_map.m` (sección 4.10). Sin argumentos, los cálculos y las figuras no cambiaron | 23/12/2026 |
-| 1.0 | Versión final | (a completar) |
+| 1.0 | Versión final | 23/12/2026 |
 
 ## Índice
 
