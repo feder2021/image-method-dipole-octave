@@ -6,7 +6,7 @@
 
 Scripts de GNU Octave que aplican el método de imágenes a un dipolo eléctrico corto sobre un plano de tierra. El plano puede ser un conductor eléctrico perfecto (*Perfect Electric Conductor*, PEC) o un dieléctrico. En el caso dieléctrico, los scripts comparan el modelo de imágenes estáticas de Fano [1] con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Calculan patrones de radiación, resistencia de radiación y directividad máxima en función de la altura normalizada h/λ, y comparan los dos modelos con la solución exacta que da la integral de Sommerfeld. Por último, aplican el método de imágenes complejas (DCIM) [3, 4, 5], conocido de los dipolos sobre tierra y de las microcintas, como cierre del modelo de Fano; reproduce la solución exacta. No se necesitan paquetes de Octave.
 
-El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pdf)).
+El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pdf)), con una traducción al inglés en [Informe.en.md](Informe.en.md).
 
 ## Qué hace
 
@@ -27,6 +27,7 @@ Pruebas/      pruebas automáticas
 pics/         figuras que escriben los scripts
 Resultados/   registros de los ensayos
 Informe.md    informe técnico
+Informe.en.md traducción del informe al inglés
 LICENSE       licencia MIT
 ```
 
@@ -63,7 +64,7 @@ Desde la raíz del repositorio, en Windows con la instalación por defecto, en P
 
 La ejecución escribe las 18 figuras en `pics/` y tardó 73,4 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)).
 
-Solo se probó este comando. No se probó la ejecución en Linux ni en macOS.
+Este comando se probó en Windows. En Linux, el [flujo de integración continua](.github/workflows/ci.yml) ejecuta las cinco pruebas y una ejecución completa desde cero en el contenedor `gnuoctave/octave:8.1.0`, con una pantalla virtual (`xvfb`) y `octave --no-gui`: `octave-cli` no incluye el toolkit gráfico `qt`, que es el que imprime figuras ocultas. No se probó la ejecución en macOS.
 
 No se puede usar `octave-cli`: sin pantalla, el *toolkit* FLTK falla al imprimir la primera figura (`print: rendering with fltk toolkit requires visible figure`). El lanzador `octave-launch.exe` imprime las figuras, pero devuelve siempre el código de salida 0, por lo que no sirve para la prueba.
 

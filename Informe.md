@@ -10,6 +10,8 @@ Repositorio: [image-method-dipole-octave](https://github.com/feder2021/image-met
 
 © 2026 Federico Romero.
 
+[Read in English](Informe.en.md)
+
 </div>
 
 ---
@@ -30,7 +32,7 @@ Tabla 0.1. Registro de versiones del proyecto.
 | 0.4 | Alta del modelo de imágenes complejas (secciones 2.1.7 y 4.8): `complex_images_fit.m`, `complex_images_model.m`, `complex_images_study.m`, `complex_images_comparison.m`, `exact_directivity.m` y la prueba `test_complex_images.m`. Los cálculos y las figuras anteriores no cambiaron | 23/12/2026 |
 | 0.5 | Los scripts reciben el material, el rango de alturas y la carpeta de salida como argumento opcional (secciones 3.4 y 4.9): `figure_params.m`, `apply_ylim.m` y la prueba `test_parameters.m`. Sin argumentos, los cálculos y las figuras no cambiaron | 23/12/2026 |
 | 0.6 | `radiation_patterns.m` y `parametric_map_2d.m` devuelven los valores que calculan, y alta de la prueba `test_patterns_map.m` (sección 4.10). Sin argumentos, los cálculos y las figuras no cambiaron | 23/12/2026 |
-| 1.0 | Versión final | 23/12/2026 |
+| 1.0 | Versión final, con integración continua en GitHub Actions (sección 3.4) | 23/12/2026 |
 
 ## Índice
 
@@ -591,7 +593,9 @@ y la de los diagramas en dB y el mapa de error, con:
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_patterns_map() > 0)"
 ```
 
-Un script se puede ejecutar por separado reemplazando `run_all()` por su nombre, por ejemplo `radiation_patterns()`. No se probó la ejecución en Linux ni en macOS.
+Un script se puede ejecutar por separado reemplazando `run_all()` por su nombre, por ejemplo `radiation_patterns()`. Los comandos de esta sección se probaron en Windows; en Linux, el flujo de integración continua ejecuta los mismos pasos. No se probó la ejecución en macOS.
+
+Integración continua. Un flujo de GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) se ejecuta en cada *push* dentro del contenedor `gnuoctave/octave:8.1.0`, en Linux, con una pantalla virtual (`xvfb`). Ejecuta las cinco pruebas, exige en cada una el código de salida 0 y la línea `RESULT: OK`, y luego `run_all` desde cero en una carpeta temporal, donde comprueba que se generen las 18 figuras. Usa `octave --no-gui` y no `octave-cli`, porque solo el primero incluye el toolkit gráfico `qt`, que imprime figuras ocultas.
 
 Parámetros. Desde la versión 0.5, `run_all` y cada script aceptan un argumento opcional `p`, un `struct` con los campos de la Tabla 3.4. Sin argumentos se usa el escenario del informe. Por ejemplo, para otro material:
 
@@ -944,15 +948,15 @@ De la figura y las tablas se observó lo siguiente:
 - Con las amplitudes ajustadas también en ángulos reales, desde N = 5 los cuatro errores quedaron por debajo del 1,3 %, y con N = 9 por debajo del 0,05 %. Con N = 9, el ajuste se apartó en los ángulos reales hasta 2,3 × 10<sup>−4</sup> en r<sub>p</sub> y 1,1 × 10<sup>−3</sup> en r<sub>s</sub>, a cambio de un residuo mayor sobre el camino (1,9 × 10<sup>−4</sup> y 4,0 × 10<sup>−3</sup>).
 - La convergencia no fue monótona. Con N = 2 a 4, el error de la resistencia fue mayor que con el ajuste estándar, hasta 48,64 % con N = 2: con pocos exponentes, los mínimos cuadrados reparten el error entre el camino y los ángulos reales. Con N = 7 y N = 10 el error subió respecto de N = 6 y N = 9. Por eso N se eligió por comparación con la solución exacta y no con un criterio propio del ajuste.
 - Frente al modelo de Fano, el error máximo de la resistencia del VED pasó de hasta el 66,0 % para h ≥ 0,05λ (Tabla 4.5) a 0,024 % en todo el rango, y el de la directividad, del 123,6 % (VED) y el 65,1 % (HED) al 0,014 % y el 0,047 %. El modelo reproduce también la región cercana al plano, donde la resistencia exacta sube por el tramo evanescente. Ahí aparece el mayor error de la resistencia (Figura 4.17 c), que aun así quedó por debajo del 0,03 %.
+- Sin pérdidas, con ε<sub>r</sub> = 3,4, los errores con N = 9 fueron similares, de hasta 0,051 %.
+- Con N = 9 y otros materiales, el error máximo fue del 0,93 % para ε<sub>r</sub> = 10 − j0,5 y del 5,5 % para ε<sub>r</sub> = 25 (registro de la prueba, 100 alturas). Con ε<sub>r</sub> mayor hacen falta más imágenes. Una causa probable es que el ángulo de Brewster se acerca a la incidencia rasante y r<sub>p</sub> cambia más rápido cerca de θ = 90°.
+- Con N = 9, la imagen cuasiestática vale Δ = 0,545 − j0,004. Las otras nueve tienen Im{c<sub>i</sub>} entre 0,073 y 2,40, de modo que la parte real de su profundidad supera a h en entre 0,012λ y 0,38λ.
 
 La Figura 4.18 repite la comparación de la Figura 4.16 con el modelo de imágenes complejas de N = 9 (trazo verde). Su curva coincide con la solución exacta en los cuatro paneles, incluida la región cercana al plano, donde los modelos de Fano y de Fresnel se apartan de ella. El error, que a esta escala no se distingue, es el de la Figura 4.17 y la Tabla 4.7.
 
 <p align="center"><img src="pics/Complex_Images_Comparison.png" width="720"></p>
 
 <p align="center">Figura 4.18. Resistencia de radiación (a, b) y directividad máxima (c, d) sobre concreto con pérdidas: solución exacta de Sommerfeld (negro), modelo de imágenes de Fano (rojo), modelo de Fresnel (azul, trazos) y modelo de imágenes complejas con N = 9 (verde, trazos).</p>
-- Sin pérdidas, con ε<sub>r</sub> = 3,4, los errores con N = 9 fueron similares, de hasta 0,051 %.
-- Con N = 9 y otros materiales, el error máximo fue del 0,93 % para ε<sub>r</sub> = 10 − j0,5 y del 5,5 % para ε<sub>r</sub> = 25 (registro de la prueba, 100 alturas). Con ε<sub>r</sub> mayor hacen falta más imágenes. Una causa probable es que el ángulo de Brewster se acerca a la incidencia rasante y r<sub>p</sub> cambia más rápido cerca de θ = 90°.
-- Con N = 9, la imagen cuasiestática vale Δ = 0,545 − j0,004. Las otras nueve tienen Im{c<sub>i</sub>} entre 0,073 y 2,40, de modo que la parte real de su profundidad supera a h en entre 0,012λ y 0,38λ.
 
 ### 4.9 Parámetros de los scripts
 
@@ -1018,7 +1022,7 @@ Las cifras provienen de los registros de las pruebas. La solución exacta supone
 - El modelo de imágenes complejas se ajustó con parámetros fijos: T<sub>0</sub> = 20, 200 muestras por tramo y el mismo peso para el camino y los ángulos reales. La convergencia en N no es monótona, de modo que la cantidad de imágenes se eligió frente a la solución exacta. Para otro material hay que verificar N de nuevo: con ε<sub>r</sub> = 25 y N = 9 el error llegó al 5,5 %.
 - Las imágenes complejas se evaluaron entre 0,01λ y 2,5λ. En h = 0 la imagen cuasiestática queda a distancia nula y (2.39) no se puede evaluar en forma directa.
 - Los límites verticales de las figuras están fijados para el concreto. Con otro material hay que usar `auto_ylim`, y el contenido de esas figuras no se verificó (sección 4.9).
-- No se probó la ejecución en Linux, en macOS ni en MATLAB.
+- No se probó la ejecución en macOS ni en MATLAB. En Linux se ejecuta solo dentro del contenedor del flujo de integración continua.
 
 ### 5.3 Próximos pasos
 
@@ -1026,7 +1030,6 @@ Las cifras provienen de los registros de las pruebas. La solución exacta supone
 - Elegir N en forma automática, por ejemplo con el error del ajuste sobre el camino y en los ángulos reales, y calcular con imágenes complejas los mapas de error en función de ε<sub>r</sub>.
 - Reemplazar (2.29) por el tramo propagante de (2.33) en los scripts del modelo de Fresnel, para quitar la aproximación de plano principal del HED.
 - Calcular los mapas de error de las Figuras 4.14 y 4.15 frente a la solución exacta en lugar del modelo de Fresnel.
-- Ejecutar los scripts en un contenedor de Octave en un flujo de integración continua. Comprobaría que el repositorio funciona en Linux y en una instalación limpia.
 
 ---
 
@@ -1040,9 +1043,11 @@ Se usó Claude Code (Anthropic) como asistente en la publicación del proyecto, 
 - referencia exacta de Sommerfeld de la versión 0.3: código, prueba y secciones 2.1.6 y 4.7;
 - modelo de imágenes complejas de la versión 0.4: código, prueba y secciones 2.1.7 y 4.8;
 - argumentos opcionales de los scripts de la versión 0.5: código, prueba y secciones 3.4 y 4.9;
-- valores devueltos por `radiation_patterns.m` y `parametric_map_2d.m` de la versión 0.6: código, prueba y sección 4.10.
+- valores devueltos por `radiation_patterns.m` y `parametric_map_2d.m` de la versión 0.6: código, prueba y sección 4.10;
+- flujo de integración continua de la versión 1.0;
+- traducción del informe al inglés.
 
-Los cálculos del código original no cambiaron. Las cifras del informe salen de los registros de `Resultados/`, que el autor generó ejecutando los scripts y las pruebas. Cada prueba se verificó además introduciendo un error a propósito, y detectó el cambio (secciones 4.6 a 4.8).
+Los cálculos del código original no cambiaron. Las cifras del informe salen de los registros de `Resultados/`, que el autor generó ejecutando los scripts y las pruebas. Cada prueba se verificó además introduciendo un error a propósito, y detectó el cambio (secciones 4.6 a 4.10).
 
 ---
 

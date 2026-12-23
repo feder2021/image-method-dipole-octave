@@ -1,0 +1,22 @@
+flowchart TD
+    A["Scenario parameters<br/>h/λ, θ, ε<sub>r</sub>, polarization"] --> B{"Reflecting medium"}
+    B -->|"Free space"| C1["No image source<br/>I<sub>im</sub> = 0"]
+    B -->|"PEC"| C2["Image of equal magnitude<br/>VED: +I<sub>0</sub> · HED: −I<sub>0</sub>"]
+    B -->|"Dielectric, Fano model"| C3["Scaled image<br/>VED: −I<sub>0</sub>/(ε<sub>r</sub>+1) · HED: −I<sub>0</sub>/(ε<sub>r</sub>−1)"]
+    B -->|"Dielectric, Fresnel model"| C4["Coefficients Γ<sub>∥</sub>(θ) and Γ<sub>⊥</sub>(θ)"]
+    C1 --> D["Array factor<br/>1 + α e<sup>−j2βh cos θ</sup>"]
+    C2 --> D
+    C3 --> D
+    C4 --> D2["Interference factor<br/>1 + Γ(θ) e<sup>−j2βh cos θ</sup>"]
+    D --> E["Radiation pattern in dB<br/>normalized to the PEC maximum"]
+    D --> F["R<sub>t</sub>/R<sub>11</sub> by induced EMF<br/>closed form"]
+    D2 --> G["R<sub>t</sub>/R<sub>11</sub> by spectral EMF<br/>numerical integration (trapz)"]
+    D --> H["U<sub>max</sub> by angular search<br/>0 ≤ θ ≤ π/2"]
+    D2 --> H
+    F --> I["D<sub>max</sub> = 1.5 · U<sub>max</sub> / (R<sub>t</sub>/R<sub>11</sub>)"]
+    G --> I
+    H --> I
+    I --> J["Relative error E<sub>R</sub> and E<sub>D</sub><br/>images against Fresnel"]
+    E --> K["PNG figures in pics/"]
+    I --> K
+    J --> K

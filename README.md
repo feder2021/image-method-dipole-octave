@@ -6,9 +6,9 @@
 
 GNU Octave scripts that apply the method of images to a short electric dipole above a ground plane. The plane is either a perfect electric conductor (PEC) or a dielectric. For the dielectric case, the scripts compare the static image model of Fano [1] with a plane-wave spectral model based on the Fresnel reflection coefficients. They compute radiation patterns, radiation resistance and maximum directivity as a function of the normalized height h/λ, and check both models against the exact solution given by the Sommerfeld integral. Finally, they apply the complex image method (DCIM) [3, 4, 5], known from dipoles over ground and from microstrip analysis, as a completion of the Fano model; it reproduces the exact solution. No Octave packages are needed.
 
-The full technical report is in Spanish: [Informe.md](Informe.md) ([PDF](Informe.pdf)).
+The full technical report is available in English, [Informe.en.md](Informe.en.md), and in Spanish, [Informe.md](Informe.md) ([PDF](Informe.pdf)).
 
-> **Note on language.** The code, its comments, console messages and figure labels are in English. The technical report, [Informe.md](Informe.md), is in Spanish.
+> **Note on language.** The code, its comments, console messages and figure labels are in English. The technical report is written in Spanish, [Informe.md](Informe.md), with an English translation, [Informe.en.md](Informe.en.md).
 
 ## What it does
 
@@ -29,6 +29,7 @@ Pruebas/      automated tests
 pics/         figures written by the scripts
 Resultados/   logs of the test runs
 Informe.md    technical report (Spanish)
+Informe.en.md technical report (English translation)
 LICENSE       MIT license
 ```
 
@@ -66,7 +67,7 @@ From the repository root, on Windows with the default installation, in PowerShel
 
 The run writes the 18 figures to `pics/` and took 73.4 s with Octave 8.1.0 ([log](Resultados/ejecucion_completa.log)).
 
-Only this command was tested. Running on Linux or macOS was not tested.
+This command was tested on Windows. On Linux, the [CI workflow](.github/workflows/ci.yml) runs the five tests and a full run from scratch in the `gnuoctave/octave:8.1.0` container, with a virtual display (`xvfb`) and `octave --no-gui`: `octave-cli` has no `qt` graphics toolkit, which is the one that prints hidden figures. Running on macOS was not tested.
 
 `octave-cli` cannot be used: without a display, the FLTK toolkit fails when printing the first figure (`print: rendering with fltk toolkit requires visible figure`). The `octave-launch.exe` launcher prints the figures but always returns exit code 0, so it is not suitable for the test.
 
