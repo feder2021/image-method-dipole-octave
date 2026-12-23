@@ -197,7 +197,7 @@ Se consideró un filamento de longitud Δl ≪ λ sobre el eje z, alimentado en 
 El potencial vector retardado y su forma en campo lejano (R ≈ r) son:
 
 $$
-\mathbf{A}(\mathbf{r}) = \mu_0 \int_{V^{\prime}} \frac{\mathbf{J}(\mathbf{r}^{\prime})\thinspace e^{-j\beta R}}{4\pi R}\thinspace dV^{\prime} \thickspace \approx\thickspace \mu_0 \frac{I_0\thinspace \Delta l\thinspace e^{-j\beta r}}{4\pi r}\thinspace \hat{\mathbf{z}} \qquad\qquad (2.6)
+\mathbf{A}(\mathbf{r}) = \mu_0 \int_{V^{\prime}} \frac{\mathbf{J}(\mathbf{r}^{\prime})\thinspace e^{-j\beta R}}{4\pi R}\thinspace dV^{\prime} \mkern5mu \approx\mkern5mu \mu_0 \frac{I_0\thinspace \Delta l\thinspace e^{-j\beta r}}{4\pi r}\thinspace \hat{\mathbf{z}} \qquad\qquad (2.6)
 $$
 
 donde $\mathbf{J}$ es la densidad de corriente y R la distancia entre el punto fuente y el punto de observación. Con $\mathbf{H} = \nabla \times \mathbf{A} / \mu_0$ y $\mathbf{E} = \nabla \times \mathbf{H} / (j\omega\varepsilon_0)$, y conservando los términos que decaen como 1/r, los campos lejanos son:
@@ -215,7 +215,7 @@ $$
 La intensidad de radiación y la directividad son:
 
 $$
-U(\theta) = U_{\text{máx}} \sin^2\theta, \qquad D(\theta) = 1{,}5 \sin^2\theta, \qquad D_{\text{máx}} = 1{,}5 \thickspace (1{,}76\ \mathrm{dBi}) \qquad\qquad (2.9)
+U(\theta) = U_{\text{máx}} \sin^2\theta, \qquad D(\theta) = 1{,}5 \sin^2\theta, \qquad D_{\text{máx}} = 1{,}5 \mkern5mu (1{,}76\ \mathrm{dBi}) \qquad\qquad (2.9)
 $$
 
 Fano [1] definió las impedancias transversales de onda como cocientes entre componentes cartesianas de los campos. En el plano φ = π/2 resultan:
@@ -378,11 +378,11 @@ $$
 La resistencia se obtuvo extendiendo el método de la FEM inducida al dominio espectral. El coeficiente de reflexión se pondera con el diagrama de radiación propio de cada dipolo:
 
 $$
-\frac{R_t^V}{R_{11}} = \frac{3}{2}\int_0^{\pi/2} \sin^3\theta\thickspace \mathrm{Re}\left\lbrace 1 + \Gamma_\parallel(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \qquad\qquad (2.28)
+\frac{R_t^V}{R_{11}} = \frac{3}{2}\int_0^{\pi/2} \sin^3\theta\mkern5mu \mathrm{Re}\left\lbrace 1 + \Gamma_\parallel(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \qquad\qquad (2.28)
 $$
 
 $$
-\frac{R_t^H}{R_{11}} = \int_0^{\pi/2} \sin\theta\thickspace \mathrm{Re}\left\lbrace 1 + \Gamma_\perp(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \qquad\qquad (2.29)
+\frac{R_t^H}{R_{11}} = \int_0^{\pi/2} \sin\theta\mkern5mu \mathrm{Re}\left\lbrace 1 + \Gamma_\perp(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \qquad\qquad (2.29)
 $$
 
 Con Γ = 0 ambas integrales valen 1. La expresión (2.29) pondera solo el plano principal del HED y usa solo Γ<sub>⊥</sub>. Es una aproximación, porque fuera de ese plano el campo del HED tiene también una componente paralela al plano de incidencia (sección 5.2). La directividad máxima se calculó como en (2.24), con el factor de (2.27) en lugar del de Fano:
@@ -412,7 +412,7 @@ $$
 $$
 
 $$
-r_s = \frac{s_z - s_{z2}}{s_z + s_{z2}}, \qquad r_p = \frac{\varepsilon_r s_z - s_{z2}}{\varepsilon_r s_z + s_{z2}}, \qquad s_{z2} = \sqrt{\varepsilon_r - s^2}, \thickspace \thickspace \mathrm{Im}\lbrace s_{z2}\rbrace \le 0 \qquad\qquad (2.34)
+r_s = \frac{s_z - s_{z2}}{s_z + s_{z2}}, \qquad r_p = \frac{\varepsilon_r s_z - s_{z2}}{\varepsilon_r s_z + s_{z2}}, \qquad s_{z2} = \sqrt{\varepsilon_r - s^2}, \mkern5mu \mkern5mu \mathrm{Im}\lbrace s_{z2}\rbrace \le 0 \qquad\qquad (2.34)
 $$
 
 Para s ≤ 1, con s = sin θ, r<sub>s</sub> y r<sub>p</sub> son los coeficientes Γ<sub>⊥</sub> y Γ<sub>∥</sub> de (2.25). La integral tiene dos tramos:
@@ -593,7 +593,7 @@ El trabajo fue teórico y computacional. No se hicieron mediciones físicas.
 Los diagramas se calcularon en el plano φ = π/2, normalizados con (3.1). Sobre un PEC, la cantidad de lóbulos crece con la altura, porque la diferencia de camino entre la fuente y la imagen aumenta. Balanis [5, cap. 4] da la relación aproximada:
 
 $$
-N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} + 1 \thickspace \thickspace (\mathrm{VED}), \qquad N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} \thickspace \thickspace (\text{HED, mínimo 1}) \qquad\qquad (4.1)
+N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} + 1 \mkern5mu \mkern5mu (\mathrm{VED}), \qquad N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} \mkern5mu \mkern5mu (\text{HED, mínimo 1}) \qquad\qquad (4.1)
 $$
 
 Sobre el PEC la reflexión es total (|Γ| = 1) y los lóbulos quedan separados por nulos. Sobre el concreto la imagen es más débil y los nulos se rellenan.
@@ -781,7 +781,7 @@ Lo que la prueba no comprueba: la prueba verifica que los scripts calculan bien 
 Verificación de la referencia. Antes de usar (2.32) y (2.33) como referencia, se verificó su implementación con una segunda prueba automática, [`Pruebas/test_sommerfeld.m`](Pruebas/test_sommerfeld.m). La comprobación más fuerte es un balance de potencia, sin pérdidas, que no usa el campo reflejado en el dipolo. Suma la potencia que sale hacia el aire por un plano por encima del dipolo y la que se transmite al dieléctrico, cada una calculada con el módulo al cuadrado de cada componente espectral. Para el VED:
 
 $$
-\frac{R_t^V}{R_{11}} = \frac{3}{4}\int_0^{\pi/2} \sin^3\theta\thinspace \left|1 + r_p\thinspace e^{-j2\beta h\cos\theta}\right|^2 d\theta \thickspace +\thickspace 3\varepsilon_r\int_0^{\sqrt{\varepsilon_r}} \frac{s^3\thinspace \mathrm{Re}\lbrace s_{z2}\rbrace}{\left|\varepsilon_r s_z + s_{z2}\right|^2}\thinspace \left|e^{-j\beta h s_z}\right|^2 ds \qquad\qquad (4.3)
+\frac{R_t^V}{R_{11}} = \frac{3}{4}\int_0^{\pi/2} \sin^3\theta\thinspace \left|1 + r_p\thinspace e^{-j2\beta h\cos\theta}\right|^2 d\theta \mkern5mu +\mkern5mu 3\varepsilon_r\int_0^{\sqrt{\varepsilon_r}} \frac{s^3\thinspace \mathrm{Re}\lbrace s_{z2}\rbrace}{\left|\varepsilon_r s_z + s_{z2}\right|^2}\thinspace \left|e^{-j\beta h s_z}\right|^2 ds \qquad\qquad (4.3)
 $$
 
 El HED se trató igual, con las dos polarizaciones. El segundo término incluye el tramo 1 < s < √ε<sub>r</sub>, de modo que el balance comprueba la normalización del tramo evanescente. Con pérdidas, la disipación para h → 0 se comparó con su límite cuasiestático:
