@@ -24,6 +24,23 @@ jobs:
         run: |
           octave-cli --eval "disp(version())" | tee version.txt && grep -qx "8.1.0" version.txt
 
+      - name: Select a graphics toolkit that prints hidden figures
+        # The default toolkit (fltk) needs visible figures, but the scripts
+        # create hidden ones. Octave reads ~/.octaverc at start.
+        run: |
+          cat > "$HOME/.octaverc" <<'OCTAVERC'
+          try
+            tk = available_graphics_toolkits();
+            if any(strcmp(tk, 'qt'))
+              graphics_toolkit('qt');
+            elseif any(strcmp(tk, 'gnuplot'))
+              graphics_toolkit('gnuplot');
+            end
+          catch
+          end
+          OCTAVERC
+          xvfb-run -a octave-cli --eval "disp(available_graphics_toolkits()); disp(graphics_toolkit())"
+
       - name: Test of the analytical limits
         run: |
           xvfb-run -a octave-cli --eval "addpath('src','Pruebas'); exit(test_limits() > 0)" | tee t1.log && grep -qx "RESULT: OK" t1.log
