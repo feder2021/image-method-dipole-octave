@@ -141,7 +141,7 @@ Tabla 2.1. Símbolos y unidades.
 El método de imágenes resuelve un problema de contorno reemplazando la frontera por cargas ficticias, ubicadas fuera de la región de interés, que reproducen las mismas condiciones de borde. El potencial Φ cumple la ecuación de Poisson y, en regiones sin carga, la de Laplace:
 
 $$
-\nabla^2 \Phi = -\frac{\rho}{\varepsilon}, \qquad \nabla^2 \Phi = 0 \tag{2.1}
+\nabla^2 \Phi = -\frac{\rho}{\varepsilon}, \qquad \nabla^2 \Phi = 0 \qquad\qquad (2.1)
 $$
 
 donde ρ es la densidad de carga y ε la permitividad del medio. Por el teorema de unicidad, cualquier distribución de cargas que cumpla las mismas condiciones de borde da el mismo potencial en la región de interés. La solución obtenida con imágenes vale solo en esa región, no dentro del volumen que ocupaba la frontera.
@@ -155,13 +155,13 @@ Carga frente a un conductor. Una carga q a una distancia d de un plano conductor
 El potencial en la región x > 0 resulta:
 
 $$
-\Phi(x, y, z) = \frac{q}{4\pi\varepsilon}\left(\frac{1}{r} - \frac{1}{r'}\right), \quad r = \sqrt{(x-d)^2 + y^2 + z^2}, \quad r' = \sqrt{(x+d)^2 + y^2 + z^2} \tag{2.2}
+\Phi(x, y, z) = \frac{q}{4\pi\varepsilon}\left(\frac{1}{r} - \frac{1}{r^{\prime}}\right), \quad r = \sqrt{(x-d)^2 + y^2 + z^2}, \quad r^{\prime} = \sqrt{(x+d)^2 + y^2 + z^2} \qquad\qquad (2.2)
 $$
 
 donde r y r' son las distancias a la carga real y a la imagen. Sobre el plano, r = r' y el potencial se anula. La densidad de carga inducida y la carga total inducida resultan:
 
 $$
-\rho_s(y, z) = -\frac{q\thinspace d}{2\pi\thinspace (d^2 + y^2 + z^2)^{3/2}}, \qquad q_{\mathrm{ind}} = \int_0^{2\pi}\negthinspace \negthinspace \int_0^{\infty} \rho_s\thinspace \rho\thinspace d\rho\thinspace d\phi = -q \tag{2.3}
+\rho_s(y, z) = -\frac{q\thinspace d}{2\pi\thinspace (d^2 + y^2 + z^2)^{3/2}}, \qquad q_{\mathrm{ind}} = \int_0^{2\pi}\negthinspace \negthinspace \int_0^{\infty} \rho_s\thinspace \rho\thinspace d\rho\thinspace d\phi = -q \qquad\qquad (2.3)
 $$
 
 Toda línea de campo que sale de la carga termina en el plano.
@@ -169,13 +169,13 @@ Toda línea de campo que sale de la carga termina en el plano.
 Carga frente a una interfaz dieléctrica. Si el semiespacio x < 0 es un dieléctrico de permitividad ε<sub>2</sub> y la carga está en un medio ε<sub>1</sub>, deben cumplirse la continuidad del potencial y la de la componente normal del desplazamiento:
 
 $$
-\Phi_1(0, y, z) = \Phi_2(0, y, z), \qquad \varepsilon_1 \left.\frac{\partial \Phi_1}{\partial x}\right|_{x=0} = \varepsilon_2 \left.\frac{\partial \Phi_2}{\partial x}\right|_{x=0} \tag{2.4}
+\Phi_1(0, y, z) = \Phi_2(0, y, z), \qquad \varepsilon_1 \left.\frac{\partial \Phi_1}{\partial x}\right|_{x=0} = \varepsilon_2 \left.\frac{\partial \Phi_2}{\partial x}\right|_{x=0} \qquad\qquad (2.4)
 $$
 
 Con una imagen q' en (−d, 0, 0) para la región x > 0 y una carga q'' en la posición de la fuente para la región x < 0, las condiciones (2.4) dan:
 
 $$
-q' = -q\thinspace \frac{\varepsilon_2 - \varepsilon_1}{\varepsilon_2 + \varepsilon_1}, \qquad q'' = q\thinspace \frac{2\varepsilon_2}{\varepsilon_2 + \varepsilon_1} \tag{2.5}
+q^{\prime} = -q\thinspace \frac{\varepsilon_2 - \varepsilon_1}{\varepsilon_2 + \varepsilon_1}, \qquad q^{\prime\prime} = q\thinspace \frac{2\varepsilon_2}{\varepsilon_2 + \varepsilon_1} \qquad\qquad (2.5)
 $$
 
 Cuando ε<sub>2</sub> → ∞, la imagen tiende a −q y se recupera el caso del conductor.
@@ -191,31 +191,31 @@ Se consideró un filamento de longitud Δl ≪ λ sobre el eje z, alimentado en 
 El potencial vector retardado y su forma en campo lejano (R ≈ r) son:
 
 $$
-\mathbf{A}(\mathbf{r}) = \mu_0 \int_{V'} \frac{\mathbf{J}(\mathbf{r}')\thinspace e^{-j\beta R}}{4\pi R}\thinspace dV' \thickspace \approx\thickspace \mu_0 \frac{I_0\thinspace \Delta l\thinspace e^{-j\beta r}}{4\pi r}\thinspace \hat{\mathbf{z}} \tag{2.6}
+\mathbf{A}(\mathbf{r}) = \mu_0 \int_{V^{\prime}} \frac{\mathbf{J}(\mathbf{r}^{\prime})\thinspace e^{-j\beta R}}{4\pi R}\thinspace dV^{\prime} \thickspace \approx\thickspace \mu_0 \frac{I_0\thinspace \Delta l\thinspace e^{-j\beta r}}{4\pi r}\thinspace \hat{\mathbf{z}} \qquad\qquad (2.6)
 $$
 
 donde $\mathbf{J}$ es la densidad de corriente y R la distancia entre el punto fuente y el punto de observación. Con $\mathbf{H} = \nabla \times \mathbf{A} / \mu_0$ y $\mathbf{E} = \nabla \times \mathbf{H} / (j\omega\varepsilon_0)$, y conservando los términos que decaen como 1/r, los campos lejanos son:
 
 $$
-E_\theta = j Z_{00} \frac{\beta I_0 \Delta l\thinspace e^{-j\beta r}}{4\pi r} \sin\theta, \qquad H_\phi = \frac{E_\theta}{Z_{00}} \tag{2.7}
+E_\theta = j Z_{00} \frac{\beta I_0 \Delta l\thinspace e^{-j\beta r}}{4\pi r} \sin\theta, \qquad H_\phi = \frac{E_\theta}{Z_{00}} \qquad\qquad (2.7)
 $$
 
 Integrando el vector de Poynting sobre una esfera se obtienen la potencia radiada y la resistencia de radiación, con I<sub>ef</sub> = I<sub>0</sub>/√2:
 
 $$
-W_T = 80\pi^2 I_{\mathrm{ef}}^2 \left(\frac{\Delta l}{\lambda}\right)^2, \qquad R_{11} = 80\pi^2 \left(\frac{\Delta l}{\lambda}\right)^2 \tag{2.8}
+W_T = 80\pi^2 I_{\mathrm{ef}}^2 \left(\frac{\Delta l}{\lambda}\right)^2, \qquad R_{11} = 80\pi^2 \left(\frac{\Delta l}{\lambda}\right)^2 \qquad\qquad (2.8)
 $$
 
 La intensidad de radiación y la directividad son:
 
 $$
-U(\theta) = U_{\text{máx}} \sin^2\theta, \qquad D(\theta) = 1{,}5 \sin^2\theta, \qquad D_{\text{máx}} = 1{,}5 \thickspace (1{,}76\ \mathrm{dBi}) \tag{2.9}
+U(\theta) = U_{\text{máx}} \sin^2\theta, \qquad D(\theta) = 1{,}5 \sin^2\theta, \qquad D_{\text{máx}} = 1{,}5 \thickspace (1{,}76\ \mathrm{dBi}) \qquad\qquad (2.9)
 $$
 
 Fano [1] definió las impedancias transversales de onda como cocientes entre componentes cartesianas de los campos. En el plano φ = π/2 resultan:
 
 $$
-Z_1 = \frac{E_z}{H_x} = Z_{00}\sin\theta, \qquad Z_3 = \frac{E_x}{H_y} = Z_{00}\cos\theta, \qquad Z_4 = \frac{E_y}{H_x} = -Z_{00}\cos\theta \tag{2.10}
+Z_1 = \frac{E_z}{H_x} = Z_{00}\sin\theta, \qquad Z_3 = \frac{E_x}{H_y} = Z_{00}\cos\theta, \qquad Z_4 = \frac{E_y}{H_x} = -Z_{00}\cos\theta \qquad\qquad (2.10)
 $$
 
 En los casos con plano reflector, el factor de arreglo multiplica por igual a todas las componentes y se cancela en estos cocientes. Por eso las impedancias transversales no dependen de h ni del medio reflector.
@@ -225,7 +225,7 @@ En los casos con plano reflector, el factor de arreglo multiplica por igual a to
 Sobre un PEC deben anularse el campo eléctrico tangencial y el campo magnético normal:
 
 $$
-\hat{\mathbf{n}} \times \mathbf{E} = 0, \qquad \hat{\mathbf{n}} \cdot \mathbf{H} = 0 \qquad (z = 0) \tag{2.11}
+\hat{\mathbf{n}} \times \mathbf{E} = 0, \qquad \hat{\mathbf{n}} \cdot \mathbf{H} = 0 \qquad (z = 0) \qquad\qquad (2.11)
 $$
 
 Siguiendo a Kraus [4, cap. 12] y a Balanis [5, sec. 4.7], el plano se reemplaza por una fuente imagen en z = −h. El sistema se analiza como un arreglo de dos elementos separados 2h. En campo lejano, las distancias a la fuente y a la imagen se aproximan por r<sub>1</sub> ≈ r − h cos θ y r<sub>2</sub> ≈ r + h cos θ.
@@ -239,17 +239,17 @@ Dipolo vertical. La condición (2.11) exige una imagen en fase, I<sub>im</sub> =
 El campo y la resistencia de radiación resultan:
 
 $$
-E_\theta = j Z_{00} \frac{\beta I_0 \Delta l\thinspace e^{-j\beta r}}{4\pi r} \sin\theta\thinspace \left[2\cos(\beta h \cos\theta)\right] \tag{2.12}
+E_\theta = j Z_{00} \frac{\beta I_0 \Delta l\thinspace e^{-j\beta r}}{4\pi r} \sin\theta\thinspace \left[2\cos(\beta h \cos\theta)\right] \qquad\qquad (2.12)
 $$
 
 $$
-R_t^V = R_{11}\left[1 + 3\left(\frac{\sin(2\beta h)}{(2\beta h)^3} - \frac{\cos(2\beta h)}{(2\beta h)^2}\right)\right] \tag{2.13}
+R_t^V = R_{11}\left[1 + 3\left(\frac{\sin(2\beta h)}{(2\beta h)^3} - \frac{\cos(2\beta h)}{(2\beta h)^2}\right)\right] \qquad\qquad (2.13)
 $$
 
 El término 2 cos(βh cos θ) es el factor de arreglo. En el horizonte (θ = π/2) vale 2 para cualquier altura, de modo que la intensidad máxima es 4U<sub>máx</sub> del espacio libre. La directividad máxima es:
 
 $$
-D_{\mathrm{PEC}}^V = \frac{6}{1 + 3\left(\dfrac{\sin(2\beta h)}{(2\beta h)^3} - \dfrac{\cos(2\beta h)}{(2\beta h)^2}\right)} \tag{2.14}
+D_{\mathrm{PEC}}^V = \frac{6}{1 + 3\left(\dfrac{\sin(2\beta h)}{(2\beta h)^3} - \dfrac{\cos(2\beta h)}{(2\beta h)^2}\right)} \qquad\qquad (2.14)
 $$
 
 Dipolo horizontal. Para un dipolo paralelo al plano, la condición (2.11) exige una imagen en contrafase, I<sub>im</sub> = −I<sub>0</sub> (Figura 2.4).
@@ -261,11 +261,11 @@ Dipolo horizontal. Para un dipolo paralelo al plano, la condición (2.11) exige 
 El factor de arreglo es 2j sin(βh cos θ). La resistencia de radiación y la directividad máxima son:
 
 $$
-R_t^H = R_{11}\left[1 - \frac{3}{2}\left(\frac{\sin(2\beta h)}{2\beta h} + \frac{\cos(2\beta h)}{(2\beta h)^2} - \frac{\sin(2\beta h)}{(2\beta h)^3}\right)\right] \tag{2.15}
+R_t^H = R_{11}\left[1 - \frac{3}{2}\left(\frac{\sin(2\beta h)}{2\beta h} + \frac{\cos(2\beta h)}{(2\beta h)^2} - \frac{\sin(2\beta h)}{(2\beta h)^3}\right)\right] \qquad\qquad (2.15)
 $$
 
 $$
-D_{\mathrm{PEC}}^H = \frac{6 \sin^2(\beta h)}{R_t^H / R_{11}} \quad (h \le 0{,}25\lambda), \qquad D_{\mathrm{PEC}}^H = \frac{6}{R_t^H / R_{11}} \quad (h > 0{,}25\lambda) \tag{2.16}
+D_{\mathrm{PEC}}^H = \frac{6 \sin^2(\beta h)}{R_t^H / R_{11}} \quad (h \le 0{,}25\lambda), \qquad D_{\mathrm{PEC}}^H = \frac{6}{R_t^H / R_{11}} \quad (h > 0{,}25\lambda) \qquad\qquad (2.16)
 $$
 
 Hasta h = 0,25λ el máximo apunta a la normal (θ = 0). Por encima de esa altura aparece un nulo en la normal, el lóbulo principal se desplaza y el máximo del factor de arreglo vale 2, como indica Balanis [5].
@@ -275,13 +275,13 @@ Hasta h = 0,25λ el máximo apunta a la normal (θ = 0). Por encima de esa altur
 En una interfaz entre dos dieléctricos deben conservarse la componente normal del desplazamiento y la tangencial del campo eléctrico:
 
 $$
-(\mathbf{D}_1 - \mathbf{D}_2) \cdot \hat{\mathbf{n}} = 0, \qquad \hat{\mathbf{n}} \times (\mathbf{E}_1 - \mathbf{E}_2) = 0 \qquad (z = 0) \tag{2.17}
+(\mathbf{D}_1 - \mathbf{D}_2) \cdot \hat{\mathbf{n}} = 0, \qquad \hat{\mathbf{n}} \times (\mathbf{E}_1 - \mathbf{E}_2) = 0 \qquad (z = 0) \qquad\qquad (2.17)
 $$
 
 Fano [1] propuso mantener una única fuente imagen en z = −h, con una corriente escalada según la permitividad relativa (Figuras 2.5 y 2.6):
 
 $$
-I_{\mathrm{im}}^V = -\frac{I_0}{\varepsilon_r + 1}, \qquad I_{\mathrm{im}}^H = -\frac{I_0}{\varepsilon_r - 1} \tag{2.18}
+I_{\mathrm{im}}^V = -\frac{I_0}{\varepsilon_r + 1}, \qquad I_{\mathrm{im}}^H = -\frac{I_0}{\varepsilon_r - 1} \qquad\qquad (2.18)
 $$
 
 <p align="center"><img src="Imagenes/2.1_Fundamento/fig_ved_dielectrico.png" width="460"></p>
@@ -295,29 +295,29 @@ $$
 El modelo se formuló para dieléctricos reales con ε<sub>r</sub> ≥ 2, como suelos y concreto. No está pensado para los límites ε<sub>r</sub> → ∞ (conductor) ni ε<sub>r</sub> → 1 (sin interfaz). Con las imágenes (2.18), el campo en el semiespacio superior es el del espacio libre multiplicado por un factor de arreglo:
 
 $$
-F^V(\theta) = e^{j\beta h\cos\theta} - \frac{1}{\varepsilon_r + 1}\thinspace e^{-j\beta h\cos\theta}, \qquad F^H(\theta) = e^{j\beta h\cos\theta} - \frac{1}{\varepsilon_r - 1}\thinspace e^{-j\beta h\cos\theta} \tag{2.19}
+F^V(\theta) = e^{j\beta h\cos\theta} - \frac{1}{\varepsilon_r + 1}\thinspace e^{-j\beta h\cos\theta}, \qquad F^H(\theta) = e^{j\beta h\cos\theta} - \frac{1}{\varepsilon_r - 1}\thinspace e^{-j\beta h\cos\theta} \qquad\qquad (2.19)
 $$
 
 La integral del vector de Poynting en el aire no da la resistencia de entrada, porque parte de la potencia se transmite al dieléctrico. Por eso la resistencia se calculó con el método de la fuerza electromotriz (FEM) inducida [4, cap. 10]. La resistencia total es la resistencia propia más la mutua con la imagen, ponderada por el factor de imagen α:
 
 $$
-R_t = R_{11} + \mathrm{Re}\lbrace \alpha\rbrace \thinspace R_{12}(2\beta h) \tag{2.20}
+R_t = R_{11} + \mathrm{Re}\lbrace \alpha\rbrace \thinspace R_{12}(2\beta h) \qquad\qquad (2.20)
 $$
 
 Las resistencias mutuas de dos dipolos cortos colineales (VED) y paralelos (HED), separados una distancia eléctrica x = 2βh, son:
 
 $$
-R_{12}^V(x) = 3R_{11}\left(\frac{\sin x}{x^3} - \frac{\cos x}{x^2}\right), \qquad R_{12}^H(x) = \frac{3}{2}R_{11}\left(\frac{\sin x}{x} + \frac{\cos x}{x^2} - \frac{\sin x}{x^3}\right) \tag{2.21}
+R_{12}^V(x) = 3R_{11}\left(\frac{\sin x}{x^3} - \frac{\cos x}{x^2}\right), \qquad R_{12}^H(x) = \frac{3}{2}R_{11}\left(\frac{\sin x}{x} + \frac{\cos x}{x^2} - \frac{\sin x}{x^3}\right) \qquad\qquad (2.21)
 $$
 
 Con α<sub>V</sub> = −1/(ε<sub>r</sub> + 1) y α<sub>H</sub> = −1/(ε<sub>r</sub> − 1) se obtiene:
 
 $$
-R_t^V = R_{11}\left[1 - \frac{3}{\varepsilon_r + 1}\left(\frac{\sin(2\beta h)}{(2\beta h)^3} - \frac{\cos(2\beta h)}{(2\beta h)^2}\right)\right] \tag{2.22}
+R_t^V = R_{11}\left[1 - \frac{3}{\varepsilon_r + 1}\left(\frac{\sin(2\beta h)}{(2\beta h)^3} - \frac{\cos(2\beta h)}{(2\beta h)^2}\right)\right] \qquad\qquad (2.22)
 $$
 
 $$
-R_t^H = R_{11}\left[1 - \frac{3}{2(\varepsilon_r - 1)}\left(\frac{\sin(2\beta h)}{2\beta h} + \frac{\cos(2\beta h)}{(2\beta h)^2} - \frac{\sin(2\beta h)}{(2\beta h)^3}\right)\right] \tag{2.23}
+R_t^H = R_{11}\left[1 - \frac{3}{2(\varepsilon_r - 1)}\left(\frac{\sin(2\beta h)}{2\beta h} + \frac{\cos(2\beta h)}{(2\beta h)^2} - \frac{\sin(2\beta h)}{(2\beta h)^3}\right)\right] \qquad\qquad (2.23)
 $$
 
 Las expresiones (2.13) y (2.15) del PEC son casos particulares de (2.20) con α = +1 y α = −1.
@@ -325,7 +325,7 @@ Las expresiones (2.13) y (2.15) del PEC son casos particulares de (2.20) con α 
 La intensidad máxima no está siempre en el horizonte ni en la normal. Por eso se buscó numéricamente en todo el semiespacio superior, y la directividad se definió respecto de la potencia total entregada por el generador:
 
 $$
-D_{\text{máx}}^V = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left[\sin^2\theta\thinspace \left|F^V(\theta)\right|^2\right]}{R_t^V / R_{11}}, \qquad D_{\text{máx}}^H = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left|F^H(\theta)\right|^2}{R_t^H / R_{11}} \tag{2.24}
+D_{\text{máx}}^V = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left[\sin^2\theta\thinspace \left|F^V(\theta)\right|^2\right]}{R_t^V / R_{11}}, \qquad D_{\text{máx}}^H = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left|F^H(\theta)\right|^2}{R_t^H / R_{11}} \qquad\qquad (2.24)
 $$
 
 Para el HED, la búsqueda se hizo en el plano φ = 0, donde el factor de elemento vale 1.
@@ -352,13 +352,13 @@ El límite de D<sub>máx</sub><sup>H</sup> del PEC para h → 0 es una indetermi
 En campo lejano, la onda esférica del dipolo se aproxima localmente por ondas planas que inciden sobre la interfaz con un ángulo θ. A diferencia del modelo de Fano, el coeficiente de reflexión depende del ángulo. Con Z<sub>i</sub> = Z<sub>00</sub> para el aire, Z<sub>t</sub> = Z<sub>00</sub>/√ε<sub>r</sub> para el dieléctrico y sin θ<sub>t</sub> = sin θ / √ε<sub>r</sub> por la ley de Snell, los coeficientes son:
 
 $$
-\Gamma_\parallel(\theta) = \frac{Z_i\cos\theta - Z_t\cos\theta_t}{Z_i\cos\theta + Z_t\cos\theta_t}, \qquad \Gamma_\perp(\theta) = \frac{Z_t\cos\theta - Z_i\cos\theta_t}{Z_t\cos\theta + Z_i\cos\theta_t} \tag{2.25}
+\Gamma_\parallel(\theta) = \frac{Z_i\cos\theta - Z_t\cos\theta_t}{Z_i\cos\theta + Z_t\cos\theta_t}, \qquad \Gamma_\perp(\theta) = \frac{Z_t\cos\theta - Z_i\cos\theta_t}{Z_t\cos\theta + Z_i\cos\theta_t} \qquad\qquad (2.25)
 $$
 
 Γ<sub>∥</sub> corresponde al VED, cuyo campo eléctrico está en el plano de incidencia, y Γ<sub>⊥</sub> al HED. En un dieléctrico sin pérdidas, Γ<sub>∥</sub> se anula en el ángulo de Brewster:
 
 $$
-\theta_B = \arctan\sqrt{\varepsilon_r} \tag{2.26}
+\theta_B = \arctan\sqrt{\varepsilon_r} \qquad\qquad (2.26)
 $$
 
 que para ε<sub>r</sub> = 3,4 vale 61,5°. En incidencia normal, |Γ| = (√ε<sub>r</sub> − 1)/(√ε<sub>r</sub> + 1) = 0,297 para ambas polarizaciones. En incidencia rasante (θ → π/2), ambos coeficientes tienden a −1.
@@ -366,29 +366,29 @@ que para ε<sub>r</sub> = 3,4 vale 61,5°. En incidencia normal, |Γ| = (√ε<s
 El campo total es la suma de la onda directa y la reflejada, con una diferencia de camino de 2h cos θ:
 
 $$
-\mathbf{E}_{\mathrm{tot}} \approx \mathbf{E}_{\text{vacío}}\thinspace e^{j\beta h\cos\theta}\left(1 + \Gamma(\theta)\thinspace e^{-j2\beta h\cos\theta}\right) \tag{2.27}
+\mathbf{E}_{\mathrm{tot}} \approx \mathbf{E}_{\text{vacío}}\thinspace e^{j\beta h\cos\theta}\left(1 + \Gamma(\theta)\thinspace e^{-j2\beta h\cos\theta}\right) \qquad\qquad (2.27)
 $$
 
 La resistencia se obtuvo extendiendo el método de la FEM inducida al dominio espectral. El coeficiente de reflexión se pondera con el diagrama de radiación propio de cada dipolo:
 
 $$
-\frac{R_t^V}{R_{11}} = \frac{3}{2}\int_0^{\pi/2} \sin^3\theta\thickspace \mathrm{Re}\left\lbrace 1 + \Gamma_\parallel(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \tag{2.28}
+\frac{R_t^V}{R_{11}} = \frac{3}{2}\int_0^{\pi/2} \sin^3\theta\thickspace \mathrm{Re}\left\lbrace 1 + \Gamma_\parallel(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \qquad\qquad (2.28)
 $$
 
 $$
-\frac{R_t^H}{R_{11}} = \int_0^{\pi/2} \sin\theta\thickspace \mathrm{Re}\left\lbrace 1 + \Gamma_\perp(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \tag{2.29}
+\frac{R_t^H}{R_{11}} = \int_0^{\pi/2} \sin\theta\thickspace \mathrm{Re}\left\lbrace 1 + \Gamma_\perp(\theta)\thinspace e^{-j2\beta h\cos\theta}\right\rbrace d\theta \qquad\qquad (2.29)
 $$
 
 Con Γ = 0 ambas integrales valen 1. La expresión (2.29) pondera solo el plano principal del HED y usa solo Γ<sub>⊥</sub>. Es una aproximación, porque fuera de ese plano el campo del HED tiene también una componente paralela al plano de incidencia (sección 5.2). La directividad máxima se calculó como en (2.24), con el factor de (2.27) en lugar del de Fano:
 
 $$
-D_{\mathrm{Fresnel}}^V = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left[\sin^2\theta \left|1 + \Gamma_\parallel(\theta)\thinspace e^{-j2\beta h\cos\theta}\right|^2\right]}{R_t^V / R_{11}}, \qquad D_{\mathrm{Fresnel}}^H = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left|1 + \Gamma_\perp(\theta)\thinspace e^{-j2\beta h\cos\theta}\right|^2}{R_t^H / R_{11}} \tag{2.30}
+D_{\mathrm{Fresnel}}^V = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left[\sin^2\theta \left|1 + \Gamma_\parallel(\theta)\thinspace e^{-j2\beta h\cos\theta}\right|^2\right]}{R_t^V / R_{11}}, \qquad D_{\mathrm{Fresnel}}^H = \frac{1{,}5\thinspace \displaystyle\max_{0 \le \theta \le \pi/2}\left|1 + \Gamma_\perp(\theta)\thinspace e^{-j2\beta h\cos\theta}\right|^2}{R_t^H / R_{11}} \qquad\qquad (2.30)
 $$
 
 Como |Γ| → 1 en incidencia rasante, para h → ∞ ambos dipolos tienden a la cota del PEC, D<sub>máx</sub> = 6. El modelo de Fano, con una imagen de amplitud fija, tiende en cambio a las cotas de la Tabla 2.2. Para comparar los dos modelos se definieron los errores relativos de resistencia y de directividad:
 
 $$
-E_R = \frac{R_{\text{imágenes}} - R_{\mathrm{Fresnel}}}{R_{\mathrm{Fresnel}}} \times 100, \qquad E_D = \frac{D_{\text{imágenes}} - D_{\mathrm{Fresnel}}}{D_{\mathrm{Fresnel}}} \times 100 \tag{2.31}
+E_R = \frac{R_{\text{imágenes}} - R_{\mathrm{Fresnel}}}{R_{\mathrm{Fresnel}}} \times 100, \qquad E_D = \frac{D_{\text{imágenes}} - D_{\mathrm{Fresnel}}}{D_{\mathrm{Fresnel}}} \times 100 \qquad\qquad (2.31)
 $$
 
 Ambos errores se expresan en porcentaje. En los scripts se grafica su valor absoluto.
@@ -398,15 +398,15 @@ Ambos errores se expresan en porcentaje. En los scripts se grafica su valor abso
 Los modelos de Fano y de Fresnel son aproximados. Para el dipolo infinitesimal sobre un semiespacio homogéneo existe una solución exacta. El campo del dipolo se descompone en ondas planas con todos los números de onda transversales k<sub>ρ</sub>, incluidas las evanescentes, y cada una se refleja con su coeficiente de Fresnel. Con s = k<sub>ρ</sub>/β y s<sub>z</sub> = √(1 − s<sup>2</sup>), con Im{s<sub>z</sub>} ≤ 0, la resistencia se obtiene por el método de la FEM inducida evaluando el campo reflejado en la posición del propio dipolo (ρ = 0). En ese punto la integral de Sommerfeld se reduce a una sola variable [7, cap. 10]:
 
 $$
-\frac{R_t^V}{R_{11}} = 1 + \frac{3}{2}\thinspace \mathrm{Re}\left\lbrace \int_0^\infty \frac{s^3}{s_z}\thinspace r_p(s)\thinspace e^{-j2\beta h s_z}\thinspace ds\right\rbrace \tag{2.32}
+\frac{R_t^V}{R_{11}} = 1 + \frac{3}{2}\thinspace \mathrm{Re}\left\lbrace \int_0^\infty \frac{s^3}{s_z}\thinspace r_p(s)\thinspace e^{-j2\beta h s_z}\thinspace ds\right\rbrace \qquad\qquad (2.32)
 $$
 
 $$
-\frac{R_t^H}{R_{11}} = 1 + \frac{3}{4}\thinspace \mathrm{Re}\left\lbrace \int_0^\infty \frac{s}{s_z}\left[r_s(s) - s_z^2\thinspace r_p(s)\right] e^{-j2\beta h s_z}\thinspace ds\right\rbrace \tag{2.33}
+\frac{R_t^H}{R_{11}} = 1 + \frac{3}{4}\thinspace \mathrm{Re}\left\lbrace \int_0^\infty \frac{s}{s_z}\left[r_s(s) - s_z^2\thinspace r_p(s)\right] e^{-j2\beta h s_z}\thinspace ds\right\rbrace \qquad\qquad (2.33)
 $$
 
 $$
-r_s = \frac{s_z - s_{z2}}{s_z + s_{z2}}, \qquad r_p = \frac{\varepsilon_r s_z - s_{z2}}{\varepsilon_r s_z + s_{z2}}, \qquad s_{z2} = \sqrt{\varepsilon_r - s^2}, \thickspace \thickspace \mathrm{Im}\lbrace s_{z2}\rbrace \le 0 \tag{2.34}
+r_s = \frac{s_z - s_{z2}}{s_z + s_{z2}}, \qquad r_p = \frac{\varepsilon_r s_z - s_{z2}}{\varepsilon_r s_z + s_{z2}}, \qquad s_{z2} = \sqrt{\varepsilon_r - s^2}, \thickspace \thickspace \mathrm{Im}\lbrace s_{z2}\rbrace \le 0 \qquad\qquad (2.34)
 $$
 
 Para s ≤ 1, con s = sin θ, r<sub>s</sub> y r<sub>p</sub> son los coeficientes Γ<sub>⊥</sub> y Γ<sub>∥</sub> de (2.25). La integral tiene dos tramos:
@@ -419,7 +419,7 @@ Ninguno de los dos modelos de las secciones anteriores incluye el tramo evanesce
 En el aire, el campo lejano de la onda espacial está dado en forma exacta por (2.27). La directividad exacta se calculó con ese diagrama y la resistencia exacta:
 
 $$
-D_{\mathrm{exacta}} = \frac{1{,}5\thinspace U_{\text{máx}}}{R_t / R_{11}} \tag{2.35}
+D_{\mathrm{exacta}} = \frac{1{,}5\thinspace U_{\text{máx}}}{R_t / R_{11}} \qquad\qquad (2.35)
 $$
 
 donde U<sub>máx</sub> es el máximo en el hemisferio superior de sin<sup>2</sup>θ |1 + Γ<sub>∥</sub> e<sup>−j2βh cos θ</sup>|<sup>2</sup> para el VED, y R<sub>t</sub> sale de (2.32) o (2.33). Para el HED, el máximo se buscó en los dos planos principales: |1 + Γ<sub>⊥</sub> e<sup>−j2βh cos θ</sup>|<sup>2</sup> en el plano perpendicular al dipolo y cos<sup>2</sup>θ |1 − Γ<sub>∥</sub> e<sup>−j2βh cos θ</sup>|<sup>2</sup> en el plano que lo contiene. Como R<sub>t</sub> incluye la potencia que entra al dieléctrico, (2.35) es la directividad respecto de la potencia total entregada por el dipolo, evaluada en el hemisferio del aire.
@@ -479,7 +479,7 @@ El procedimiento común a todos los scripts se muestra en la Figura 3.1. Cada me
 El diagrama de radiación se normalizó respecto del máximo sobre el PEC, que vale 2|E<sub>0</sub>| con E<sub>0</sub> la amplitud del campo del dipolo en espacio libre:
 
 $$
-E_{\mathrm{dB}}(\theta) = 20\log_{10}\frac{|E(\theta)|}{|E_{\text{máx,PEC}}|} \tag{3.1}
+E_{\mathrm{dB}}(\theta) = 20\log_{10}\frac{|E(\theta)|}{|E_{\text{máx,PEC}}|} \qquad\qquad (3.1)
 $$
 
 Los valores por debajo de −30 dB se recortaron a ese umbral. Para el HED en h → 0 el campo sobre el PEC se anula. En ese caso el script normaliza respecto del máximo del espacio libre.
@@ -542,7 +542,7 @@ El trabajo fue teórico y computacional. No se hicieron mediciones físicas.
 Los diagramas se calcularon en el plano φ = π/2, normalizados con (3.1). Sobre un PEC, la cantidad de lóbulos crece con la altura, porque la diferencia de camino entre la fuente y la imagen aumenta. Balanis [5, cap. 4] da la relación aproximada:
 
 $$
-N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} + 1 \thickspace \thickspace (\mathrm{VED}), \qquad N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} \thickspace \thickspace (\text{HED, mínimo 1}) \tag{4.1}
+N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} + 1 \thickspace \thickspace (\mathrm{VED}), \qquad N_{\text{lóbulos}} \approx 2\frac{h}{\lambda} \thickspace \thickspace (\text{HED, mínimo 1}) \qquad\qquad (4.1)
 $$
 
 Sobre el PEC la reflexión es total (|Γ| = 1) y los lóbulos quedan separados por nulos. Sobre el concreto la imagen es más débil y los nulos se rellenan.
@@ -668,7 +668,7 @@ Se escribió una prueba automática, [`Pruebas/test_limits.m`](Pruebas/test_limi
 - La resistencia sobre el PEC, en las 1000 alturas calculadas, frente a la integral numérica del vector de Poynting sobre el semiespacio superior. Con u = cos θ, e integrando el HED también en φ, las integrales resultan:
 
 $$
-\frac{R_t^V}{R_{11}} = 3\int_0^1 (1 - u^2)\cos^2(\beta h u)\thinspace du, \qquad \frac{R_t^H}{R_{11}} = \frac{3}{2}\int_0^1 (1 + u^2)\sin^2(\beta h u)\thinspace du \tag{4.2}
+\frac{R_t^V}{R_{11}} = 3\int_0^1 (1 - u^2)\cos^2(\beta h u)\thinspace du, \qquad \frac{R_t^H}{R_{11}} = \frac{3}{2}\int_0^1 (1 + u^2)\sin^2(\beta h u)\thinspace du \qquad\qquad (4.2)
 $$
 
 Sobre el PEC toda la potencia sale al aire, de modo que (4.2) es una referencia exacta que no usa el método de la FEM inducida ni las expresiones (2.13) y (2.15). Se integró con la función adaptativa `integral` de Octave.
@@ -730,13 +730,13 @@ Lo que la prueba no comprueba: la prueba verifica que los scripts calculan bien 
 Verificación de la referencia. Antes de usar (2.32) y (2.33) como referencia, se verificó su implementación con una segunda prueba automática, [`Pruebas/test_sommerfeld.m`](Pruebas/test_sommerfeld.m). La comprobación más fuerte es un balance de potencia, sin pérdidas, que no usa el campo reflejado en el dipolo. Suma la potencia que sale hacia el aire por un plano por encima del dipolo y la que se transmite al dieléctrico, cada una calculada con el módulo al cuadrado de cada componente espectral. Para el VED:
 
 $$
-\frac{R_t^V}{R_{11}} = \frac{3}{4}\int_0^{\pi/2} \sin^3\theta\thinspace \left|1 + r_p\thinspace e^{-j2\beta h\cos\theta}\right|^2 d\theta \thickspace +\thickspace 3\varepsilon_r\int_0^{\sqrt{\varepsilon_r}} \frac{s^3\thinspace \mathrm{Re}\lbrace s_{z2}\rbrace}{\left|\varepsilon_r s_z + s_{z2}\right|^2}\thinspace \left|e^{-j\beta h s_z}\right|^2 ds \tag{4.3}
+\frac{R_t^V}{R_{11}} = \frac{3}{4}\int_0^{\pi/2} \sin^3\theta\thinspace \left|1 + r_p\thinspace e^{-j2\beta h\cos\theta}\right|^2 d\theta \thickspace +\thickspace 3\varepsilon_r\int_0^{\sqrt{\varepsilon_r}} \frac{s^3\thinspace \mathrm{Re}\lbrace s_{z2}\rbrace}{\left|\varepsilon_r s_z + s_{z2}\right|^2}\thinspace \left|e^{-j\beta h s_z}\right|^2 ds \qquad\qquad (4.3)
 $$
 
 El HED se trató igual, con las dos polarizaciones. El segundo término incluye el tramo 1 < s < √ε<sub>r</sub>, de modo que el balance comprueba la normalización del tramo evanescente. Con pérdidas, la disipación para h → 0 se comparó con su límite cuasiestático:
 
 $$
-\frac{\Delta R_t^V}{R_{11}} \approx \frac{3\thinspace |\mathrm{Im}\lbrace \Delta\rbrace |}{(2\beta h)^3}, \qquad \frac{\Delta R_t^H}{R_{11}} \approx \frac{3}{2}\thinspace \frac{|\mathrm{Im}\lbrace \Delta\rbrace |}{(2\beta h)^3}, \qquad \Delta = \frac{\varepsilon_r - 1}{\varepsilon_r + 1} \tag{4.4}
+\frac{\Delta R_t^V}{R_{11}} \approx \frac{3\thinspace |\mathrm{Im}\lbrace \Delta\rbrace |}{(2\beta h)^3}, \qquad \frac{\Delta R_t^H}{R_{11}} \approx \frac{3}{2}\thinspace \frac{|\mathrm{Im}\lbrace \Delta\rbrace |}{(2\beta h)^3}, \qquad \Delta = \frac{\varepsilon_r - 1}{\varepsilon_r + 1} \qquad\qquad (4.4)
 $$
 
 donde ΔR<sub>t</sub> es la diferencia entre la resistencia con y sin pérdidas. La salida se guardó en [`Resultados/test_sommerfeld.log`](Resultados/test_sommerfeld.log) y se resume en la Tabla 4.3.
