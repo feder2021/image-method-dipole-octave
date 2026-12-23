@@ -40,6 +40,9 @@ function run_all()
     disp('8. Running exact Sommerfeld reference against the two models...');
     sommerfeld_reference();
 
+    disp('9. Running convergence study of the complex image model (DCIM)...');
+    complex_images_study();
+
     disp('=====================================================');
     disp('  PROCESS COMPLETE! ALL FIGURES GENERATED.           ');
     disp('=====================================================');

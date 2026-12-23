@@ -2,7 +2,7 @@
 
 [Read in English](README.md)
 
-Scripts de GNU Octave que aplican el método de imágenes a un dipolo eléctrico corto sobre un plano de tierra. El plano puede ser un conductor eléctrico perfecto (*Perfect Electric Conductor*, PEC) o un dieléctrico. En el caso dieléctrico, los scripts comparan el modelo de imágenes estáticas de Fano [1] con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Calculan patrones de radiación, resistencia de radiación y directividad máxima en función de la altura normalizada h/λ, y comparan los dos modelos con la solución exacta que da la integral de Sommerfeld. No se necesitan paquetes de Octave.
+Scripts de GNU Octave que aplican el método de imágenes a un dipolo eléctrico corto sobre un plano de tierra. El plano puede ser un conductor eléctrico perfecto (*Perfect Electric Conductor*, PEC) o un dieléctrico. En el caso dieléctrico, los scripts comparan el modelo de imágenes estáticas de Fano [1] con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Calculan patrones de radiación, resistencia de radiación y directividad máxima en función de la altura normalizada h/λ, y comparan los dos modelos con la solución exacta que da la integral de Sommerfeld. Por último, extienden el método de imágenes con imágenes en profundidades complejas (DCIM) [3], que reproducen la solución exacta. No se necesitan paquetes de Octave.
 
 El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pdf)).
 
@@ -13,6 +13,7 @@ El informe técnico completo está en [Informe.md](Informe.md) ([PDF](Informe.pd
 - Directividad máxima D<sub>máx</sub> en función de h/λ.
 - Comparación entre el modelo de imágenes y el modelo espectral de Fresnel: coeficientes de reflexión angulares, resistencia de radiación y directividad, curva de error relativo y mapas 2-D de error en función de h/λ y ε<sub>r</sub>.
 - Resistencia de radiación exacta con la integral de Sommerfeld evaluada en el dipolo, y el error de los dos modelos frente a ella, en resistencia y en directividad.
+- Modelo de imágenes complejas: la imagen cuasiestática más N imágenes en profundidades complejas, con la resistencia de radiación en forma cerrada, y su error frente a la solución exacta para N de 0 a 10.
 
 Se evalúan cuatro medios: espacio libre, PEC, concreto sin pérdidas (ε<sub>r</sub> = 3,4) y concreto con pérdidas a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041).
 
@@ -29,7 +30,7 @@ LICENSE       licencia MIT
 
 | Script | Salida en `pics/` |
 | :----- | :---------------- |
-| `run_all.m` | Ejecuta en orden los ocho scripts siguientes que generan figuras |
+| `run_all.m` | Ejecuta en orden los nueve scripts siguientes que generan figuras |
 | `radiation_patterns.m` | `VED_Polar_dB_h_*.png` (h/λ = 0,001; 0,5; 1,0) y `HED_Polar_dB_h_*.png` (h/λ = 0,25; 0,5; 1,0) |
 | `radiation_resistance.m` | `Radiation_Resistance_VED.png`, `Radiation_Resistance_HED.png` |
 | `directivity.m` | `Directivity_VED.png`, `Directivity_HED.png` |
@@ -39,6 +40,9 @@ LICENSE       licencia MIT
 | `parametric_map_2d.m` | `Parametric_Map_2D_Directivity_Error_VED.png`, `Parametric_Map_2D_Directivity_Error_HED.png` |
 | `sommerfeld_reference.m` | `Sommerfeld_Reference_Three_Models.png` |
 | `sommerfeld_dipole.m` | No genera figuras. Resistencia de radiación exacta para cualquier ε<sub>r</sub> y alturas; la usan el script anterior y las pruebas |
+| `complex_images_study.m` | `Complex_Images_Convergence.png` |
+| `complex_images_fit.m`, `complex_images_model.m` | No generan figuras. Ajuste de las imágenes complejas de un material, y resistencia de radiación y directividad con ellas |
+| `exact_directivity.m` | No genera figuras. Directividad máxima exacta a partir de la resistencia exacta |
 
 ## Requisitos
 
@@ -53,7 +57,7 @@ Desde la raíz del repositorio, en Windows con la instalación por defecto, en P
 & "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(); exit"
 ```
 
-La ejecución escribe las 16 figuras en `pics/` y tardó 42,9 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)). Las 15 figuras que existían antes de agregar la referencia exacta se regeneraron idénticas, byte a byte.
+La ejecución escribe las 17 figuras en `pics/` y tardó 52,2 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)). Las 16 figuras que existían antes de agregar el modelo de imágenes complejas se regeneraron idénticas, byte a byte.
 
 Solo se probó este comando. No se probó la ejecución en Linux ni en macOS.
 
@@ -89,9 +93,23 @@ Devuelve el código de salida 1 si falla algún caso. Los 23 casos pasaron en 16
 
 Los 13 casos pasaron en 13,5 s ([registro](Resultados/test_sommerfeld.log)). Un error introducido a propósito en el término evanescente fue detectado por dos casos.
 
+```powershell
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_complex_images() > 0)"
+```
+
+[`Pruebas/test_complex_images.m`](Pruebas/test_complex_images.m) comprueba el modelo de imágenes complejas en 20 casos:
+
+- con una sola imagen real de amplitud ±1 da la resistencia y la directividad del PEC;
+- con ε<sub>r</sub> = 1 no hay imágenes, R<sub>t</sub> = R<sub>11</sub> y D<sub>máx</sub> = 1,5;
+- su resistencia en forma cerrada coincide con una integración numérica de las integrales de Sommerfeld con los mismos coeficientes ajustados;
+- con 9 imágenes complejas, su resistencia y su directividad quedan a menos del 0,5 % de la solución exacta sobre concreto con y sin pérdidas, y el error baja de 3 a 5 y a 9 imágenes;
+- el ajuste estándar, muestreado solo sobre un camino complejo, no reproduce la directividad (un hallazgo del estudio, que se conserva como caso).
+
+Los 20 casos pasaron en 16,6 s ([registro](Resultados/test_complex_images.log)). Un error introducido a propósito en un coeficiente de las formas cerradas fue detectado por siete casos.
+
 ## Resultados
 
-Tabla 1. Valores principales, tomados de los registros de las pruebas ([límites](Resultados/test_limits.log), [referencia exacta](Resultados/test_sommerfeld.log)). Salvo que se indique otra cosa, el concreto es ε<sub>r</sub> = 3,4 − j0,041.
+Tabla 1. Valores principales, tomados de los registros de las pruebas ([límites](Resultados/test_limits.log), [referencia exacta](Resultados/test_sommerfeld.log), [imágenes complejas](Resultados/test_complex_images.log)). Salvo que se indique otra cosa, el concreto es ε<sub>r</sub> = 3,4 − j0,041.
 
 | Magnitud | Caso | Valor |
 | :------- | :--- | :---- |
@@ -104,8 +122,9 @@ Tabla 1. Valores principales, tomados de los registros de las pruebas ([límites
 | D<sub>máx</sub> con h = 2,5λ, exacta / imágenes / Fresnel | VED | 4,06 / 2,24 / 4,09 |
 | D<sub>máx</sub> con h = 2,5λ, exacta / imágenes / Fresnel | HED | 5,31 / 3,01 / 5,31 |
 | Altura desde la cual el error de D<sub>máx</sub> del modelo de Fresnel queda por debajo del 5 % | VED / HED | 0,89λ / 0,42λ (el modelo de imágenes no lo alcanza hasta 2,5λ) |
+| Error máximo frente a la solución exacta, 0,01λ ≤ h ≤ 2,5λ, modelo de imágenes complejas con 9 imágenes | R<sub>t</sub> VED / HED; D<sub>máx</sub> VED / HED | 0,024 % / 0,020 %; 0,014 % / 0,047 % |
 
-Cerca del plano, la resistencia de radiación exacta sube en lugar de bajar, porque el campo cercano transfiere potencia al concreto. Ninguno de los dos modelos aproximados incluye ese efecto, y los dos subestiman la resistencia en hasta un 66 % entre 0,05λ y 0,3λ.
+Cerca del plano, la resistencia de radiación exacta sube en lugar de bajar, porque el campo cercano transfiere potencia al concreto. Ninguno de los dos modelos aproximados incluye ese efecto, y los dos subestiman la resistencia en hasta un 66 % entre 0,05λ y 0,3λ. El modelo de imágenes complejas sí lo incluye: con la imagen cuasiestática y nueve imágenes complejas, ajustadas una sola vez para el concreto, coincide con la resistencia y la directividad exactas en todas las alturas. El ajuste estándar reproduce la resistencia pero no la directividad, y hubo que ajustar las amplitudes también en los ángulos reales.
 
 <p align="center"><img src="pics/Sommerfeld_Reference_Three_Models.png" width="720"></p>
 
@@ -118,6 +137,8 @@ La solución exacta supone un dipolo infinitesimal sobre un semiespacio homogén
 [1] W. G. Fano, "Extension of the method of images in electromagnetism at an interface between two lossless dielectric media," ResearchGate, 2024. [En línea]. Disponible: https://www.researchgate.net/publication/379348990
 
 [2] L. Novotny y B. Hecht, Principles of Nano-Optics, 2.ª ed. Cambridge: Cambridge University Press, 2012. [En línea]. Disponible: https://doi.org/10.1017/CBO9780511794193
+
+[3] Y. L. Chow, J. J. Yang, D. G. Fang y G. E. Howard, "A closed-form spatial Green's function for the thick microstrip substrate," IEEE Transactions on Microwave Theory and Techniques, vol. 39, n.º 3, pp. 588–592, 1991. [En línea]. Disponible: https://doi.org/10.1109/22.75309
 
 ## Licencia
 
