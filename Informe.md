@@ -16,7 +16,7 @@ Repositorio: [image-method-dipole-octave](https://github.com/feder2021/image-met
 
 ## Resumen
 
-Se estudió el método de imágenes aplicado a un dipolo eléctrico corto situado a una altura h sobre un plano de tierra. Se desarrollaron las expresiones de campo lejano, resistencia de radiación y directividad máxima para el dipolo vertical y el horizontal, primero sobre un conductor eléctrico perfecto y luego sobre un dieléctrico, con el modelo de imágenes de Fano [1]. Ese modelo se comparó con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Los dos modelos se compararon además con una referencia exacta, la integral de Sommerfeld evaluada en el propio dipolo. Los cálculos se implementaron en diez archivos de GNU Octave 8.1.0, que generan 16 figuras en 42,8 s. Dos pruebas automáticas, de 23 y 13 casos, compararon los resultados con límites analíticos, con integraciones numéricas independientes y con un balance de potencia entre el aire y el dieléctrico, y todos los casos pasaron. El escenario de evaluación fue concreto a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041). Cerca del plano, la resistencia de radiación exacta no bajó, como predicen los dos modelos, sino que subió: sobre concreto sin pérdidas y en h = 0 valió 3,12 R<sub>11</sub> para el dipolo vertical y 1,74 R<sub>11</sub> para el horizontal, porque el 88 % y el 90 % de la potencia entra al concreto por el campo cercano, un efecto que ninguno de los dos modelos incluye. Por encima de h = 0,5λ, la resistencia del modelo de imágenes quedó a menos del 4,2 % de la exacta, mejor que la del modelo de Fresnel (13,0 % para el dipolo vertical). La directividad del modelo de Fresnel quedó a menos del 5 % de la exacta desde h = 0,89λ (vertical) y h = 0,42λ (horizontal), mientras que la del modelo de imágenes difirió hasta un 45,0 % y un 43,3 %, porque su imagen de amplitud fija no reproduce la reflexión casi total en incidencia rasante.
+Se estudió el método de imágenes aplicado a un dipolo eléctrico corto situado a una altura h sobre un plano de tierra. Se desarrollaron las expresiones de campo lejano, resistencia de radiación y directividad máxima para el dipolo vertical y el horizontal, primero sobre un conductor eléctrico perfecto y luego sobre un dieléctrico, con el modelo de imágenes de Fano [1]. Ese modelo se comparó con un modelo espectral de ondas planas basado en los coeficientes de reflexión de Fresnel. Los dos modelos se compararon además con una referencia exacta, la integral de Sommerfeld evaluada en el propio dipolo. Los cálculos se implementaron en diez archivos de GNU Octave 8.1.0, que generan 16 figuras en 42,9 s. Dos pruebas automáticas, de 23 y 13 casos, compararon los resultados con límites analíticos, con integraciones numéricas independientes y con un balance de potencia entre el aire y el dieléctrico, y todos los casos pasaron. El escenario de evaluación fue concreto a 2 GHz (ε<sub>r</sub> = 3,4 − j0,041). Cerca del plano, la resistencia de radiación exacta no bajó, como predicen los dos modelos, sino que subió: sobre concreto sin pérdidas y en h = 0 valió 3,12 R<sub>11</sub> para el dipolo vertical y 1,74 R<sub>11</sub> para el horizontal, porque el 88 % y el 90 % de la potencia entra al concreto por el campo cercano, un efecto que ninguno de los dos modelos incluye. Por encima de h = 0,5λ, la resistencia del modelo de imágenes quedó a menos del 4,2 % de la exacta, mejor que la del modelo de Fresnel (13,0 % para el dipolo vertical). La directividad del modelo de Fresnel quedó a menos del 5 % de la exacta desde h = 0,89λ (vertical) y h = 0,42λ (horizontal), mientras que la del modelo de imágenes difirió hasta un 45,0 % y un 43,3 %, porque su imagen de amplitud fija no reproduce la reflexión casi total en incidencia rasante.
 
 ## Registro de versiones
 
@@ -26,7 +26,7 @@ Tabla 0.1. Registro de versiones del proyecto.
 | :------- | :----------------- | :---- |
 | 0.1 | Versión original del código. Se terminó de escribir en esta fecha | 11/08/2026 |
 | 0.2 | Cinco scripts devuelven los valores que calculan, sin cambios en los cálculos ni en las figuras, y alta de la prueba de límites analíticos (sección 4.6) | 22/12/2026 |
-| 0.3 | Alta de la referencia exacta de Sommerfeld (secciones 2.1.6 y 4.7): `sommerfeld_dipolo.m`, `referencia_sommerfeld.m` y la prueba `prueba_sommerfeld.m`. Los cálculos y las figuras anteriores no cambiaron | 22/12/2026 |
+| 0.3 | Alta de la referencia exacta de Sommerfeld (secciones 2.1.6 y 4.7): `sommerfeld_dipole.m`, `sommerfeld_reference.m` y la prueba `test_sommerfeld.m`. Los cálculos y las figuras anteriores no cambiaron | 22/12/2026 |
 | 1.0 | Versión final | (a completar) |
 
 ## Índice
@@ -459,14 +459,14 @@ Tabla 3.2. Mallas de cálculo de cada script.
 
 | Script | Altura h/λ | Ángulo θ | Otros |
 | :----- | :--------- | :------- | :---- |
-| `radiacion.m` | 0,001; 0,5; 1,0 (VED) y 0,25; 0,5; 1,0 (HED) | 600 puntos en [−π/2, π/2] | Umbral inferior de −30 dB |
-| `resistencia_radiacion.m` | 1000 puntos en [10<sup>−4</sup>, 2,5] | – | Expresiones cerradas |
-| `directividad.m` | 1000 puntos en [10<sup>−4</sup>, 2,5] | 1000 puntos en [0, π/2] | Búsqueda del máximo |
-| `analisis_dielectrico.m` | 1000 puntos en [10<sup>−4</sup>, 2,5] | 600 puntos en [0, π/2] | Integración con `trapz` |
-| `fresnel_angular.m` | – | 1500 puntos en [0,01°, 89,99°] | – |
-| `error_resistencia_fano_fresnel.m` | 800 puntos en [0,01, 2,5] | 300 puntos en [0, π/2] | Integración con `trapz` |
-| `mapa_parametrico_2d.m` | 120 puntos en [0,01, 2,5] | 600 puntos en [0, π/2] | 70 valores de ε<sub>r</sub> en [2, 10] |
-| `referencia_sommerfeld.m` | 250 puntos en [0,01, 2,5]; además h = 0 sin pérdidas | 4001 puntos en [0, π/2] (directividad) | Integración adaptativa (`integral`) de (2.32) y (2.33), tolerancia relativa 10<sup>−10</sup> |
+| `radiation_patterns.m` | 0,001; 0,5; 1,0 (VED) y 0,25; 0,5; 1,0 (HED) | 600 puntos en [−π/2, π/2] | Umbral inferior de −30 dB |
+| `radiation_resistance.m` | 1000 puntos en [10<sup>−4</sup>, 2,5] | – | Expresiones cerradas |
+| `directivity.m` | 1000 puntos en [10<sup>−4</sup>, 2,5] | 1000 puntos en [0, π/2] | Búsqueda del máximo |
+| `dielectric_analysis.m` | 1000 puntos en [10<sup>−4</sup>, 2,5] | 600 puntos en [0, π/2] | Integración con `trapz` |
+| `fresnel_coefficients.m` | – | 1500 puntos en [0,01°, 89,99°] | – |
+| `resistance_error_fano_fresnel.m` | 800 puntos en [0,01, 2,5] | 300 puntos en [0, π/2] | Integración con `trapz` |
+| `parametric_map_2d.m` | 120 puntos en [0,01, 2,5] | 600 puntos en [0, π/2] | 70 valores de ε<sub>r</sub> en [2, 10] |
+| `sommerfeld_reference.m` | 250 puntos en [0,01, 2,5]; además h = 0 sin pérdidas | 4001 puntos en [0, π/2] (directividad) | Integración adaptativa (`integral`) de (2.32) y (2.33), tolerancia relativa 10<sup>−10</sup> |
 
 ### 3.2 Procedimiento de cálculo
 
@@ -486,44 +486,44 @@ Los valores por debajo de −30 dB se recortaron a ese umbral. Para el HED en h 
 
 ### 3.3 Organización de los scripts
 
-Cada script es una función sin argumentos, en un archivo propio dentro de `src/`. Crea la carpeta `pics/` si no existe, calcula y guarda sus figuras a 300 ppp. Desde la versión 0.2, cinco de ellos devuelven además un `struct` con los vectores calculados, que usa la prueba de la sección 4.6. Llamados sin salida, como en `ejecutar_todo.m`, se comportan igual que antes. La excepción es `sommerfeld_dipolo.m`, de la versión 0.3: recibe la permitividad y el vector de alturas, no genera figuras y la usan `referencia_sommerfeld.m` y la prueba de la sección 4.7.
+Cada script es una función sin argumentos, en un archivo propio dentro de `src/`. Crea la carpeta `pics/` si no existe, calcula y guarda sus figuras a 300 ppp. Desde la versión 0.2, cinco de ellos devuelven además un `struct` con los vectores calculados, que usa la prueba de la sección 4.6. Llamados sin salida, como en `run_all.m`, se comportan igual que antes. La excepción es `sommerfeld_dipole.m`, de la versión 0.3: recibe la permitividad y el vector de alturas, no genera figuras y la usan `sommerfeld_reference.m` y la prueba de la sección 4.7.
 
 Tabla 3.3. Scripts y figuras que generan.
 
 | Script | Qué calcula | Figuras |
 | :----- | :---------- | :------ |
-| `ejecutar_todo.m` | Ejecuta en orden los ocho scripts que generan figuras | Todas |
-| `radiacion.m` | Diagramas polares en dB, ecuaciones (2.7), (2.12), (2.19) y (3.1) | 4.1 a 4.6 |
-| `resistencia_radiacion.m` | R<sub>t</sub>/R<sub>11</sub> por el modelo de imágenes, ecuaciones (2.13), (2.15), (2.22) y (2.23) | 4.7 y 4.8 |
-| `directividad.m` | D<sub>máx</sub> por el modelo de imágenes, ecuaciones (2.14), (2.16) y (2.24) | 4.9 y 4.10 |
-| `fresnel_angular.m` | Módulo y fase de Γ<sub>∥</sub> y Γ<sub>⊥</sub>, ecuación (2.25) | 4.11 |
-| `analisis_dielectrico.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> por ambos modelos sobre concreto con pérdidas, ecuaciones (2.22) a (2.30) | 4.12 |
-| `error_resistencia_fano_fresnel.m` | Error E<sub>R</sub> en función de h/λ, ecuación (2.31) | 4.13 |
-| `mapa_parametrico_2d.m` | Error E<sub>D</sub> en función de h/λ y ε<sub>r</sub> real, ecuación (2.31) | 4.14 y 4.15 |
-| `sommerfeld_dipolo.m` | R<sub>t</sub>/R<sub>11</sub> exacta, ecuaciones (2.32) a (2.34), para cualquier ε<sub>r</sub> y alturas | – |
-| `referencia_sommerfeld.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> exactas sobre concreto con pérdidas, ecuación (2.35), frente a los dos modelos | 4.16 |
+| `run_all.m` | Ejecuta en orden los ocho scripts que generan figuras | Todas |
+| `radiation_patterns.m` | Diagramas polares en dB, ecuaciones (2.7), (2.12), (2.19) y (3.1) | 4.1 a 4.6 |
+| `radiation_resistance.m` | R<sub>t</sub>/R<sub>11</sub> por el modelo de imágenes, ecuaciones (2.13), (2.15), (2.22) y (2.23) | 4.7 y 4.8 |
+| `directivity.m` | D<sub>máx</sub> por el modelo de imágenes, ecuaciones (2.14), (2.16) y (2.24) | 4.9 y 4.10 |
+| `fresnel_coefficients.m` | Módulo y fase de Γ<sub>∥</sub> y Γ<sub>⊥</sub>, ecuación (2.25) | 4.11 |
+| `dielectric_analysis.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> por ambos modelos sobre concreto con pérdidas, ecuaciones (2.22) a (2.30) | 4.12 |
+| `resistance_error_fano_fresnel.m` | Error E<sub>R</sub> en función de h/λ, ecuación (2.31) | 4.13 |
+| `parametric_map_2d.m` | Error E<sub>D</sub> en función de h/λ y ε<sub>r</sub> real, ecuación (2.31) | 4.14 y 4.15 |
+| `sommerfeld_dipole.m` | R<sub>t</sub>/R<sub>11</sub> exacta, ecuaciones (2.32) a (2.34), para cualquier ε<sub>r</sub> y alturas | – |
+| `sommerfeld_reference.m` | R<sub>t</sub>/R<sub>11</sub> y D<sub>máx</sub> exactas sobre concreto con pérdidas, ecuación (2.35), frente a los dos modelos | 4.16 |
 
 ### 3.4 Ejecución y uso
 
 Desde la raíz del repositorio, en Windows con la instalación por defecto de Octave 8.1.0, en PowerShell:
 
 ```powershell
-& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); ejecutar_todo(); exit"
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(); exit"
 ```
 
 Con `--no-gui`, `octave.exe` carga el *toolkit* Qt sin mostrar la interfaz y devuelve el código de salida de Octave. La prueba automática se ejecuta con:
 
 ```powershell
-& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(prueba_limites() > 0)"
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_limits() > 0)"
 ```
 
 y la de la referencia exacta, con:
 
 ```powershell
-& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(prueba_sommerfeld() > 0)"
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_sommerfeld() > 0)"
 ```
 
-Un script se puede ejecutar por separado reemplazando `ejecutar_todo()` por su nombre, por ejemplo `radiacion()`. No se probó la ejecución en Linux ni en macOS.
+Un script se puede ejecutar por separado reemplazando `run_all()` por su nombre, por ejemplo `radiation_patterns()`. No se probó la ejecución en Linux ni en macOS.
 
 ---
 
@@ -531,7 +531,7 @@ Un script se puede ejecutar por separado reemplazando `ejecutar_todo()` por su n
 
 ### 4.1 Ejecución y reproducibilidad
 
-Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los ocho pasos sin errores ni advertencias y un tiempo total de 42,8 s. Se generaron las 16 figuras.
+Octave no compila los scripts, de modo que no hay una etapa de compilación con advertencias. Se ejecutó el comando de la sección 3.4 y se guardó la salida en [`Resultados/ejecucion_completa.log`](Resultados/ejecucion_completa.log). El registro mostró la versión 8.1.0, los ocho pasos sin errores ni advertencias y un tiempo total de 42,9 s. Se generaron las 16 figuras.
 
 Las figuras se compararon byte a byte con las de la versión 0.1, guardadas antes de los cambios. Las 15 fueron idénticas, también después de agregar la salida de valores de la versión 0.2 y la referencia exacta de la versión 0.3, que solo agregó la Figura 4.16. Esto comprueba que el cálculo y la impresión son deterministas en la misma versión de Octave. No comprueba que los resultados sean correctos: esa verificación es la de la sección 4.6.
 
@@ -589,11 +589,11 @@ En los seis diagramas, las curvas del concreto con y sin pérdidas se superpusie
 
 Las Figuras 4.7 y 4.8 muestran R<sub>t</sub>/R<sub>11</sub> según el modelo de imágenes. Para el VED, la imagen en fase del PEC duplica la resistencia cerca del plano, y la imagen del concreto, en contrafase, la reduce. Para el HED, la imagen en contrafase del PEC anula la resistencia en h → 0, y la del concreto la reduce en forma parcial. En los cuatro medios, la resistencia oscila con la altura y tiende a R<sub>11</sub>. Los valores de las curvas en los extremos coinciden con los límites de la Tabla 2.2.
 
-<p align="center"><img src="pics/Resistencia_Radiacion_VED.png" width="600"></p>
+<p align="center"><img src="pics/Radiation_Resistance_VED.png" width="600"></p>
 
 <p align="center">Figura 4.7. Resistencia de radiación normalizada del VED en función de h/λ, según el modelo de imágenes.</p>
 
-<p align="center"><img src="pics/Resistencia_Radiacion_HED.png" width="600"></p>
+<p align="center"><img src="pics/Radiation_Resistance_HED.png" width="600"></p>
 
 <p align="center">Figura 4.8. Resistencia de radiación normalizada del HED en función de h/λ, según el modelo de imágenes.</p>
 
@@ -601,13 +601,13 @@ Las Figuras 4.7 y 4.8 muestran R<sub>t</sub>/R<sub>11</sub> según el modelo de 
 
 Las Figuras 4.9 y 4.10 muestran D<sub>máx</sub> según el modelo de imágenes, con la búsqueda angular de (2.24). Para el VED sobre el PEC, la directividad parte de 3 en h → 0, alcanza un máximo de alrededor de 6,6 cerca de h = 0,45λ y oscila alrededor de 6. Sobre el concreto, parte de alrededor de 1,16, baja levemente cerca de h = 0,15λ y sube hasta alrededor de 2,2 en h = 2,5λ, sin oscilaciones visibles.
 
-<p align="center"><img src="pics/Directividad_VED.png" width="600"></p>
+<p align="center"><img src="pics/Directivity_VED.png" width="600"></p>
 
 <p align="center">Figura 4.9. Directividad máxima del VED en función de h/λ, según el modelo de imágenes.</p>
 
 Para el HED sobre el PEC, la directividad parte de 7,5 y oscila alrededor de 6 con amplitud decreciente. Sobre el concreto parte de alrededor de 0,875 y oscila alrededor de 3. En los dos casos los valores son coherentes con los límites de la Tabla 2.2.
 
-<p align="center"><img src="pics/Directividad_HED.png" width="600"></p>
+<p align="center"><img src="pics/Directivity_HED.png" width="600"></p>
 
 <p align="center">Figura 4.10. Directividad máxima del HED en función de h/λ, según el modelo de imágenes.</p>
 
@@ -617,13 +617,13 @@ Los valores límite de esta sección se comprobaron con la prueba de la sección
 
 Coeficientes de reflexión. La Figura 4.11 muestra los coeficientes de Fresnel del concreto con pérdidas. En incidencia normal, los dos tienen módulo 0,297. El módulo de Γ<sub>∥</sub> tiene un mínimo profundo cerca de 61,5°, el ángulo de Brewster del concreto sin pérdidas, y su fase cambia rápido alrededor de ese ángulo. Con pérdidas, el mínimo no llega a cero. Γ<sub>⊥</sub> no tiene mínimo y su módulo crece en forma monótona. Ambos tienden a −1 en incidencia rasante. El modelo de Fano, en cambio, usa un valor fijo para todos los ángulos: 0,227 para el VED y 0,417 para el HED.
 
-<p align="center"><img src="pics/Fresnel_Coeficientes_Angulares.png" width="560"></p>
+<p align="center"><img src="pics/Fresnel_Angular_Coefficients.png" width="560"></p>
 
 <p align="center">Figura 4.11. Módulo y fase de los coeficientes de reflexión de Fresnel del concreto con pérdidas, en función del ángulo de incidencia.</p>
 
 Resistencia y directividad sobre concreto. La Figura 4.12 compara los dos modelos sobre el concreto con pérdidas.
 
-<p align="center"><img src="pics/Analisis_Dielectrico_Fano_vs_Fresnel.png" width="720"></p>
+<p align="center"><img src="pics/Dielectric_Analysis_Fano_vs_Fresnel.png" width="720"></p>
 
 <p align="center">Figura 4.12. Resistencia de radiación (a, b) y directividad máxima (c, d) sobre concreto con pérdidas: modelo de imágenes (línea continua) frente a modelo de Fresnel (línea de trazos).</p>
 
@@ -638,7 +638,7 @@ La diferencia de directividad a grandes alturas se debe a la reflexión rasante.
 
 Error de resistencia. La Figura 4.13 muestra |E<sub>R</sub>| en función de h/λ.
 
-<p align="center"><img src="pics/Error_Resistencia_Fano_vs_Fresnel.png" width="620"></p>
+<p align="center"><img src="pics/Resistance_Error_Fano_vs_Fresnel.png" width="620"></p>
 
 <p align="center">Figura 4.13. Error relativo de la resistencia de radiación entre el modelo de imágenes y el de Fresnel, sobre concreto con pérdidas. La línea de puntos marca el 5 %.</p>
 
@@ -650,11 +650,11 @@ Se observó lo siguiente:
 
 Error de directividad. Las Figuras 4.14 y 4.15 muestran |E<sub>D</sub>| en función de h/λ y de ε<sub>r</sub> real, entre 2 y 10. La línea de trazos marca el concreto (ε<sub>r</sub> = 3,4).
 
-<p align="center"><img src="pics/Mapa_Parametrico_2D_Error_Directividad_VED.png" width="620"></p>
+<p align="center"><img src="pics/Parametric_Map_2D_Directivity_Error_VED.png" width="620"></p>
 
 <p align="center">Figura 4.14. Error relativo de la directividad máxima del VED entre el modelo de imágenes y el de Fresnel, en función de h/λ y ε<sub>r</sub>.</p>
 
-<p align="center"><img src="pics/Mapa_Parametrico_2D_Error_Directividad_HED.png" width="620"></p>
+<p align="center"><img src="pics/Parametric_Map_2D_Directivity_Error_HED.png" width="620"></p>
 
 <p align="center">Figura 4.15. Error relativo de la directividad máxima del HED entre el modelo de imágenes y el de Fresnel, en función de h/λ y ε<sub>r</sub>. La escala de color llega a alrededor del 290 %.</p>
 
@@ -662,7 +662,7 @@ Para el VED (Figura 4.14), el error es bajo en una franja cercana a h = 0,6λ pa
 
 ### 4.6 Verificación del algoritmo
 
-Se escribió una prueba automática, [`Pruebas/prueba_limites.m`](Pruebas/prueba_limites.m), que ejecuta cinco de los scripts, lee los valores que devuelven y los compara con referencias independientes del código de los scripts:
+Se escribió una prueba automática, [`Pruebas/test_limits.m`](Pruebas/test_limits.m), que ejecuta cinco de los scripts, lee los valores que devuelven y los compara con referencias independientes del código de los scripts:
 
 - Los límites analíticos de la Tabla 2.2 para h → 0. Los scripts empiezan en h = 10<sup>−4</sup>λ, por lo que se usó una tolerancia relativa de 10<sup>−3</sup>.
 - La resistencia sobre el PEC, en las 1000 alturas calculadas, frente a la integral numérica del vector de Poynting sobre el semiespacio superior. Con u = cos θ, e integrando el HED también en φ, las integrales resultan:
@@ -675,7 +675,7 @@ Sobre el PEC toda la potencia sale al aire, de modo que (4.2) es una referencia 
 - Los coeficientes de Fresnel en incidencia normal, |Γ| = |(√ε<sub>r</sub> − 1)/(√ε<sub>r</sub> + 1)|, y rasante, Γ → −1, y la posición del mínimo de |Γ<sub>∥</sub>| frente al ángulo de Brewster (2.26).
 - La integración con `trapz` de (2.28) y (2.29) en los scripts frente a `integral`, en el primer y el último valor de h.
 
-La prueba devuelve el código de salida 1 si falla algún caso. Se ejecutó con el comando de la sección 3.4 y la salida se guardó en [`Resultados/prueba_limites.log`](Resultados/prueba_limites.log). Los resultados se resumen en la Tabla 4.1.
+La prueba devuelve el código de salida 1 si falla algún caso. Se ejecutó con el comando de la sección 3.4 y la salida se guardó en [`Resultados/test_limits.log`](Resultados/test_limits.log). Los resultados se resumen en la Tabla 4.1.
 
 Tabla 4.1. Resultados de la prueba automática. Concreto con pérdidas: ε<sub>r</sub> = 3,4 − j0,041.
 
@@ -705,7 +705,7 @@ Tabla 4.1. Resultados de la prueba automática. Concreto con pérdidas: ε<sub>r
 | R<sub>t</sub><sup>V</sup>/R<sub>11</sub> Fresnel, h = 2,5λ | 0,992554 | 0,992551 | 3,8 × 10<sup>−6</sup> (rel.) | 10<sup>−3</sup> |
 | R<sub>t</sub><sup>H</sup>/R<sub>11</sub> Fresnel, h = 2,5λ | 0,998933 | 0,998931 | 1,1 × 10<sup>−6</sup> (rel.) | 10<sup>−3</sup> |
 
-Los 23 casos pasaron, con código de salida 0, en 16,3 s. El mayor error relativo fue el de D<sub>máx</sub><sup>H</sup> sobre el PEC, 3,9 × 10<sup>−4</sup>. Se debe a que el límite 7,5 es el cociente de dos cantidades que tienden a cero y el script lo evalúa en h = 10<sup>−4</sup>λ, no en h = 0.
+Los 23 casos pasaron, con código de salida 0, en 16,2 s. El mayor error relativo fue el de D<sub>máx</sub><sup>H</sup> sobre el PEC, 3,9 × 10<sup>−4</sup>. Se debe a que el límite 7,5 es el cociente de dos cantidades que tienden a cero y el script lo evalúa en h = 10<sup>−4</sup>λ, no en h = 0.
 
 Para comprobar que la prueba detecta un error, se cambió en una copia temporal el coeficiente 3 de R<sub>t</sub><sup>V</sup> sobre el PEC por 2,9. La prueba informó 2 fallas, en el límite para h → 0 y en la comparación con (4.2), y devolvió el código de salida 1.
 
@@ -723,11 +723,11 @@ Tabla 4.2. Valores de la comparación entre modelos sobre concreto con pérdidas
 | Máximo de E<sub>R</sub>, HED | – | – | 35,3 % en h = 0,010λ |
 | Altura desde la cual E<sub>R</sub> < 5 % en el resto del rango | – | – | VED: 1,001λ; HED: 0,449λ |
 
-Lo que la prueba no comprueba: la prueba verifica que los scripts calculan bien las expresiones del capítulo 2 y que la integración numérica es precisa. No verifica que el modelo de Fano ni el de Fresnel describan bien una interfaz real. Esa comparación se hizo frente a la solución exacta en la sección 4.7. Tampoco cubre `radiacion.m` ni `mapa_parametrico_2d.m`, que no devuelven valores.
+Lo que la prueba no comprueba: la prueba verifica que los scripts calculan bien las expresiones del capítulo 2 y que la integración numérica es precisa. No verifica que el modelo de Fano ni el de Fresnel describan bien una interfaz real. Esa comparación se hizo frente a la solución exacta en la sección 4.7. Tampoco cubre `radiation_patterns.m` ni `parametric_map_2d.m`, que no devuelven valores.
 
 ### 4.7 Comparación con la solución exacta
 
-Verificación de la referencia. Antes de usar (2.32) y (2.33) como referencia, se verificó su implementación con una segunda prueba automática, [`Pruebas/prueba_sommerfeld.m`](Pruebas/prueba_sommerfeld.m). La comprobación más fuerte es un balance de potencia, sin pérdidas, que no usa el campo reflejado en el dipolo. Suma la potencia que sale hacia el aire por un plano por encima del dipolo y la que se transmite al dieléctrico, cada una calculada con el módulo al cuadrado de cada componente espectral. Para el VED:
+Verificación de la referencia. Antes de usar (2.32) y (2.33) como referencia, se verificó su implementación con una segunda prueba automática, [`Pruebas/test_sommerfeld.m`](Pruebas/test_sommerfeld.m). La comprobación más fuerte es un balance de potencia, sin pérdidas, que no usa el campo reflejado en el dipolo. Suma la potencia que sale hacia el aire por un plano por encima del dipolo y la que se transmite al dieléctrico, cada una calculada con el módulo al cuadrado de cada componente espectral. Para el VED:
 
 $$
 \frac{R_t^V}{R_{11}} = \frac{3}{4}\int_0^{\pi/2} \sin^3\theta\thinspace \left|1 + r_p\thinspace e^{-j2\beta h\cos\theta}\right|^2 d\theta \thickspace +\thickspace 3\varepsilon_r\int_0^{\sqrt{\varepsilon_r}} \frac{s^3\thinspace \mathrm{Re}\lbrace s_{z2}\rbrace}{\left|\varepsilon_r s_z + s_{z2}\right|^2}\thinspace \left|e^{-j\beta h s_z}\right|^2 ds \tag{4.3}
@@ -739,7 +739,7 @@ $$
 \frac{\Delta R_t^V}{R_{11}} \approx \frac{3\thinspace |\mathrm{Im}\lbrace \Delta\rbrace |}{(2\beta h)^3}, \qquad \frac{\Delta R_t^H}{R_{11}} \approx \frac{3}{2}\thinspace \frac{|\mathrm{Im}\lbrace \Delta\rbrace |}{(2\beta h)^3}, \qquad \Delta = \frac{\varepsilon_r - 1}{\varepsilon_r + 1} \tag{4.4}
 $$
 
-donde ΔR<sub>t</sub> es la diferencia entre la resistencia con y sin pérdidas. La salida se guardó en [`Resultados/prueba_sommerfeld.log`](Resultados/prueba_sommerfeld.log) y se resume en la Tabla 4.3.
+donde ΔR<sub>t</sub> es la diferencia entre la resistencia con y sin pérdidas. La salida se guardó en [`Resultados/test_sommerfeld.log`](Resultados/test_sommerfeld.log) y se resume en la Tabla 4.3.
 
 Tabla 4.3. Resultados de la prueba de la referencia exacta.
 
@@ -759,13 +759,13 @@ Tabla 4.3. Resultados de la prueba de la referencia exacta.
 | R<sub>t</sub><sup>V</sup>/R<sub>11</sub> exacta, h = 2,5λ | 1 | 0,99910 | 9,0 × 10<sup>−4</sup> (abs.) | 10<sup>−2</sup> |
 | R<sub>t</sub><sup>H</sup>/R<sub>11</sub> exacta, h = 2,5λ | 1 | 0,99942 | 5,8 × 10<sup>−4</sup> (abs.) | 10<sup>−2</sup> |
 
-Los 13 casos pasaron, con código de salida 0, en 13,7 s. El límite PEC converge como 1/√ε<sub>r</sub>: con ε<sub>r</sub> 100 veces mayor, el error baja 10 veces. Por eso se comprobó el orden de convergencia y no un valor fijo. Además, el límite solo vale a altura fija: en h = 0 y sin pérdidas, la resistencia exacta crece con ε<sub>r</sub>, porque el tramo evanescente se ensancha hasta s = √ε<sub>r</sub>. La disipación difiere de (4.4) en un 1,5 %, porque (4.4) es solo el término dominante para h → 0.
+Los 13 casos pasaron, con código de salida 0, en 13,5 s. El límite PEC converge como 1/√ε<sub>r</sub>: con ε<sub>r</sub> 100 veces mayor, el error baja 10 veces. Por eso se comprobó el orden de convergencia y no un valor fijo. Además, el límite solo vale a altura fija: en h = 0 y sin pérdidas, la resistencia exacta crece con ε<sub>r</sub>, porque el tramo evanescente se ensancha hasta s = √ε<sub>r</sub>. La disipación difiere de (4.4) en un 1,5 %, porque (4.4) es solo el término dominante para h → 0.
 
 Para comprobar que la prueba detecta un error, se cambió en una copia temporal el factor 3/2 del tramo evanescente de (2.32) por 1,4. La prueba informó 2 fallas, en el balance de potencia y en la disipación del VED, y devolvió el código de salida 1.
 
 Resultados. La Figura 4.16 compara los tres modelos sobre concreto con pérdidas. Las Tablas 4.4 y 4.5 resumen los valores del registro. Los errores se calcularon como en (2.31), con la solución exacta en lugar del modelo de Fresnel en el denominador.
 
-<p align="center"><img src="pics/Referencia_Sommerfeld_Tres_Modelos.png" width="720"></p>
+<p align="center"><img src="pics/Sommerfeld_Reference_Three_Models.png" width="720"></p>
 
 <p align="center">Figura 4.16. Resistencia de radiación (a, b) y directividad máxima (c, d) sobre concreto con pérdidas: solución exacta de Sommerfeld (negro), modelo de imágenes (rojo) y modelo de Fresnel (azul, trazos). En (a) y (b), la línea gris de puntos es la solución exacta sin pérdidas.</p>
 
@@ -807,7 +807,7 @@ Tabla 4.6. Defectos y observaciones encontrados.
 | Defecto u observación | Síntoma | Tratamiento |
 | :-------------------- | :------ | :---------- |
 | El archivo de trabajo `prueba.m` definía una segunda función `directividad()` | Si estaba en la misma carpeta, Octave podía ejecutar una versión en lugar de la otra | Se excluyó del repositorio |
-| El encabezado de `ejecutar_todo.m` pide Octave 8.2.0 o superior | Los ensayos se hicieron con la 8.1.0 sin errores | Se documentó la 8.1.0 como versión ensayada. El encabezado no se cambió |
+| El encabezado de `run_all.m` pide Octave 8.2.0 o superior | Los ensayos se hicieron con la 8.1.0 sin errores | Se documentó la 8.1.0 como versión ensayada. El encabezado no se cambió |
 | `octave-cli` no imprime figuras sin pantalla | Error `print: rendering with fltk toolkit requires visible figure (DISPLAY='')` en la primera figura | Se documentó el uso de `octave.exe --no-gui` (sección 3.4) |
 | El lanzador `octave-launch.exe` devuelve siempre el código de salida 0 | Con un error introducido a propósito, la prueba informó 2 fallas, pero el proceso terminó con código 0 | Se usó `mingw64\bin\octave.exe --no-gui`, que devuelve el código de Octave |
 | La escala de color del mapa del HED queda dominada por el error cerca de ε<sub>r</sub> = 2 | El resto del mapa se ve uniforme aunque el error sobre el concreto llegue al 43,3 % en h = 2,5λ | Se aclaró en la sección 4.5 |
@@ -850,8 +850,8 @@ Las cifras provienen de los registros de las pruebas. La solución exacta supone
 
 ### 5.3 Próximos pasos
 
-- Hacer que `radiacion.m` y `mapa_parametrico_2d.m` también devuelvan sus valores y sumarlos a la prueba. Permitiría verificar los diagramas en dB y el mapa de error, que hoy solo se revisan a simple vista.
-- Construir un modelo de imágenes complejas discretas (*Discrete Complex Image Method*, DCIM) [9]. Consiste en aproximar r<sub>p</sub> y r<sub>s</sub> con una suma de exponenciales, lo que equivale a varias imágenes ubicadas en profundidades complejas. Su error se mediría frente a (2.32) y (2.33) en función de la cantidad de imágenes. Extendería el método de imágenes del trabajo hasta la solución exacta, incluida la región cercana al plano.
+- Hacer que `radiation_patterns.m` y `parametric_map_2d.m` también devuelvan sus valores y sumarlos a la prueba. Permitiría verificar los diagramas en dB y el mapa de error, que hoy solo se revisan a simple vista.
+- Construir un modelo de imágenes complejas discretas (*Discrete Complex Image Method*, DCIM) [9]. Consiste en aproximar r<sub>p</sub> y r<sub>s</sub> con una suma de exponenciales, lo que equivale a varias imágenes ubicadas en profundidades complejas. Su error se mediría frente a (2.32) y (2.33) en función de la cantidad de imágenes. Extendería el método de imágenes del trabajo hasta la solución exacta, incluida la región cercana al plano. Hay un riesgo: el DCIM suele ajustar bien el campo cercano y peor el lejano, porque las exponenciales no reproducen el punto de rama en s = 1 (la onda lateral en incidencia rasante). Podría converger cerca del plano, donde fallan los modelos de este trabajo, y no a grandes alturas, donde se define la directividad.
 - Reemplazar (2.29) por el tramo propagante de (2.33) en los scripts del modelo de Fresnel, para quitar la aproximación de plano principal del HED.
 - Calcular los mapas de error de las Figuras 4.14 y 4.15 frente a la solución exacta en lugar del modelo de Fresnel.
 - Pasar la permitividad, la frecuencia y el rango de alturas como argumentos de las funciones. Permitiría evaluar otros materiales sin editar los scripts.
@@ -872,7 +872,7 @@ Uso de la IA durante la publicación del proyecto:
 - Organización del repositorio, redacción del `README` en inglés y en español, y redacción de este informe a partir del informe original.
 - Recorte de las figuras geométricas del informe original y diagrama de flujo de la Figura 3.1.
 - Revisión de las afirmaciones del informe original contra las figuras generadas, que dio lugar a las correcciones de la Tabla 4.6.
-- Propuesta, implementación y verificación de la referencia exacta de Sommerfeld de la versión 0.3: las expresiones (2.32) a (2.35), (4.3) y (4.4), los archivos `sommerfeld_dipolo.m`, `referencia_sommerfeld.m`, `balance_potencia.m` y `prueba_sommerfeld.m`, y la redacción de las secciones 2.1.6 y 4.7.
+- Propuesta, implementación y verificación de la referencia exacta de Sommerfeld de la versión 0.3: las expresiones (2.32) a (2.35), (4.3) y (4.4), los archivos `sommerfeld_dipole.m`, `sommerfeld_reference.m`, `power_balance.m` y `test_sommerfeld.m`, y la redacción de las secciones 2.1.6 y 4.7.
 
 Verificación: (a completar).
 

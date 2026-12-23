@@ -29,16 +29,16 @@ LICENSE       licencia MIT
 
 | Script | Salida en `pics/` |
 | :----- | :---------------- |
-| `ejecutar_todo.m` | Ejecuta en orden los ocho scripts siguientes que generan figuras |
-| `radiacion.m` | `VED_Polar_dB_h_*.png` (h/λ = 0,001; 0,5; 1,0) y `HED_Polar_dB_h_*.png` (h/λ = 0,25; 0,5; 1,0) |
-| `resistencia_radiacion.m` | `Resistencia_Radiacion_VED.png`, `Resistencia_Radiacion_HED.png` |
-| `directividad.m` | `Directividad_VED.png`, `Directividad_HED.png` |
-| `analisis_dielectrico.m` | `Analisis_Dielectrico_Fano_vs_Fresnel.png` |
-| `fresnel_angular.m` | `Fresnel_Coeficientes_Angulares.png` |
-| `error_resistencia_fano_fresnel.m` | `Error_Resistencia_Fano_vs_Fresnel.png` |
-| `mapa_parametrico_2d.m` | `Mapa_Parametrico_2D_Error_Directividad_VED.png`, `Mapa_Parametrico_2D_Error_Directividad_HED.png` |
-| `referencia_sommerfeld.m` | `Referencia_Sommerfeld_Tres_Modelos.png` |
-| `sommerfeld_dipolo.m` | No genera figuras. Resistencia de radiación exacta para cualquier ε<sub>r</sub> y alturas; la usan el script anterior y las pruebas |
+| `run_all.m` | Ejecuta en orden los ocho scripts siguientes que generan figuras |
+| `radiation_patterns.m` | `VED_Polar_dB_h_*.png` (h/λ = 0,001; 0,5; 1,0) y `HED_Polar_dB_h_*.png` (h/λ = 0,25; 0,5; 1,0) |
+| `radiation_resistance.m` | `Radiation_Resistance_VED.png`, `Radiation_Resistance_HED.png` |
+| `directivity.m` | `Directivity_VED.png`, `Directivity_HED.png` |
+| `dielectric_analysis.m` | `Dielectric_Analysis_Fano_vs_Fresnel.png` |
+| `fresnel_coefficients.m` | `Fresnel_Angular_Coefficients.png` |
+| `resistance_error_fano_fresnel.m` | `Resistance_Error_Fano_vs_Fresnel.png` |
+| `parametric_map_2d.m` | `Parametric_Map_2D_Directivity_Error_VED.png`, `Parametric_Map_2D_Directivity_Error_HED.png` |
+| `sommerfeld_reference.m` | `Sommerfeld_Reference_Three_Models.png` |
+| `sommerfeld_dipole.m` | No genera figuras. Resistencia de radiación exacta para cualquier ε<sub>r</sub> y alturas; la usan el script anterior y las pruebas |
 
 ## Requisitos
 
@@ -50,10 +50,10 @@ LICENSE       licencia MIT
 Desde la raíz del repositorio, en Windows con la instalación por defecto, en PowerShell:
 
 ```powershell
-& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); ejecutar_todo(); exit"
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src'); run_all(); exit"
 ```
 
-La ejecución escribe las 16 figuras en `pics/` y tardó 42,8 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)). Las 15 figuras que existían antes de agregar la referencia exacta se regeneraron idénticas, byte a byte.
+La ejecución escribe las 16 figuras en `pics/` y tardó 42,9 s con Octave 8.1.0 ([registro](Resultados/ejecucion_completa.log)). Las 15 figuras que existían antes de agregar la referencia exacta se regeneraron idénticas, byte a byte.
 
 Solo se probó este comando. No se probó la ejecución en Linux ni en macOS.
 
@@ -62,23 +62,23 @@ No se puede usar `octave-cli`: sin pantalla, el *toolkit* FLTK falla al imprimir
 ## Pruebas
 
 ```powershell
-& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(prueba_limites() > 0)"
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_limits() > 0)"
 ```
 
-[`Pruebas/prueba_limites.m`](Pruebas/prueba_limites.m) ejecuta cinco de los scripts, lee los valores que devuelven y comprueba 23 casos:
+[`Pruebas/test_limits.m`](Pruebas/test_limits.m) ejecuta cinco de los scripts, lee los valores que devuelven y comprueba 23 casos:
 
 - los límites analíticos de la resistencia de radiación y de la directividad máxima para h → 0 (PEC y concreto);
 - la resistencia de radiación sobre un PEC frente a una integración numérica independiente del vector de Poynting, en todo el rango de alturas;
 - los coeficientes de Fresnel en incidencia normal y rasante, y el ángulo de Brewster;
 - la integración con `trapz` del modelo de Fresnel en los scripts frente a la función adaptativa `integral` de Octave.
 
-Devuelve el código de salida 1 si falla algún caso. Los 23 casos pasaron en 16,3 s ([registro](Resultados/prueba_limites.log)). Un error introducido a propósito en un coeficiente fue detectado por dos casos.
+Devuelve el código de salida 1 si falla algún caso. Los 23 casos pasaron en 16,2 s ([registro](Resultados/test_limits.log)). Un error introducido a propósito en un coeficiente fue detectado por dos casos.
 
 ```powershell
-& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(prueba_sommerfeld() > 0)"
+& "C:\Program Files\GNU Octave\Octave-8.1.0\mingw64\bin\octave.exe" --no-gui --eval "addpath('src','Pruebas'); exit(test_sommerfeld() > 0)"
 ```
 
-[`Pruebas/prueba_sommerfeld.m`](Pruebas/prueba_sommerfeld.m) comprueba la referencia exacta en 13 casos:
+[`Pruebas/test_sommerfeld.m`](Pruebas/test_sommerfeld.m) comprueba la referencia exacta en 13 casos:
 
 - en espacio libre (ε<sub>r</sub> = 1) da R<sub>t</sub> = R<sub>11</sub> exacto;
 - con ε<sub>r</sub> grande y altura fija tiende al resultado del PEC, con la convergencia esperada en 1/√ε<sub>r</sub>;
@@ -87,11 +87,11 @@ Devuelve el código de salida 1 si falla algún caso. Los 23 casos pasaron en 16
 - con pérdidas, la disipación para h → 0 coincide con el límite cuasiestático;
 - tiende a R<sub>11</sub> a grandes alturas.
 
-Los 13 casos pasaron en 13,7 s ([registro](Resultados/prueba_sommerfeld.log)). Un error introducido a propósito en el término evanescente fue detectado por dos casos.
+Los 13 casos pasaron en 13,5 s ([registro](Resultados/test_sommerfeld.log)). Un error introducido a propósito en el término evanescente fue detectado por dos casos.
 
 ## Resultados
 
-Tabla 1. Valores principales, tomados de los registros de las pruebas ([límites](Resultados/prueba_limites.log), [referencia exacta](Resultados/prueba_sommerfeld.log)). Salvo que se indique otra cosa, el concreto es ε<sub>r</sub> = 3,4 − j0,041.
+Tabla 1. Valores principales, tomados de los registros de las pruebas ([límites](Resultados/test_limits.log), [referencia exacta](Resultados/test_sommerfeld.log)). Salvo que se indique otra cosa, el concreto es ε<sub>r</sub> = 3,4 − j0,041.
 
 | Magnitud | Caso | Valor |
 | :------- | :--- | :---- |
@@ -107,7 +107,7 @@ Tabla 1. Valores principales, tomados de los registros de las pruebas ([límites
 
 Cerca del plano, la resistencia de radiación exacta sube en lugar de bajar, porque el campo cercano transfiere potencia al concreto. Ninguno de los dos modelos aproximados incluye ese efecto, y los dos subestiman la resistencia en hasta un 66 % entre 0,05λ y 0,3λ.
 
-<p align="center"><img src="pics/Referencia_Sommerfeld_Tres_Modelos.png" width="720"></p>
+<p align="center"><img src="pics/Sommerfeld_Reference_Three_Models.png" width="720"></p>
 
 <p align="center">Figura 1. Resistencia de radiación (a, b) y directividad máxima (c, d) sobre concreto con pérdidas: solución exacta de Sommerfeld (negro), modelo de imágenes (rojo) y modelo de Fresnel (azul, trazos). En (a) y (b), la línea gris de puntos es la solución exacta sin pérdidas.</p>
 

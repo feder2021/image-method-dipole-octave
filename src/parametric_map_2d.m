@@ -1,15 +1,15 @@
-function mapa_parametrico_2d()
+function parametric_map_2d()
 % =========================================================================
-% MAPAS DE CALOR 2-D INDEPENDIENTES: ERROR RELATIVO EN DIRECTIVIDAD (VED y HED)
-% Genera dos archivos gráficos separados con barras de color propias
+% INDEPENDENT 2-D HEAT MAPS: RELATIVE ERROR IN DIRECTIVITY (VED and HED)
+% Writes two separate graphic files with their own color bars
 % =========================================================================
 
-    % Verificación de la carpeta de salida
+    % Check that the output folder exists
     if ~exist('pics', 'dir')
         mkdir('pics');
     end
 
-    % Malla parametrizada (altura normalizada y permitividad real)
+    % Parametric grid (normalized height and real permittivity)
     h_vec   = linspace(0.01, 2.5, 120);
     eps_vec = linspace(2.0, 10.0, 70);
     [H_mat, E_mat] = meshgrid(h_vec, eps_vec);
@@ -17,40 +17,40 @@ function mapa_parametrico_2d()
     Err_mat_v = zeros(size(H_mat));
     Err_mat_h = zeros(size(H_mat));
 
-    % Malla angular para la integración espectral (z >= 0)
+    % Angular grid for the spectral integration (z >= 0)
     theta = linspace(0, pi/2, 600)';
     sin_theta = sin(theta);
     cos_theta = cos(theta);
     sin2_t = sin_theta.^2;
     sin3_t = sin_theta.^3;
 
-    % Parámetros geométricos de simulación
+    % Geometric simulation parameters
     h_lambda = h_vec;
     bh       = 2 * pi * h_lambda;
     x        = 2 * bh;
     D_free_val = 1.5;
 
-    % Matrices de soporte para el bucle vectorial de altura
+    % Support matrices for the vectorized height loop
     theta_mat = repmat(theta, 1, length(h_vec));
     kh_mat    = repmat(bh, length(theta), 1);
     sin_t_mat = repmat(sin_theta, 1, length(h_vec));
     cos_t_mat = repmat(cos_theta, 1, length(h_vec));
 
-    % Funciones trigonométricas auxiliares de Fano para las alturas
+    % Auxiliary trigonometric functions of the Fano model for the heights
     trig_v = sin(x)./(x.^3) - cos(x)./(x.^2);
     trig_h = sin(x)./x + cos(x)./(x.^2) - sin(x)./(x.^3);
 
     %% =========================================================================
-    % BUCLE DE BARRIDO PARAMÉTRICO SOBRE LA PERMITIVIDAD RELATIVA
+    % PARAMETRIC SWEEP LOOP OVER THE RELATIVE PERMITTIVITY
     %% =========================================================================
     for i = 1:length(eps_vec)
         er = eps_vec(i);
 
-        % Factores de acoplamiento de imagen (alpha) según Fano para er real
+        % Image coupling factors (alpha) of the Fano model for real er
         alpha_V_fano = -1 / (er + 1);
         alpha_H_fano = -1 / (er - 1);
 
-        %% --- 1. POLARIZACIÓN VERTICAL (VED) ---
+        %% --- 1. VERTICAL POLARIZATION (VED) ---
         R_img_v    = 1 + 3 * real(alpha_V_fano) .* trig_v;
         F_img_v    = 1 + alpha_V_fano .* exp(-1i * 2 * kh_mat .* cos_t_mat);
         U_img_v    = sin_t_mat.^2 .* abs(F_img_v).^2;
@@ -68,7 +68,7 @@ function mapa_parametrico_2d()
 
         Err_mat_v(i, :) = abs((D_img_v - D_fresnel_v) ./ D_fresnel_v) * 100;
 
-        %% --- 2. POLARIZACIÓN HORIZONTAL (HED) ---
+        %% --- 2. HORIZONTAL POLARIZATION (HED) ---
         R_img_h    = 1 + 1.5 * real(alpha_H_fano) .* trig_h;
         F_img_h    = 1 + alpha_H_fano .* exp(-1i * 2 * kh_mat .* cos_t_mat);
         U_img_h    = abs(F_img_h).^2;
@@ -87,49 +87,49 @@ function mapa_parametrico_2d()
     end
 
     %% =========================================================================
-    % FIGURA 1: DIPOLO VERTICAL (VED)
+    % FIGURE 1: VERTICAL DIPOLE (VED)
     %% =========================================================================
-    fig_name_v = 'Mapa_Parametrico_2D_Error_Directividad_VED';
+    fig_name_v = 'Parametric_Map_2D_Directivity_Error_VED';
     fig_v = figure('Name', fig_name_v, 'Position', [100, 100, 720, 500], 'Color', 'w', 'Visible', 'off');
 
     contourf(H_mat, E_mat, Err_mat_v, 30, 'LineColor', 'none');
     colormap('jet');
     hold on;
-    p_conc_v = plot([0.01 2.5], [3.4 3.4], 'k--', 'LineWidth', 1.8, 'DisplayName', 'Concreto (\epsilon_r = 3.4)');
+    p_concrete_v = plot([0.01 2.5], [3.4 3.4], 'k--', 'LineWidth', 1.8, 'DisplayName', 'Concrete (\epsilon_r = 3.4)');
     grid on; box on;
-    xlabel('Altura Normalizada (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
-    ylabel('Permitividad Relativa (\epsilon_r)', 'FontSize', 11, 'FontWeight', 'bold');
-    title('Error Relativo E_D (%) - Dipolo Vertical (VED)', 'FontSize', 11, 'FontWeight', 'bold');
-    legend(p_conc_v, 'Location', 'northeast', 'FontSize', 9);
+    xlabel('Normalized Height (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
+    ylabel('Relative Permittivity (\epsilon_r)', 'FontSize', 11, 'FontWeight', 'bold');
+    title('Relative Error E_D (%) - Vertical Dipole (VED)', 'FontSize', 11, 'FontWeight', 'bold');
+    legend(p_concrete_v, 'Location', 'northeast', 'FontSize', 9);
 
     cb_v = colorbar;
-    ylabel(cb_v, 'Error Relativo E_D (%)', 'FontSize', 10, 'FontWeight', 'bold');
+    ylabel(cb_v, 'Relative Error E_D (%)', 'FontSize', 10, 'FontWeight', 'bold');
 
-    ruta_archivo_v = fullfile('pics', [fig_name_v, '.png']);
-    print(fig_v, ruta_archivo_v, '-dpng', '-r300');
+    file_path_v = fullfile('pics', [fig_name_v, '.png']);
+    print(fig_v, file_path_v, '-dpng', '-r300');
     close(fig_v);
 
     %% =========================================================================
-    % FIGURA 2: DIPOLO HORIZONTAL (HED)
+    % FIGURE 2: HORIZONTAL DIPOLE (HED)
     %% =========================================================================
-    fig_name_h = 'Mapa_Parametrico_2D_Error_Directividad_HED';
+    fig_name_h = 'Parametric_Map_2D_Directivity_Error_HED';
     fig_h = figure('Name', fig_name_h, 'Position', [150, 150, 720, 500], 'Color', 'w', 'Visible', 'off');
 
     contourf(H_mat, E_mat, Err_mat_h, 30, 'LineColor', 'none');
     colormap('jet');
     hold on;
-    p_conc_h = plot([0.01 2.5], [3.4 3.4], 'k--', 'LineWidth', 1.8, 'DisplayName', 'Concreto (\epsilon_r = 3.4)');
+    p_concrete_h = plot([0.01 2.5], [3.4 3.4], 'k--', 'LineWidth', 1.8, 'DisplayName', 'Concrete (\epsilon_r = 3.4)');
     grid on; box on;
-    xlabel('Altura Normalizada (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
-    ylabel('Permitividad Relativa (\epsilon_r)', 'FontSize', 11, 'FontWeight', 'bold');
-    title('Error Relativo E_D (%) - Dipolo Horizontal (HED)', 'FontSize', 11, 'FontWeight', 'bold');
-    legend(p_conc_h, 'Location', 'northeast', 'FontSize', 9);
+    xlabel('Normalized Height (h / \lambda)', 'FontSize', 11, 'FontWeight', 'bold');
+    ylabel('Relative Permittivity (\epsilon_r)', 'FontSize', 11, 'FontWeight', 'bold');
+    title('Relative Error E_D (%) - Horizontal Dipole (HED)', 'FontSize', 11, 'FontWeight', 'bold');
+    legend(p_concrete_h, 'Location', 'northeast', 'FontSize', 9);
 
     cb_h = colorbar;
-    ylabel(cb_h, 'Error Relativo E_D (%)', 'FontSize', 10, 'FontWeight', 'bold');
+    ylabel(cb_h, 'Relative Error E_D (%)', 'FontSize', 10, 'FontWeight', 'bold');
 
-    ruta_archivo_h = fullfile('pics', [fig_name_h, '.png']);
-    print(fig_h, ruta_archivo_h, '-dpng', '-r300');
+    file_path_h = fullfile('pics', [fig_name_h, '.png']);
+    print(fig_h, file_path_h, '-dpng', '-r300');
     close(fig_h);
 
 end

@@ -1,42 +1,42 @@
-function r = referencia_sommerfeld()
+function r = sommerfeld_reference()
 % =========================================================================
-% REFERENCIA EXACTA (INTEGRAL DE SOMMERFELD) FRENTE A LOS MODELOS DE
-% IMÁGENES (FANO) Y DE FRESNEL, SOBRE CONCRETO CON PÉRDIDAS A 2 GHz
-% Resistencia: integral de Sommerfeld en el dipolo (sommerfeld_dipolo.m).
-% Directividad: diagrama de campo lejano en el aire (Fresnel, exacto para
-% la onda espacial) dividido por la potencia total exacta, que incluye la
-% potencia que entra al dieléctrico.
+% EXACT REFERENCE (SOMMERFELD INTEGRAL) VERSUS THE IMAGE (FANO) AND FRESNEL
+% MODELS, OVER LOSSY CONCRETE AT 2 GHz
+% Resistance: Sommerfeld integral at the dipole (sommerfeld_dipole.m).
+% Directivity: far-field pattern in air (Fresnel, exact for the space wave)
+% divided by the exact total power, which includes the power that enters
+% the dielectric.
 % =========================================================================
 
     if ~exist('pics', 'dir')
         mkdir('pics');
     end
 
-    er_perdidas = 3.4 - 1i * 0.041;
-    er_real     = 3.4;
+    er_lossy = 3.4 - 1i * 0.041;
+    er_real  = 3.4;
     h_lambda = linspace(0.01, 2.5, 250);
 
-    % Referencia exacta
-    ex  = sommerfeld_dipolo(er_perdidas, h_lambda);
-    ex0 = sommerfeld_dipolo(er_real, [0 h_lambda]);   % sin pérdidas, incluye h = 0
+    % Exact reference
+    ex  = sommerfeld_dipole(er_lossy, h_lambda);
+    ex0 = sommerfeld_dipole(er_real, [0 h_lambda]);   % lossless, includes h = 0
 
-    % Directividad con la potencia exacta: máximo en el hemisferio superior
+    % Directivity with the exact power: maximum in the upper hemisphere
     theta = linspace(0, pi/2, 4001)';
-    s = sin(theta);  sz = cos(theta);  sz2 = sqrt(er_perdidas - s.^2);
+    s = sin(theta);  sz = cos(theta);  sz2 = sqrt(er_lossy - s.^2);
     g_te = (sz - sz2) ./ (sz + sz2);
-    g_tm = (er_perdidas * sz - sz2) ./ (er_perdidas * sz + sz2);
+    g_tm = (er_lossy * sz - sz2) ./ (er_lossy * sz + sz2);
     [Umax_v, Umax_h] = deal(zeros(size(h_lambda)));
     for i = 1:numel(h_lambda)
         e = exp(-1i * 4 * pi * h_lambda(i) * sz);
         Umax_v(i) = max(s.^2 .* abs(1 + g_tm .* e).^2);
-        % HED: plano H (solo Γ⊥) y plano E (solo Γ∥); el máximo está en uno de los dos
+        % HED: H plane (only Gamma_perp) and E plane (only Gamma_par); the maximum is in one of them
         Umax_h(i) = max([abs(1 + g_te .* e).^2; sz.^2 .* abs(1 - g_tm .* e).^2]);
     end
     D_ex_v = 1.5 * Umax_v ./ ex.R_v;
     D_ex_h = 1.5 * Umax_h ./ ex.R_h;
 
-    % Modelos de imágenes y de Fresnel del repositorio, en la misma malla
-    a = analisis_dielectrico();
+    % Image and Fresnel models of the repository, on the same grid
+    a = dielectric_analysis();
     q = @(y) interp1(a.h_lambda, y, h_lambda);
 
     r = struct('h_lambda', h_lambda, ...
@@ -49,37 +49,37 @@ function r = referencia_sommerfeld()
                'D_img_v', q(a.D_img_v), 'D_img_h', q(a.D_img_h), ...
                'D_fresnel_v', q(a.D_fresnel_v), 'D_fresnel_h', q(a.D_fresnel_h));
 
-    %% Gráfica: tres modelos (4 subplots)
+    %% Plot: three models (4 subplots)
     col_ex      = [0.00 0.00 0.00];
     col_img     = [0.85 0.20 0.10];
     col_fresnel = [0.00 0.45 0.85];
-    col_sinp    = [0.55 0.55 0.55];
+    col_lossless = [0.55 0.55 0.55];
 
-    fig_name = 'Referencia_Sommerfeld_Tres_Modelos';
+    fig_name = 'Sommerfeld_Reference_Three_Models';
     fig = figure('Name', fig_name, 'Position', [50, 50, 1000, 700], 'Color', 'w', 'Visible', 'off');
 
-    titulos = {'a) Resistencia de radiación - VED', 'b) Resistencia de radiación - HED', ...
-               'c) Directividad - VED', 'd) Directividad - HED'};
+    titles = {'a) Radiation resistance - VED', 'b) Radiation resistance - HED', ...
+              'c) Directivity - VED', 'd) Directivity - HED'};
     Y = {r.R_ex_v, r.R_img_v, r.R_fresnel_v, r.R_ex0_v; ...
          r.R_ex_h, r.R_img_h, r.R_fresnel_h, r.R_ex0_h; ...
          r.D_ex_v, r.D_img_v, r.D_fresnel_v, []; ...
          r.D_ex_h, r.D_img_h, r.D_fresnel_h, []};
     ylims = {[0 3.5], [0 2], [0 6.5], [0 6.5]};
-    ylabels = {'Resistencia Normalizada (R_t / R_{11})', 'Resistencia Normalizada (R_t / R_{11})', ...
-               'Directividad Máxima (D_{max})', 'Directividad Máxima (D_{max})'};
+    ylabels = {'Normalized Resistance (R_t / R_{11})', 'Normalized Resistance (R_t / R_{11})', ...
+               'Maximum Directivity (D_{max})', 'Maximum Directivity (D_{max})'};
 
     for k = 1:4
         subplot(2, 2, k);
-        plot(h_lambda, Y{k,1}, '-', 'Color', col_ex, 'LineWidth', 2.0, 'DisplayName', 'Sommerfeld (exacto)'); hold on;
+        plot(h_lambda, Y{k,1}, '-', 'Color', col_ex, 'LineWidth', 2.0, 'DisplayName', 'Sommerfeld (exact)'); hold on;
         if ~isempty(Y{k,4})
-            plot(r.h_lambda0, Y{k,4}, ':', 'Color', col_sinp, 'LineWidth', 1.6, 'DisplayName', 'Sommerfeld sin pérdidas');
+            plot(r.h_lambda0, Y{k,4}, ':', 'Color', col_lossless, 'LineWidth', 1.6, 'DisplayName', 'Sommerfeld lossless');
         end
-        plot(h_lambda, Y{k,2}, '-',  'Color', col_img,     'LineWidth', 1.4, 'DisplayName', 'Imágenes');
+        plot(h_lambda, Y{k,2}, '-',  'Color', col_img,     'LineWidth', 1.4, 'DisplayName', 'Images');
         plot(h_lambda, Y{k,3}, '--', 'Color', col_fresnel, 'LineWidth', 1.4, 'DisplayName', 'Fresnel');
         grid on; box on; xlim([0 2.5]); ylim(ylims{k});
-        xlabel('Altura Normalizada (h / \lambda)', 'FontSize', 10, 'FontWeight', 'bold');
+        xlabel('Normalized Height (h / \lambda)', 'FontSize', 10, 'FontWeight', 'bold');
         ylabel(ylabels{k}, 'FontSize', 10, 'FontWeight', 'bold');
-        title(titulos{k}, 'FontSize', 11, 'FontWeight', 'bold');
+        title(titles{k}, 'FontSize', 11, 'FontWeight', 'bold');
         if k <= 2
             legend('Location', 'northeast', 'FontSize', 8);
         else
@@ -87,8 +87,8 @@ function r = referencia_sommerfeld()
         end
     end
 
-    ruta_archivo = fullfile('pics', [fig_name, '.png']);
-    print(fig, ruta_archivo, '-dpng', '-r300');
+    file_path = fullfile('pics', [fig_name, '.png']);
+    print(fig, file_path, '-dpng', '-r300');
     close(fig);
 
 end
